@@ -1,0 +1,133 @@
+\subsection{Does Joint Weight--Harness Optimization Improve Performance?}
+\label{sec:results}
+
+Figure~\ref{fig:main-results} shows test \meanatk{} accuracy for single-component baselines and WHALE.
+Using one fixed schedule, $(E,I)=(0.6,6)$, \method{} achieves the highest accuracy in all three domains.
+The ordering of the single-component baselines changes across domains: weight-only and harness-only are effectively tied in SearchQA, whereas weight-only is substantially stronger in Math and Chess Puzzles.
+\method{} improves under both orderings, outperforming the stronger single-component baseline by 7.67--10.05 percentage points.
+FST exhibits a different pattern: prompt--weight adaptation underperforms both single-component baselines in SearchQA but outperforms them in Math and Chess Puzzles.
+\method{} nevertheless exceeds FST by 4.15--13.00 points (Figure~\ref{fig:hero}(b)).
+Because our FST control uses the same update methods and schedule while restricting harness search to prompts, this comparison measures the benefit of adapting the broader executable harness.
+The gains over the single-component baselines also hold on every individual benchmark; Table~\ref{tab:main-results}\atapp{app:per-benchmark} reports the full per-dataset results.
+
+\begin{findingbox}
+\textbf{Consistent gains across domains.} 
+With one fixed schedule, \method{} outperforms weight-only, harness-only, and prompt-restricted FST across all three domains, despite differences in which component is strongest alone.
+\end{findingbox}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.92\textwidth]{figures/experimental_mh_scaled_validation_best_so_far.pdf}
+    \caption{Best-so-far test \meanatk{} accuracy on the test datasets as rollouts accumulate. Harness-only is held constant after 40, 60, and 40 iterations in SearchQA, Mathematical Reasoning, and Chess Puzzles, respectively.}
+    \label{fig:main-results}
+\end{figure*}
+
+\section{Analysis}
+\label{sec:analysis}
+
+The aggregate gains mask different interactions between model weights and harness code across domains.
+We first identify which component limits performance and how updating one changes the gains available to the other.
+We then test whether small interleaved updates improve over stagewise optimization, how phase duration affects performance, and whether training signals can determine when to switch.
+
+\subsection{Which Component Limits Performance?}
+\label{sec:task-dependent-roles}
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/behavior_metrics_combined.pdf}
+    \caption{Behavior metrics on test trajectories as rollouts accumulate. \textbf{(a--c)} SearchQA: the fraction of responses following the required answer format, the fraction of trajectories retrieving at least one document containing the reference answer, and correctness conditional on retrieving such a document. \textbf{(d--e)} Mathematical Reasoning: the fraction of responses reaching the token limit, and the fraction from which the verifier extracts a final boxed answer. Dotted vertical lines mark where each method achieves its best test \meanatk{} accuracy.}
+    \label{fig:behavior}
+\end{figure*}
+
+We observe two domain-dependent bottleneck regimes.
+SearchQA is \emph{harness-dominant}: harness search matches the peak accuracy of weight updates using only 5.79\% as many rollouts.
+Math is \emph{model-dominant}: harness search reaches only 0.42\%, compared with 15.42\% for weight updates.
+These comparisons count target-agent rollouts and exclude proposer compute in the harness search phase.
+
+\textbf{SearchQA is harness-dominant}.
+Figure~\ref{fig:behavior}(a--c) quantifies three capabilities required for SearchQA. Both weight updates and harness search improve format compliance, with weight-only and harness-only peaking at 97.07\% and 99.98\%: weight updates learn the behavior from format-correct on-policy trajectories, whereas harness search emphasizes the answer format in the user prompt and requires an answer rather than another search on the final turn. Harness-only reaches the higher value with fewer rollouts, so harness search is the more efficient channel here.
+
+For retrieval accuracy, weight-only improves it only modestly, whereas harness-only raises it from 26.88\% to 60.61\% with far fewer rollouts: the model writes the query, but the harness post-processes it and controls which documents return and how many. Combining both, \method{} reaches the highest retrieval accuracy of 65.41\%.
+Answer extraction reverses the balance, with weight-only and harness-only peaking at 79.93\% and 57.28\%. In \method{}, the cycle 1 harness-search phase improves extraction sharply, and the cycle 2 weight-update phase improves it further, but from cycle 3 onward the harness-search phases hold it back.
+
+\textbf{Mathematical reasoning is weight-dominant.}
+Figure~\ref{fig:behavior}(d--e) quantifies two capabilities required for Math, where the bottleneck is response truncation. Weight-only cuts the truncation rate from 95.83\% to 30.83\%, learning to shorten responses from correct on-policy trajectories that terminate before the token limit. Harness-only attempts the same through response caps, turn limits, and a final-answer recovery step, but cannot overcome the base model's behavior, which is also why its format accuracy barely moves. \method{} does shorten responses, reducing truncation and improving format accuracy, and its cycle 1 harness-search phase is the clearest case: in 4,608 rollouts it raises format accuracy from 0.83\% to 4.38\%, a gain of 3.54 percentage points, where harness-only spends 46,080 rollouts for a gain of 0.63 points (0.00\% to 0.63\%).
+
+\begin{findingbox}
+\textbf{Dominance regimes.} 
+We observe both \emph{harness-dominant} and \emph{model-dominant} regimes, and for capabilities that both weight updates and harness search can improve, harness search is more rollout-efficient. A short harness search therefore serves as a low-cost diagnostic before extensive model training. Conversely, a small weight update can make harness search effective where it previously was not.
+\end{findingbox}
+
+% \begin{findingbox}
+% \textbf{Finding 3 (Small weight updates unlock harness search).} A small weight update can unlock an otherwise ineffective harness search: in model-dominant Math, harness search alone yields almost no improvement, yet after a small weight update the same harness search becomes highly effective.
+% \end{findingbox}
+
+\FloatBarrier
+
+\subsection{How Should Weight and Harness Updates Be Scheduled?}
+\label{sec:why-alternate}
+
+We ablate the alternation schedule $(E,I)$, the per-cycle weight-update epoch and harness-search iteration budgets, in SearchQA and Math, the harness-dominant and model-dominant extremes. Table~\ref{tab:schedule-best} in Appendix~\ref{app:schedule-best} lists the best point of every run.
+
+\subsubsection{Alternating versus Stagewise Optimization}
+\label{sec:stagewise}
+
+The common way to combine the two is stagewise, with one pass per component: train under $h_0$ with the full weight-only budget, then run harness search under the resulting model for the full harness-only budget. Each phase selects its best point based on the training score; at the budgets, we denote $(E^{\ast},I^{\ast})$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/cadence_combined_best_annotated.pdf}
+\caption{Schedule comparison for (a) SearchQA and (b) Mathematical Reasoning. Each run---the five fixed $(E,I)$ schedules, stagewise $(E^{\ast},I^{\ast})$, the weight-only and harness-only baselines, and adaptive \method{}---is marked by a star at its best test \meanatk{} accuracy; faint lines trace each run's best-so-far accuracy.}
+\label{fig:cadence-ablation}
+\end{figure*}
+
+In SearchQA, $(E^{\ast},I^{\ast})=(2.7,32)$ within the 4-epoch and 40-iteration budgets, reaching 43.02\% test \meanatk{} accuracy (Figure~\ref{fig:cadence-ablation}(a)); in Math, $(E^{\ast},I^{\ast})=(4.3,33)$ within the 6-epoch and 60-iteration budgets, reaching 15.63\% (Figure~\ref{fig:cadence-ablation}(b)). These fall 5.32 and 9.16 points short of \method{} with $(0.6,6)$, which passes the final stagewise accuracy after only 29\% of the stagewise rollouts in SearchQA and 49\% in Math.
+
+We attribute the weaker stagewise performance to conditional over-optimization (Figure~\ref{fig:stagewise-concept}). Because $J(\theta,h)$ (Eq.~\ref{eq:joint-objective}) is not separable, each phase optimizes against a counterpart that later changes. A long weight-update phase over-optimizes the model's behavior for $h_0$, leaving it poorly adapted to the harness produced by the subsequent harness search. A long harness-search phase can likewise over-optimize a harness to $\mathcal{D}_{\mathrm{harness}}$: in Math, the 60-iteration stagewise harness search keeps improving its training score, yet gains only +0.21 percentage points over weight-only on the test set (15.63\% versus 15.42\%).
+
+\begin{findingbox}
+\textbf{Alternation dominates stagewise optimization.} 
+One large pass per component is dominated by short alternating phases, in both final accuracy and rollout cost, because spending a component's full budget in a single uninterrupted phase over-optimizes it against a counterpart that then changes.
+\end{findingbox}
+
+\subsubsection{How Long Should Each Phase Run?}
+\label{sec:cadence-default}
+
+Given that alternation should take small steps, we next ask how many updates each cycle should contain. In SearchQA and Math, we compare five schedules $(E,I)\in\{(0.2,2),(0.2,6),(0.6,2),(0.6,6),(1.0,10)\}$ (Figure~\ref{fig:cadence-ablation}). Although the two domains lie at opposite extremes of the regime, the same schedule is strongest in both: $(0.2,6)$ reaches 50.09\% in SearchQA and 28.33\% in Math, exceeding the $(0.6,6)$ schedule in the main comparison by +1.75 and +3.54 percentage points, respectively. An effective schedule must therefore lie between two failure extremes: each phase must gather enough evidence to avoid adopting a noisy choice, yet stop before it over-optimizes against its frozen counterpart. The two ends of the schedule spectrum exhibit exactly these failures, sketched in Figure~\ref{fig:stagewise-concept}.
+
+\noindent
+\begin{minipage}[t]{0.40\textwidth}
+\vspace{0pt}
+\centering
+\includegraphics[width=\linewidth]{figures/stagewise_overoptimization_concept.pdf}
+\captionof{figure}{Running each phase to the maximum of its own line ends at a local optimum (the over-optimized extreme); too little evidence per phase stalls on noise (the noisy extreme); adaptive \method{} tracks the valley to the joint optimum.}
+\label{fig:stagewise-concept}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.57\textwidth}
+\vspace{0pt}
+\setlength{\parskip}{.5pc}
+The noisy extreme is the Math $(0.2,2)$ run. With only two proposal iterations of evidence per cycle, a chance-inflated candidate is accepted, and the model then adapts to it; the run destabilized and was stopped. At the other end, the over-optimization of Section~\ref{sec:stagewise} sets in well before the stagewise limit: scaling the per-cycle budgets up from $(0.2,6)$ never helps in either domain, and along $(0.2,6)$, $(0.6,6)$, $(1.0,10)$ accuracy falls from 50.09\% to 48.34\% to 45.93\% in SearchQA and from 28.33\% to 24.79\% to 24.79\% in Math.
+
+Neither budget can be chosen on its own, because the effect of one depends on the value of the other: in Math, increasing $E$ from 0.2 to 0.6 helps at $I=2$ (16.67\% to 17.92\%) but hurts at $I=6$ (28.33\% to 24.79\%), and the same crossover holds in the $I$ direction in SearchQA. Even in the model-dominant domain, the schedule that runs harness search most often per training epoch prevails, as explained by catalytic interaction (Section~\ref{sec:task-dependent-roles}): each small weight update renews the gains attainable by a bounded harness search.
+\end{minipage}
+
+\begin{findingbox}
+\textbf{Effective schedules balance noisy selection and over-optimization.} 
+Across both domains, the strongest schedule pairs small weight updates with harness search that runs long enough to identify reliable improvements but stops before over-optimizing.
+\end{findingbox}
+
+\subsubsection{Can We Automatically Determine When to Switch?}
+\label{sec:adaptive-schedule}
+
+Our sweep over schedule hyperparameters identifies a strong range of phase durations but still requires choosing fixed budgets.
+We test whether adaptive \method{} can recover this range without fixing $(E,I)$ in advance.
+For SearchQA and Math, we compare against the main $(0.6,6)$ schedule and the strongest fixed schedule in our sweep, $(0.2,6)$.
+% The findings above prescribe the interval only qualitatively. Adaptive \method{} (Section~\ref{sec:method}) turns this prescription into a stopping rule that brackets the interval from both sides: a small minimum phase length guards the noisy end, and a training-signal patience stop guards the over-optimized end (Section~\ref{sec:experimental-settings}; Figure~\ref{fig:stagewise-concept}). We evaluate it on SearchQA and Math against two references: the $(0.6,6)$ schedule in the main comparison and the best hand-tuned schedule $(0.2,6)$.
+As Figure~\ref{fig:cadence-ablation} shows, adaptive \method{} attains the best point of the entire comparison in SearchQA: 52.82\% test \meanatk{} accuracy, +4.48 points over the $(0.6,6)$ schedule and +2.73 points over the best hand-tuned schedule $(50.09\%)$, reached with 23\% fewer rollouts than the $(0.6,6)$ run needs for its own best. In Math, adaptive \method{} reaches 26.46\%: +1.67 points over the $(0.6,6)$ schedule with 4\% fewer rollouts, but 1.87 points below the best hand-tuned schedule (28.33\%).
+
+The realized schedules fall within the region identified by the ablation (Figure~\ref{fig:adaptive-schedule}\atapp{app:realized-schedules}). Median phase lengths are 0.24 and 0.29 weight-update epochs in the two domains, with $I=7$ harness-search iterations per cycle in both, close to the $(0.2,6)$ optimum, while individual phases extend when their training signal keeps improving, up to 1.16 epochs and $I=13$.
+
+\ifarxiv\input{main_body/float_figure_realized}\fi
+
+% \begin{findingbox}
+% \textbf{Finding 6 (An automatic schedule from training signals).} The patience rule places every phase between the two failure extremes: the minimum phase length supplies enough evidence to avoid a noisy choice, and the patience stop ends the phase before it over-optimizes. Adaptive \method{} thereby recovers the strongest schedule region without tuning $(E,I)$.
+% \end{findingbox}

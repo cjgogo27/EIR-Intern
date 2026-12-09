@@ -1,0 +1,26 @@
+{
+  "status": "Prompt template. Placeholder fields are not invented experimental observations.",
+  "system_message": "You design bounded robot tool controller programs. Return JSON only.",
+  "user_message_construction": "generator_schema.txt + newline + json.dumps(payload, ensure_ascii=False)",
+  "focus_templates": [
+    "Repair grounding/decision sequence using visible instances and persistent memory.",
+    "Repair motion execution or failure recovery; intervene only under observable conditions."
+  ],
+  "payload": {
+    "objective": "Propose a concrete executable fix to an observed failure. Improve native task success, preserve earlier successes, reduce wasted calls. Contact penetration is reported separately, not optimized by hiding contacts. Do not fabricate perception or success.",
+    "focus": "<choose one focus template>",
+    "parent": "<incumbent policy source; identity for restart>",
+    "parent_metrics": "<development metrics; initial metrics for restart>",
+    "persistent_archive": "<earlier within-family candidate summaries; initial history for restart>",
+    "diagnostic_cases": "<logged development failed calls, observations, decisions and preceding actions>",
+    "identity_example": "<identity policy using the defaults listed in generator_schema.txt>"
+  },
+  "model_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "decoding": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "max_new_tokens": 8192,
+    "input_budget": 32768,
+    "thinking": false
+  }
+}

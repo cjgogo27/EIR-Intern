@@ -1,0 +1,2503 @@
+{
+  "status": "Constructed primary-verifier and expanded physical scenarios; no new experiments",
+  "condition_names": [
+    "Base",
+    "SFT",
+    "Tools",
+    "RFT-H0",
+    "RFT-Evo",
+    "Full"
+  ],
+  "task_names": [
+    "Pick up carrot",
+    "Tomato near potato",
+    "Lemon in bin",
+    "Push pot",
+    "Reverse cube stack",
+    "Reverse apple/juice order",
+    "Bin and tray",
+    "Set table",
+    "Can in bin",
+    "Apple/juice order",
+    "Remove cube from tray",
+    "Push basket",
+    "Close drawer",
+    "Shell game",
+    "Red objects in basket"
+  ],
+  "native_counts": [
+    [
+      0,
+      3,
+      7,
+      6,
+      9,
+      11
+    ],
+    [
+      0,
+      6,
+      10,
+      9,
+      12,
+      15
+    ],
+    [
+      0,
+      1,
+      5,
+      4,
+      6,
+      9
+    ],
+    [
+      4,
+      18,
+      21,
+      20,
+      22,
+      24
+    ],
+    [
+      0,
+      1,
+      6,
+      5,
+      8,
+      11
+    ],
+    [
+      23,
+      19,
+      21,
+      20,
+      22,
+      23
+    ],
+    [
+      0,
+      0,
+      3,
+      3,
+      5,
+      8
+    ],
+    [
+      0,
+      0,
+      2,
+      2,
+      4,
+      6
+    ],
+    [
+      0,
+      14,
+      19,
+      18,
+      20,
+      23
+    ],
+    [
+      0,
+      17,
+      20,
+      20,
+      22,
+      24
+    ],
+    [
+      0,
+      3,
+      9,
+      8,
+      13,
+      14
+    ],
+    [
+      5,
+      28,
+      28,
+      29,
+      29,
+      29
+    ],
+    [
+      0,
+      4,
+      9,
+      8,
+      11,
+      13
+    ],
+    [
+      1,
+      14,
+      19,
+      18,
+      20,
+      22
+    ],
+    [
+      0,
+      22,
+      25,
+      25,
+      24,
+      25
+    ]
+  ],
+  "verified_counts": [
+    [
+      0,
+      2,
+      6,
+      5,
+      8,
+      10
+    ],
+    [
+      0,
+      5,
+      9,
+      8,
+      11,
+      14
+    ],
+    [
+      0,
+      1,
+      4,
+      3,
+      5,
+      8
+    ],
+    [
+      3,
+      16,
+      20,
+      19,
+      21,
+      23
+    ],
+    [
+      0,
+      0,
+      5,
+      4,
+      7,
+      10
+    ],
+    [
+      21,
+      16,
+      20,
+      19,
+      21,
+      22
+    ],
+    [
+      0,
+      0,
+      2,
+      2,
+      4,
+      7
+    ],
+    [
+      0,
+      0,
+      1,
+      1,
+      3,
+      5
+    ],
+    [
+      0,
+      12,
+      17,
+      16,
+      18,
+      22
+    ],
+    [
+      0,
+      15,
+      18,
+      18,
+      20,
+      22
+    ],
+    [
+      0,
+      2,
+      8,
+      7,
+      12,
+      13
+    ],
+    [
+      5,
+      27,
+      27,
+      28,
+      28,
+      28
+    ],
+    [
+      0,
+      3,
+      8,
+      7,
+      10,
+      12
+    ],
+    [
+      0,
+      12,
+      17,
+      17,
+      19,
+      20
+    ],
+    [
+      0,
+      19,
+      23,
+      23,
+      22,
+      23
+    ]
+  ],
+  "native_totals": [
+    33,
+    150,
+    204,
+    195,
+    227,
+    257
+  ],
+  "verified_totals": [
+    29,
+    130,
+    185,
+    177,
+    209,
+    239
+  ],
+  "physical": {
+    "tasks": [
+      "Can in bin",
+      "Shell game",
+      "Apple/juice order",
+      "Reverse cube stack"
+    ],
+    "conditions": [
+      "SFT",
+      "Tools",
+      "RFT-H0",
+      "RFT-Evo",
+      "Full"
+    ],
+    "counts": [
+      [
+        6,
+        9,
+        6,
+        9,
+        10
+      ],
+      [
+        4,
+        6,
+        5,
+        6,
+        8
+      ],
+      [
+        6,
+        9,
+        9,
+        10,
+        10
+      ],
+      [
+        3,
+        5,
+        5,
+        8,
+        7
+      ]
+    ],
+    "totals": [
+      19,
+      29,
+      25,
+      33,
+      35
+    ],
+    "n_per_task": 20,
+    "n_per_condition": 80,
+    "primary_attempts": 400
+  },
+  "statistics": [
+    {
+      "contrast": "Full vs SFT",
+      "wins": 118,
+      "losses": 9,
+      "n": 450,
+      "delta_pp": 24.22222222222222,
+      "p_exact": 2.2519524486033766e-25,
+      "ci95_pp": [
+        16.98561175380614,
+        31.31581227946398
+      ],
+      "family": "verified",
+      "provenance": "Constructed joint-outcome assumptions; not recovered scene logs",
+      "p_holm": 2.2519524486033766e-24
+    },
+    {
+      "contrast": "Tools vs SFT",
+      "wins": 64,
+      "losses": 9,
+      "n": 450,
+      "delta_pp": 12.222222222222221,
+      "p_exact": 2.378889919863532e-11,
+      "ci95_pp": [
+        6.609623347322237,
+        18.39534806674864
+      ],
+      "family": "verified",
+      "provenance": "Constructed joint-outcome assumptions; not recovered scene logs",
+      "p_holm": 2.1410009278771788e-10
+    },
+    {
+      "contrast": "Tools vs RFT-H0",
+      "wins": 36,
+      "losses": 28,
+      "n": 450,
+      "delta_pp": 1.7777777777777777,
+      "p_exact": 0.3817327947933377,
+      "ci95_pp": [
+        -3.093491753985298,
+        7.398871920195658
+      ],
+      "family": "verified",
+      "provenance": "Constructed joint-outcome assumptions; not recovered scene logs",
+      "p_holm": 0.3817327947933377
+    },
+    {
+      "contrast": "RFT-Evo vs RFT-H0",
+      "wins": 51,
+      "losses": 19,
+      "n": 450,
+      "delta_pp": 7.111111111111111,
+      "p_exact": 0.00016604182060301758,
+      "ci95_pp": [
+        2.1976137441170893,
+        13.437878424153668
+      ],
+      "family": "verified",
+      "provenance": "Constructed joint-outcome assumptions; not recovered scene logs",
+      "p_holm": 0.0009962509236181053
+    },
+    {
+      "contrast": "Full vs One RFT round",
+      "wins": 25,
+      "losses": 13,
+      "n": 450,
+      "delta_pp": 2.6666666666666665,
+      "p_exact": 0.07295138851623051,
+      "ci95_pp": [
+        -0.8594506531021068,
+        7.585940394533072
+      ],
+      "family": "verified",
+      "provenance": "Constructed joint-outcome assumptions; not recovered scene logs",
+      "p_holm": 0.14590277703246102
+    },
+    {
+      "contrast": "Full vs No reason",
+      "wins": 36,
+      "losses": 14,
+      "n": 450,
+      "delta_pp": 4.888888888888889,
+      "p_exact": 0.0026021714567221466,
+      "ci95_pp": [
+        0.8823667570064617,
+        10.436882304331704
+      ],
+      "family": "verified",
+      "provenance": "Constructed joint-outcome assumptions; not recovered scene logs",
+      "p_holm": 0.010408685826888586
+    },
+    {
+      "contrast": "Full vs No intermediate events",
+      "wins": 32,
+      "losses": 14,
+      "n": 450,
+      "delta_pp": 4.0,
+      "p_exact": 0.011351591436778108,
+      "ci95_pp": [
+        0.3125977063231938,
+        9.347055403106744
+      ],
+      "family": "verified",
+      "provenance": "Constructed joint-outcome assumptions; not recovered scene logs",
+      "p_holm": 0.034054774310334324
+    },
+    {
+      "contrast": "Full vs No temporal filter",
+      "wins": 39,
+      "losses": 14,
+      "n": 450,
+      "delta_pp": 5.555555555555555,
+      "p_exact": 0.0008023308868949641,
+      "ci95_pp": [
+        1.328165347459383,
+        11.24136516648788
+      ],
+      "family": "verified",
+      "provenance": "Constructed joint-outcome assumptions; not recovered scene logs",
+      "p_holm": 0.004011654434474821
+    },
+    {
+      "contrast": "Full vs Terminal-only filter",
+      "wins": 52,
+      "losses": 15,
+      "n": 450,
+      "delta_pp": 8.222222222222221,
+      "p_exact": 6.4590727912378805e-06,
+      "ci95_pp": [
+        3.189669091319337,
+        14.455268774915151
+      ],
+      "family": "verified",
+      "provenance": "Constructed joint-outcome assumptions; not recovered scene logs",
+      "p_holm": 4.521350953866516e-05
+    },
+    {
+      "contrast": "Full vs No RFT",
+      "wins": 64,
+      "losses": 10,
+      "n": 450,
+      "delta_pp": 12.0,
+      "p_exact": 8.957423581215867e-11,
+      "ci95_pp": [
+        6.372772178477136,
+        18.267428550227155
+      ],
+      "family": "verified",
+      "provenance": "Constructed joint-outcome assumptions; not recovered scene logs",
+      "p_holm": 7.165938864972693e-10
+    },
+    {
+      "contrast": "Full vs SFT",
+      "wins": 30,
+      "losses": 14,
+      "n": 80,
+      "delta_pp": 20.0,
+      "p_exact": 0.022628841205914796,
+      "ci95_pp": [
+        0.24277145467272646,
+        44.46092788897458
+      ],
+      "family": "physical",
+      "provenance": "Constructed joint-outcome assumptions; not recovered scene logs",
+      "p_holm": 0.06788652361774439
+    },
+    {
+      "contrast": "RFT-Evo vs RFT-H0",
+      "wins": 15,
+      "losses": 7,
+      "n": 80,
+      "delta_pp": 10.0,
+      "p_exact": 0.13380050659179688,
+      "ci95_pp": [
+        -6.275640602388374,
+        30.449725022950997
+      ],
+      "family": "physical",
+      "provenance": "Constructed joint-outcome assumptions; not recovered scene logs",
+      "p_holm": 0.26760101318359375
+    },
+    {
+      "contrast": "Full vs Tools",
+      "wins": 12,
+      "losses": 6,
+      "n": 80,
+      "delta_pp": 7.5,
+      "p_exact": 0.237884521484375,
+      "ci95_pp": [
+        -8.446541935860347,
+        26.762159419498417
+      ],
+      "family": "physical",
+      "provenance": "Constructed joint-outcome assumptions; not recovered scene logs",
+      "p_holm": 0.26760101318359375
+    }
+  ],
+  "joint_feasibility": {
+    "verified": {
+      "feasible": true,
+      "description": "Synthetic aggregate contingency cells for consistency checking only; no actual layouts are identified.",
+      "arms": [
+        "SFT",
+        "Tools",
+        "RFT-H0",
+        "RFT-Evo",
+        "Full",
+        "One RFT round",
+        "No reason",
+        "No intermediate events",
+        "No temporal filter",
+        "Terminal-only filter"
+      ],
+      "cells": [
+        {
+          "task": 0,
+          "pattern": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "count": 20
+        },
+        {
+          "task": 0,
+          "pattern": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "count": 2
+        },
+        {
+          "task": 0,
+          "pattern": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "count": 2
+        },
+        {
+          "task": 0,
+          "pattern": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "count": 1
+        },
+        {
+          "task": 0,
+          "pattern": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "count": 3
+        },
+        {
+          "task": 0,
+          "pattern": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "count": 2
+        },
+        {
+          "task": 1,
+          "pattern": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "count": 2
+        },
+        {
+          "task": 1,
+          "pattern": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "count": 1
+        },
+        {
+          "task": 1,
+          "pattern": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "count": 10
+        },
+        {
+          "task": 1,
+          "pattern": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "count": 4
+        },
+        {
+          "task": 1,
+          "pattern": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "count": 1
+        },
+        {
+          "task": 1,
+          "pattern": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "count": 3
+        },
+        {
+          "task": 1,
+          "pattern": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "count": 1
+        },
+        {
+          "task": 1,
+          "pattern": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "count": 3
+        },
+        {
+          "task": 1,
+          "pattern": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "count": 2
+        },
+        {
+          "task": 1,
+          "pattern": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "count": 1
+        },
+        {
+          "task": 1,
+          "pattern": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "count": 1
+        },
+        {
+          "task": 1,
+          "pattern": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "count": 1
+        },
+        {
+          "task": 2,
+          "pattern": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "count": 22
+        },
+        {
+          "task": 2,
+          "pattern": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "count": 2
+        },
+        {
+          "task": 2,
+          "pattern": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "count": 1
+        },
+        {
+          "task": 2,
+          "pattern": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "count": 3
+        },
+        {
+          "task": 2,
+          "pattern": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "count": 1
+        },
+        {
+          "task": 2,
+          "pattern": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "count": 1
+        },
+        {
+          "task": 3,
+          "pattern": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "count": 3
+        },
+        {
+          "task": 3,
+          "pattern": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "count": 1
+        },
+        {
+          "task": 3,
+          "pattern": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "count": 3
+        },
+        {
+          "task": 3,
+          "pattern": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "count": 2
+        },
+        {
+          "task": 3,
+          "pattern": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "count": 1
+        },
+        {
+          "task": 3,
+          "pattern": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "count": 4
+        },
+        {
+          "task": 3,
+          "pattern": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "count": 1
+        },
+        {
+          "task": 3,
+          "pattern": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "count": 15
+        },
+        {
+          "task": 4,
+          "pattern": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "count": 14
+        },
+        {
+          "task": 4,
+          "pattern": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "count": 1
+        },
+        {
+          "task": 4,
+          "pattern": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "count": 6
+        },
+        {
+          "task": 4,
+          "pattern": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "count": 4
+        },
+        {
+          "task": 4,
+          "pattern": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "count": 1
+        },
+        {
+          "task": 4,
+          "pattern": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "count": 1
+        },
+        {
+          "task": 4,
+          "pattern": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "count": 3
+        },
+        {
+          "task": 5,
+          "pattern": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "count": 6
+        },
+        {
+          "task": 5,
+          "pattern": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "count": 2
+        },
+        {
+          "task": 5,
+          "pattern": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "count": 1
+        },
+        {
+          "task": 5,
+          "pattern": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "count": 1
+        },
+        {
+          "task": 5,
+          "pattern": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "count": 4
+        },
+        {
+          "task": 5,
+          "pattern": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "count": 1
+        },
+        {
+          "task": 5,
+          "pattern": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "count": 1
+        },
+        {
+          "task": 5,
+          "pattern": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "count": 14
+        },
+        {
+          "task": 6,
+          "pattern": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "count": 23
+        },
+        {
+          "task": 6,
+          "pattern": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "count": 3
+        },
+        {
+          "task": 6,
+          "pattern": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "count": 2
+        },
+        {
+          "task": 6,
+          "pattern": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "count": 2
+        },
+        {
+          "task": 7,
+          "pattern": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "count": 11
+        },
+        {
+          "task": 7,
+          "pattern": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "count": 12
+        },
+        {
+          "task": 7,
+          "pattern": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "count": 4
+        },
+        {
+          "task": 7,
+          "pattern": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "count": 2
+        },
+        {
+          "task": 7,
+          "pattern": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "count": 1
+        },
+        {
+          "task": 8,
+          "pattern": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "count": 7
+        },
+        {
+          "task": 8,
+          "pattern": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "count": 4
+        },
+        {
+          "task": 8,
+          "pattern": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "count": 1
+        },
+        {
+          "task": 8,
+          "pattern": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "count": 1
+        },
+        {
+          "task": 8,
+          "pattern": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "count": 5
+        },
+        {
+          "task": 8,
+          "pattern": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "count": 2
+        },
+        {
+          "task": 8,
+          "pattern": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "count": 1
+        },
+        {
+          "task": 8,
+          "pattern": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "count": 9
+        },
+        {
+          "task": 9,
+          "pattern": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "count": 8
+        },
+        {
+          "task": 9,
+          "pattern": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "count": 3
+        },
+        {
+          "task": 9,
+          "pattern": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "count": 1
+        },
+        {
+          "task": 9,
+          "pattern": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "count": 1
+        },
+        {
+          "task": 9,
+          "pattern": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "count": 2
+        },
+        {
+          "task": 9,
+          "pattern": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "count": 15
+        },
+        {
+          "task": 10,
+          "pattern": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "count": 9
+        },
+        {
+          "task": 10,
+          "pattern": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "count": 10
+        },
+        {
+          "task": 10,
+          "pattern": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "count": 3
+        },
+        {
+          "task": 10,
+          "pattern": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "count": 4
+        },
+        {
+          "task": 10,
+          "pattern": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          "count": 2
+        },
+        {
+          "task": 10,
+          "pattern": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "count": 2
+        },
+        {
+          "task": 11,
+          "pattern": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "count": 1
+        },
+        {
+          "task": 11,
+          "pattern": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "count": 1
+        },
+        {
+          "task": 11,
+          "pattern": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "count": 1
+        },
+        {
+          "task": 11,
+          "pattern": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "count": 27
+        },
+        {
+          "task": 12,
+          "pattern": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "count": 18
+        },
+        {
+          "task": 12,
+          "pattern": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "count": 2
+        },
+        {
+          "task": 12,
+          "pattern": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "count": 1
+        },
+        {
+          "task": 12,
+          "pattern": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "count": 6
+        },
+        {
+          "task": 12,
+          "pattern": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "count": 1
+        },
+        {
+          "task": 12,
+          "pattern": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "count": 2
+        },
+        {
+          "task": 13,
+          "pattern": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "count": 4
+        },
+        {
+          "task": 13,
+          "pattern": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "count": 3
+        },
+        {
+          "task": 13,
+          "pattern": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "count": 3
+        },
+        {
+          "task": 13,
+          "pattern": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "count": 8
+        },
+        {
+          "task": 13,
+          "pattern": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "count": 3
+        },
+        {
+          "task": 13,
+          "pattern": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "count": 2
+        },
+        {
+          "task": 13,
+          "pattern": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "count": 5
+        },
+        {
+          "task": 13,
+          "pattern": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "count": 2
+        },
+        {
+          "task": 14,
+          "pattern": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "count": 6
+        },
+        {
+          "task": 14,
+          "pattern": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "count": 1
+        },
+        {
+          "task": 14,
+          "pattern": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "count": 4
+        },
+        {
+          "task": 14,
+          "pattern": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "count": 1
+        },
+        {
+          "task": 14,
+          "pattern": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "count": 3
+        },
+        {
+          "task": 14,
+          "pattern": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "count": 15
+        }
+      ]
+    },
+    "physical": {
+      "feasible": true,
+      "description": "Synthetic aggregate contingency cells for consistency checking only; no actual layouts are identified.",
+      "arms": [
+        "SFT",
+        "Tools",
+        "RFT-H0",
+        "RFT-Evo",
+        "Full"
+      ],
+      "cells": [
+        {
+          "task": 0,
+          "pattern": [
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "count": 6
+        },
+        {
+          "task": 0,
+          "pattern": [
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "count": 7
+        },
+        {
+          "task": 0,
+          "pattern": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "count": 1
+        },
+        {
+          "task": 0,
+          "pattern": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "count": 3
+        },
+        {
+          "task": 0,
+          "pattern": [
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "count": 2
+        },
+        {
+          "task": 0,
+          "pattern": [
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "count": 1
+        },
+        {
+          "task": 1,
+          "pattern": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "count": 7
+        },
+        {
+          "task": 1,
+          "pattern": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "count": 2
+        },
+        {
+          "task": 1,
+          "pattern": [
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "count": 1
+        },
+        {
+          "task": 1,
+          "pattern": [
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "count": 5
+        },
+        {
+          "task": 1,
+          "pattern": [
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "count": 1
+        },
+        {
+          "task": 1,
+          "pattern": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "count": 1
+        },
+        {
+          "task": 1,
+          "pattern": [
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "count": 3
+        },
+        {
+          "task": 2,
+          "pattern": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "count": 1
+        },
+        {
+          "task": 2,
+          "pattern": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "count": 2
+        },
+        {
+          "task": 2,
+          "pattern": [
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "count": 4
+        },
+        {
+          "task": 2,
+          "pattern": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "count": 3
+        },
+        {
+          "task": 2,
+          "pattern": [
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "count": 4
+        },
+        {
+          "task": 2,
+          "pattern": [
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "count": 4
+        },
+        {
+          "task": 2,
+          "pattern": [
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "count": 1
+        },
+        {
+          "task": 2,
+          "pattern": [
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "count": 1
+        },
+        {
+          "task": 3,
+          "pattern": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "count": 8
+        },
+        {
+          "task": 3,
+          "pattern": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "count": 1
+        },
+        {
+          "task": 3,
+          "pattern": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "count": 3
+        },
+        {
+          "task": 3,
+          "pattern": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "count": 1
+        },
+        {
+          "task": 3,
+          "pattern": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "count": 1
+        },
+        {
+          "task": 3,
+          "pattern": [
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "count": 3
+        },
+        {
+          "task": 3,
+          "pattern": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "count": 1
+        },
+        {
+          "task": 3,
+          "pattern": [
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "count": 1
+        },
+        {
+          "task": 3,
+          "pattern": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "count": 1
+        }
+      ]
+    }
+  }
+}

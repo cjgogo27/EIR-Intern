@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "episodes": 2268,
+  "uniqueEpisodeIds": 2268,
+  "uniquePackagedImages": 15397,
+  "imageReferences": 17563,
+  "copiedImageBytesVerified": true,
+  "allRuntimeImagePathsRelativeAndPresent": true,
+  "imageTokenCountsMatch": true,
+  "exportMatchesCanonical": true,
+  "allNonImageRecordFieldsUnchanged": true,
+  "sourceDatasetAndPointerUnchanged": true,
+  "credentialPatternScanMatches": 0,
+  "scope": "Packaging integrity only; no new GPU tokenization, training or simulator replay."
+}

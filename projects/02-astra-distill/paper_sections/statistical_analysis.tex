@@ -1,0 +1,13 @@
+\begin{revision}
+\section{Paired Statistical Analysis}
+For each contrast, the shared layout is the paired unit. A win means that only the first condition succeeds, and a loss means that only the second succeeds. With $w$ wins, $l$ losses and $n$ layouts, the estimated difference is $(w-l)/n$. Marginal success totals determine $w-l$ but not $w+l$; they therefore do not determine a paired $p$ value. Table~\ref{tab:pairedstats} explicitly supplies both counts for every test.
+
+We use a two-sided exact McNemar test: conditional on $m=w+l$ discordant pairs, the number of wins has a $\mathrm{Binomial}(m,1/2)$ distribution under the null. The reported $p$ values sum binomial outcomes at least as extreme as the observation. Holm correction is applied separately to the ten primary-verifier and three physical comparisons. The small simulation differences of eight and twelve verified successes fail the unadjusted 0.05 criterion and therefore also fail the adjusted criterion. Nonsignificance does not establish equivalence.
+
+For a conservative paired confidence interval, let $q$ be the probability of a discordant pair and $\theta$ the probability that its direction is a win. Then $\Delta=q(2\theta-1)$. We form exact 97.5\% Clopper--Pearson intervals for $q$ from $m/n$ and for $\theta$ from $w/m$. Taking the minimum and maximum of $q(2\theta-1)$ over the resulting rectangle gives at least 95\% coverage by the union bound under the paired Bernoulli model. This method retains pairing and is conservative for small physical samples. The intervals are pointwise, not simultaneous confidence bands across comparisons.
+
+Inference conditions on the selected task mixture and model checkpoints, treating sampled layouts as independent paired units and assuming the corresponding paired-outcome model. It does not quantify uncertainty over all possible tasks or training runs. The 31 hold frames in an episode, repeated model conditions, and shared test scenes across three training seeds do not increase the independent layout count. Task-stratified means are descriptive; no unseen-task population claim is inferred from eight fixed tasks.
+
+The primary-verifier 2-by-2 contrast uses SFT/Tools and RFT-Evo/Full. Its descriptive interaction is $(30-55)/450=-5.56$ percentage points. The native diagnostic retains $(30-54)/450=-5.33$ points. Pairwise margins alone do not determine the covariance needed for an interaction interval. We report the interaction descriptively instead of attaching an independent-samples test. The source-data-trained student with $H_\star$ is absent, and an equal-budget 160-record Astra-data update is also absent. Neither missing cell is filled by extrapolation.
+\end{revision}
+\input{tables/supplement/paired_statistics}

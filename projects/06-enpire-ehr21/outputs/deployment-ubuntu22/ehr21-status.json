@@ -1,0 +1,32 @@
+{
+  "verified_on": "2026-11-19 Asia/Shanghai",
+  "ros_humble_installed": true,
+  "missing_libraries": [],
+  "simulation_started": true,
+  "launch_mode": "-sg; hardware:=false; ehr_half_gripper",
+  "mujoco_version": "3.3.7",
+  "nodes_observed": [
+    "/ehr21g_half_test/main_controller",
+    "/ehr21g_half_test/robot_state_publisher",
+    "/ehr21g_half_test/joy_stick_publisher",
+    "/ehr21g_half_test/rviz2"
+  ],
+  "windows_observed": [
+    "MuJoCo : ehr21g_half",
+    "RViz"
+  ],
+  "user_confirmed_window": true,
+  "startup_check": "passed",
+  "motion_task_test": "not performed",
+  "state_after_verification": "stopped; no remaining test processes or ROS nodes",
+  "warnings": [
+    "Software OpenGL renderer llvmpipe; accelerated rendering not established",
+    "Real-time scheduling and /dev/cpu_dma_latency permissions unavailable",
+    "No joystick receiver connected",
+    "Some model joint position/velocity sensors are absent",
+    "Bundled configuration intentionally enables simulation_feedback_error for torso_31/torso_33",
+    "Flight recorder recorded sdk_communication fault; cause not established by startup verification"
+  ],
+  "physical_robot_motion_commanded": false,
+  "log": "outputs/deployment-ubuntu22/ehr21-simulation.log"
+}

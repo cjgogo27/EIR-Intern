@@ -1,0 +1,70 @@
+{
+  "services": [
+    {
+      "name": "sam3",
+      "kind": "http",
+      "endpoint": "http://127.0.0.1:6767/health",
+      "status": "healthy",
+      "http_status": 200,
+      "detail": "{\"status\":\"ok\",\"native_provenance\":{\"implementation\":\"meta_native_sam3\",\"checkpoint_sha256\":\"9999e2341ceef5e136daa386eec",
+      "latency_ms": 2.3484230041503906,
+      "tools": [
+        "segment_object",
+        "segment_all_objects",
+        "sample_grasp_pose_2d",
+        "sample_grasp_pose_3d_bb",
+        "sample_grasp_pose_anygrasp"
+      ],
+      "required": false
+    },
+    {
+      "name": "anygrasp",
+      "kind": "http",
+      "endpoint": "http://localhost:8122/health",
+      "status": "unreachable",
+      "error": "<urlopen error [Errno 111] Connection refused>",
+      "latency_ms": 1.546621322631836,
+      "tools": [
+        "sample_grasp_pose_anygrasp"
+      ],
+      "required": false
+    },
+    {
+      "name": "bundlesdf",
+      "kind": "http",
+      "endpoint": "http://localhost:8119/health",
+      "status": "unreachable",
+      "error": "<urlopen error [Errno 111] Connection refused>",
+      "latency_ms": 0.3829002380371094,
+      "tools": [
+        "detect_object",
+        "detect_objects_oneshot",
+        "end_detection",
+        "list_detections"
+      ],
+      "required": false
+    },
+    {
+      "name": "vlm",
+      "kind": "http",
+      "endpoint": "http://127.0.0.1:8402/v1/models",
+      "backend": "qwen",
+      "expected_model": "Qwen3-VL-8B-Instruct-FP8",
+      "status": "healthy",
+      "http_status": 200,
+      "detail": "{\"object\":\"list\",\"data\":[{\"id\":\"Qwen3-VL-8B-Instruct-FP8\",\"object\":\"model\",\"created\":1795084481,\"owned_by\":\"vllm\",\"root\"",
+      "latency_ms": 21.111726760864258,
+      "tools": [
+        "vlm_query"
+      ],
+      "required": false
+    }
+  ],
+  "vlm": {
+    "backend": "qwen",
+    "model": "Qwen3-VL-8B-Instruct-FP8",
+    "api_url": "http://127.0.0.1:8402/v1"
+  },
+  "hardware_accessed": false,
+  "motion_commands_sent": 0
+}

@@ -1,0 +1,65 @@
+{
+  "robot": "EHR21G Half Gripper",
+  "source_kind": "user_supplied_local_snapshot",
+  "branch": "master",
+  "commit": "b58267ba718a5ae12a1fdd2e5811ce2dc274b7ad",
+  "files": {
+    "ehr21g_half.urdf": {
+      "path": "ehr_description/ehr21g_half_description/urdf/ehr21g_half.urdf",
+      "sha256": "3baae65e1b0623a8141d7e5b3d9ccf8bbdfd83b95a4a80c5ef64dfe6476fa518",
+      "mass_kg": 53.03483401,
+      "mesh_reference_count": 36,
+      "missing_meshes": [],
+      "same_non_inertial_structure_as_installed": true,
+      "installed_sha256": "648a6e0bf91104413e0555cf79da18131f424412feef3fc7535e418135b0ef3a"
+    },
+    "ehr21g_half_pin.urdf": {
+      "path": "ehr_description/ehr21g_half_description/urdf/ehr21g_half_pin.urdf",
+      "sha256": "ad16e2235ed9198e3ed19c2660904ff5ddcba9a9caf9ccc0bd4973cd3c312364",
+      "mass_kg": 52.92505625,
+      "mesh_reference_count": 28,
+      "missing_meshes": [],
+      "same_non_inertial_structure_as_installed": true,
+      "installed_sha256": "b683eccbef028ef1295a107b7afbc42f6e7042904ee582179149ec03035df39a"
+    },
+    "ehr21g_half.xml": {
+      "path": "ehr_description/ehr21g_half_description/urdf/ehr21g_half.xml",
+      "sha256": "a70ed805e194b9ea459443872dc7da2341ee8a122aac8fbe20704a82081a9423",
+      "mass_kg": 53.034834010000004,
+      "mesh_reference_count": 36,
+      "missing_meshes": [],
+      "same_non_inertial_structure_as_installed": true,
+      "installed_sha256": "895218a660e6fb81877fa61730e7753631817f46eb777e2cc8a82d52b79db66c",
+      "actuator_count": 21,
+      "equality_count": 6,
+      "camera_count": 0
+    },
+    "ehr21g_half_precise.xml": {
+      "path": "ehr_description/ehr21g_half_description/urdf/ehr21g_half_precise.xml",
+      "sha256": "bd1d308a6b55b6e3b57946ec703250ff58d8851b5df7b263e24afef33530a92e",
+      "mass_kg": 53.034834010000004,
+      "mesh_reference_count": 1464,
+      "missing_meshes": [],
+      "same_non_inertial_structure_as_installed": true,
+      "installed_sha256": "ce3ec45993b70a68b1d3bd6d6749f8b5d81b79d7de19d4ae6671ccd3e6dc0a18",
+      "actuator_count": 0,
+      "equality_count": 2,
+      "camera_count": 0
+    }
+  },
+  "selection": {
+    "tcp_and_geometry": "ehr_description/ehr21g_half_description/urdf/ehr21g_half.urdf",
+    "planning_reference": "ehr_description/ehr21g_half_description/urdf/ehr21g_half_pin.urdf",
+    "next_control_simulation_candidate": "ehr_description/ehr21g_half_description/urdf/ehr21g_half.xml",
+    "offline_contact_reference": "ehr_description/ehr21g_half_description/urdf/ehr21g_half_precise.xml",
+    "live_controller_model_changed": false
+  },
+  "notes": [
+    "Precise XML has no actuators or waist/wrist closure constraints; it is not a drop-in replacement for the control model.",
+    "Precise XML uses environment-only contacts; planning must separately check self-collisions.",
+    "Camera meshes and mounting geometry do not provide an RGB-D image stream or calibrated intrinsics.",
+    "The new default control XML updates inertia; controller tracking must be revalidated before switching the live model.",
+    "TCP local +Z offsets remain user configurable; no grasping accuracy is established."
+  ],
+  "working_tree_clean": true
+}

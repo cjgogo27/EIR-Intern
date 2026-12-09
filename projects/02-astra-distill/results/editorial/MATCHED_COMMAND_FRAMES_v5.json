@@ -1,0 +1,2004 @@
+[
+  {
+    "action_index": 4,
+    "provider_call": 4,
+    "conversation_index": 7,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "leftmost green cup"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 4,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "leftmost green cup"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.05225, \"next_check\": \"Lift and inspect whether the intended object follows.\", \"grasp_center\": [0.21967083761146014, 0.21247966563387513, 0.1291914575334066], \"suggested_clearance_lift\": [0.21967083761146014, 0.21247966563387513, 0.2515655235745749], \"clearance_margin_m\": 0.02, \"contact_mode\": \"CAD fingertip\", \"tip_offset_from_middle_pad_m\": 0.03323891100000001, \"contact_tracking_error_m\": 0.00012137639590221993}",
+      "ok": true,
+      "seconds": 9.434180736541748,
+      "start_sim_time": 16.900000000001512,
+      "end_sim_time": 30.39999999999403
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_E_final_892304_r2/episodes/NoReason_s1/shell_game_892304_H0/native/images/trial_0000_message0007_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_E_final_892304_r2/episodes/NoReason_s1/shell_game_892304_H0/native/images/trial_0000_message0009_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "783d8ef424d7bd7e065aeb76e47053fa171fb3d4fa6c48fa4388acc7923e70e3",
+    "after_sha256": "957c301e471eaa722540cb6a9058d6e883ae88b7eda45760230f073a9296913e",
+    "case": "C01",
+    "variant": "H0"
+  },
+  {
+    "action_index": 20,
+    "provider_call": 20,
+    "conversation_index": 39,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "red cube"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 20,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "red cube"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.03178, \"next_check\": \"Lift and inspect whether the intended object follows.\", \"grasp_center\": [0.29018449458384404, 0.0882279479859824, 0.04990422361076394], \"suggested_clearance_lift\": [0.29018449458384404, 0.0882279479859824, 0.0987513439488007], \"clearance_margin_m\": 0.02, \"contact_mode\": \"CAD fingertip\", \"tip_offset_from_middle_pad_m\": 0.03323891100000001, \"contact_tracking_error_m\": 8.379478273659848e-05}",
+      "ok": true,
+      "seconds": 6.5592687129974365,
+      "start_sim_time": 149.89999999998764,
+      "end_sim_time": 165.55000000006237
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_E_final_892304_r2/episodes/Full_s2/shell_game_892304_EVOLVED/native/images/trial_0000_message0039_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_E_final_892304_r2/episodes/Full_s2/shell_game_892304_EVOLVED/native/images/trial_0000_message0041_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "d3c9a2ed7b590ce664cad480692444c3422d86d859fcadab1825eabe4f76d894",
+    "after_sha256": "9ae133de934e578b860009de667dbad780704fc2c23e5e9e7490ee25caa3b860",
+    "case": "C01",
+    "variant": "Full_s2"
+  },
+  {
+    "action_index": 24,
+    "provider_call": 24,
+    "conversation_index": 47,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "red cube"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 24,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "red cube"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.03212, \"next_check\": \"Lift and inspect whether the intended object follows.\", \"grasp_center\": [0.2951597101720235, 0.08814702663588969, 0.049969970474751504], \"suggested_clearance_lift\": [0.2951597101720235, 0.08814702663588969, 0.09871728132914966], \"clearance_margin_m\": 0.02, \"contact_mode\": \"CAD fingertip\", \"tip_offset_from_middle_pad_m\": 0.03323891100000001, \"contact_tracking_error_m\": 6.24058388047198e-05}",
+      "ok": true,
+      "seconds": 6.2494895458221436,
+      "start_sim_time": 148.29999999998,
+      "end_sim_time": 163.85000000005425
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_E_final_892304_r2/episodes/NoReason_s2/shell_game_892304_EVOLVED/native/images/trial_0000_message0047_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_E_final_892304_r2/episodes/NoReason_s2/shell_game_892304_EVOLVED/native/images/trial_0000_message0049_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "7abf094e49938e3c6195bd8f3087a4179704632fb09c24ee2dd6e7c389e4be2e",
+    "after_sha256": "c9d49af23fd715756cf7cc78cec9a2a023d5fa1f627e2cf1876f95d1e248dd1f",
+    "case": "C01",
+    "variant": "NoReason_s2"
+  },
+  {
+    "action_index": 3,
+    "provider_call": 3,
+    "conversation_index": 5,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "can"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 3,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "can"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.04939, \"next_check\": \"Lift and inspect whether the intended object follows.\"}",
+      "ok": true,
+      "seconds": 5.621636390686035,
+      "start_sim_time": 18.80000000000046,
+      "end_sim_time": 33.399999999994854
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_E_final_893303_r2/episodes/H0/can_in_bin_893303_H0/native/images/trial_0000_message0005_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_E_final_893303_r2/episodes/H0/can_in_bin_893303_H0/native/images/trial_0000_message0007_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "3805559606ed0f7d630ff9720bc4570b51217f0bb335f3959d0dcb05664af8e6",
+    "after_sha256": "07dd936a50040420008af9ec11cc4865f527fb45856a086b8418c2ff3253d266",
+    "case": "C02",
+    "variant": "H0"
+  },
+  {
+    "action_index": 3,
+    "provider_call": 3,
+    "conversation_index": 5,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "can"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 3,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "can"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.0494, \"next_check\": \"Lift and inspect whether the intended object follows.\"}",
+      "ok": true,
+      "seconds": 5.541044473648071,
+      "start_sim_time": 18.80000000000046,
+      "end_sim_time": 33.64999999999516
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_E_final_893303_r2/episodes/Full_s2/can_in_bin_893303_EVOLVED/native/images/trial_0000_message0005_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_E_final_893303_r2/episodes/Full_s2/can_in_bin_893303_EVOLVED/native/images/trial_0000_message0007_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "3805559606ed0f7d630ff9720bc4570b51217f0bb335f3959d0dcb05664af8e6",
+    "after_sha256": "22fefcd4ae13c0a6999c570eee9c1a6426d825f1eae7521fe5e19d6f5f5db7f7",
+    "case": "C02",
+    "variant": "Full_s2"
+  },
+  {
+    "action_index": 3,
+    "provider_call": 3,
+    "conversation_index": 5,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "can"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 3,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "can"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.04939, \"next_check\": \"Lift and inspect whether the intended object follows.\"}",
+      "ok": true,
+      "seconds": 5.662975788116455,
+      "start_sim_time": 18.80000000000046,
+      "end_sim_time": 33.54999999999504
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_E_final_893303_r2/episodes/NoReason_s2/can_in_bin_893303_EVOLVED/native/images/trial_0000_message0005_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_E_final_893303_r2/episodes/NoReason_s2/can_in_bin_893303_EVOLVED/native/images/trial_0000_message0007_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "3805559606ed0f7d630ff9720bc4570b51217f0bb335f3959d0dcb05664af8e6",
+    "after_sha256": "645a11441978d9a84270e38d6c16467607dc1548c8b54007974762310b5807e6",
+    "case": "C02",
+    "variant": "NoReason_s2"
+  },
+  {
+    "action_index": 11,
+    "provider_call": 11,
+    "conversation_index": 21,
+    "emitted_call": {
+      "name": "move",
+      "arguments": {
+        "target_position": [
+          0.415,
+          0.003,
+          0.105
+        ]
+      }
+    },
+    "recorded_action": {
+      "provider_call": 11,
+      "tool": "move",
+      "arguments": {
+        "target_position": [
+          0.415,
+          0.003,
+          0.105
+        ]
+      },
+      "result": "{\"move\": \"move_short\", \"landed\": false, \"orientation_error_deg\": 1.294, \"warning\": \"Earlier segments executed; the full target was not reached. Use the current observed pose before planning the next action.\", \"last_segment_error_m\": 0.00765, \"error_m\": 0.02833, \"completed_segments\": 4, \"planned_segments\": 6, \"execution\": \"partial\"}",
+      "ok": true,
+      "seconds": 1.9990594387054443,
+      "start_sim_time": 83.09999999998773,
+      "end_sim_time": 88.0499999999762
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_E_final_894301_r2/episodes/Full_s1/cube_stack_reverse_894301_H0/native/images/trial_0000_message0021_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_E_final_894301_r2/episodes/Full_s1/cube_stack_reverse_894301_H0/native/images/trial_0000_message0023_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "f7163a2031558b03c38938e6a497340c12fd580b70cb42e6b3d7b0e5f3ca53d3",
+    "after_sha256": "4636f47af4b7ea2632840333aa35d77ac3d93d5b8d1c966ffc3553cb84518209",
+    "case": "C03",
+    "variant": "H0"
+  },
+  {
+    "action_index": 11,
+    "provider_call": 11,
+    "conversation_index": 21,
+    "emitted_call": {
+      "name": "move",
+      "arguments": {
+        "target_position": [
+          0.415,
+          0.003,
+          0.105
+        ]
+      }
+    },
+    "recorded_action": {
+      "provider_call": 11,
+      "tool": "move",
+      "arguments": {
+        "target_position": [
+          0.415,
+          0.003,
+          0.105
+        ]
+      },
+      "result": "{\"move\": \"move_short\", \"landed\": false, \"orientation_error_deg\": 1.294, \"warning\": \"Earlier segments executed; the full target was not reached. Use the current observed pose before planning the next action.\", \"last_segment_error_m\": 0.00765, \"error_m\": 0.02833, \"completed_segments\": 4, \"planned_segments\": 6, \"execution\": \"partial\"}",
+      "ok": true,
+      "seconds": 2.0295145511627197,
+      "start_sim_time": 83.09999999998773,
+      "end_sim_time": 88.0499999999762
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_E_final_894301_r2/episodes/Full_s2/cube_stack_reverse_894301_EVOLVED/native/images/trial_0000_message0021_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_E_final_894301_r2/episodes/Full_s2/cube_stack_reverse_894301_EVOLVED/native/images/trial_0000_message0023_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "f7163a2031558b03c38938e6a497340c12fd580b70cb42e6b3d7b0e5f3ca53d3",
+    "after_sha256": "4636f47af4b7ea2632840333aa35d77ac3d93d5b8d1c966ffc3553cb84518209",
+    "case": "C03",
+    "variant": "Full_s2"
+  },
+  {
+    "action_index": 10,
+    "provider_call": 10,
+    "conversation_index": 19,
+    "emitted_call": {
+      "name": "move",
+      "arguments": {
+        "target_position": [
+          0.416,
+          0.008,
+          0.105
+        ]
+      }
+    },
+    "recorded_action": {
+      "provider_call": 10,
+      "tool": "move",
+      "arguments": {
+        "target_position": [
+          0.416,
+          0.008,
+          0.105
+        ]
+      },
+      "result": "{\"move\": \"move_short\", \"landed\": false, \"orientation_error_deg\": 0.4054, \"control\": \"timeout\", \"warning\": \"Earlier segments executed; the full target was not reached. Use the current observed pose before planning the next action.\", \"last_segment_error_m\": 0.02138, \"error_m\": 0.02138, \"completed_segments\": 5, \"planned_segments\": 6, \"execution\": \"partial\"}",
+      "ok": true,
+      "seconds": 2.26842999458313,
+      "start_sim_time": 60.35000000002779,
+      "end_sim_time": 65.90000000002782
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_E_final_894301_r2/episodes/NoReason_s2/cube_stack_reverse_894301_EVOLVED/native/images/trial_0000_message0019_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_E_final_894301_r2/episodes/NoReason_s2/cube_stack_reverse_894301_EVOLVED/native/images/trial_0000_message0021_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "cafdc1e9538d16729fba3b907fc45e1fc6aaaac280c2c3b35a83f7c6c5a15615",
+    "after_sha256": "04ef3230d621cf03e1ec14873579e82c5693bf7e8582c8da1945ef30f06572f8",
+    "case": "C03",
+    "variant": "NoReason_s2"
+  },
+  {
+    "action_index": 3,
+    "provider_call": 3,
+    "conversation_index": 5,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "can"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 3,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "can"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.04927, \"next_check\": \"Lift and inspect whether the intended object follows.\"}",
+      "ok": true,
+      "seconds": 5.595986604690552,
+      "start_sim_time": 14.800000000001612,
+      "end_sim_time": 29.449999999994557
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_E_final_893304_r2/episodes/Full_s1/can_in_bin_893304_H0/native/images/trial_0000_message0005_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_E_final_893304_r2/episodes/Full_s1/can_in_bin_893304_H0/native/images/trial_0000_message0007_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "2a45e6d2ca39637dcd24a72b742d511f8313866e9e221997bbb2f2b8df99b41c",
+    "after_sha256": "be8cf3122aa4e20adcec3876bd9be2736c1911990c330d40c82de5948518d1aa",
+    "case": "C04",
+    "variant": "H0"
+  },
+  {
+    "action_index": 3,
+    "provider_call": 3,
+    "conversation_index": 5,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "can"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 3,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "can"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.04933, \"next_check\": \"Lift and inspect whether the intended object follows.\"}",
+      "ok": true,
+      "seconds": 5.676077127456665,
+      "start_sim_time": 14.800000000001612,
+      "end_sim_time": 29.699999999994418
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_E_final_893304_r2/episodes/Full_s2/can_in_bin_893304_EVOLVED/native/images/trial_0000_message0005_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_E_final_893304_r2/episodes/Full_s2/can_in_bin_893304_EVOLVED/native/images/trial_0000_message0007_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "2a45e6d2ca39637dcd24a72b742d511f8313866e9e221997bbb2f2b8df99b41c",
+    "after_sha256": "61ca8c7ed6402b69368c007a63b5b87b7ec2f6fd1bb4ed7b5346518ed74a223a",
+    "case": "C04",
+    "variant": "Full_s2"
+  },
+  {
+    "action_index": 3,
+    "provider_call": 3,
+    "conversation_index": 5,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "can"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 3,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "can"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.04932, \"next_check\": \"Lift and inspect whether the intended object follows.\"}",
+      "ok": true,
+      "seconds": 5.758029460906982,
+      "start_sim_time": 14.800000000001612,
+      "end_sim_time": 29.599999999994473
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_E_final_893304_r2/episodes/NoReason_s2/can_in_bin_893304_EVOLVED/native/images/trial_0000_message0005_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_E_final_893304_r2/episodes/NoReason_s2/can_in_bin_893304_EVOLVED/native/images/trial_0000_message0007_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "2a45e6d2ca39637dcd24a72b742d511f8313866e9e221997bbb2f2b8df99b41c",
+    "after_sha256": "804c6c6e2feb4555403757dae1151472cb3ba31f660954fa7244bafe80ae7c98",
+    "case": "C04",
+    "variant": "NoReason_s2"
+  },
+  {
+    "action_index": 21,
+    "provider_call": 21,
+    "conversation_index": 41,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "rightmost green cup"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 21,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "rightmost green cup"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.05206, \"next_check\": \"Lift and inspect whether the intended object follows.\", \"grasp_center\": [0.27206741305528176, -0.12290936665020842, 0.12972275797398103], \"suggested_clearance_lift\": [0.27206741305528176, -0.12290936665020842, 0.252161611978147], \"clearance_margin_m\": 0.02, \"contact_mode\": \"CAD fingertip\", \"tip_offset_from_middle_pad_m\": 0.03323891100000001, \"contact_tracking_error_m\": 0.00011759158480076817}",
+      "ok": true,
+      "seconds": 11.676111698150635,
+      "start_sim_time": 168.25000000007526,
+      "end_sim_time": 181.75000000013972
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_1_892001_r2/episodes/candidate/shell_game_892001_EVOLVED/native/images/trial_0000_message0041_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_1_892001_r2/episodes/candidate/shell_game_892001_EVOLVED/native/images/trial_0000_message0043_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "e51b244518191cff2278a2c780ebc518b5d07dac859b2489305a6efc701fde1d",
+    "after_sha256": "dbf0be341a677dbf2fdcbef8e5673ad254fc4189102d4ef2bf0c0f3880c0acde",
+    "case": "C05",
+    "variant": "Full_s2_r1"
+  },
+  {
+    "action_index": 13,
+    "provider_call": 13,
+    "conversation_index": 25,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "red cube"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 13,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "red cube"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.03214, \"next_check\": \"Lift and inspect whether the intended object follows.\", \"grasp_center\": [0.25897646744707453, 0.21298134643513222, 0.050035004551058054], \"suggested_clearance_lift\": [0.25897646744707453, 0.21298134643513222, 0.09852230469584518], \"clearance_margin_m\": 0.02, \"contact_mode\": \"CAD fingertip\", \"tip_offset_from_middle_pad_m\": 0.03323891100000001, \"contact_tracking_error_m\": 0.0001106808159849041}",
+      "ok": true,
+      "seconds": 8.166096687316895,
+      "start_sim_time": 68.95000000002071,
+      "end_sim_time": 84.54999999998435
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_2_892001_r2/episodes/candidate/shell_game_892001_EVOLVED/native/images/trial_0000_message0025_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_2_892001_r2/episodes/candidate/shell_game_892001_EVOLVED/native/images/trial_0000_message0027_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "2c7e77d0cd3a8f5a51c204d969bf01aebc920ace56a43099bcbe44ea3da45662",
+    "after_sha256": "ab728375209f21372ee69106398b7824fb0b1f6f00c6b10dbc62454fdfc3c12d",
+    "case": "C05",
+    "variant": "Full_s2_r2"
+  },
+  {
+    "action_index": 21,
+    "provider_call": 21,
+    "conversation_index": 41,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "rightmost green cup"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 21,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "rightmost green cup"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.05208, \"next_check\": \"Lift and inspect whether the intended object follows.\", \"grasp_center\": [0.27219893000732837, -0.12288238458840979, 0.1297251941135745], \"suggested_clearance_lift\": [0.27219893000732837, -0.12288238458840979, 0.25218881382883973], \"clearance_margin_m\": 0.02, \"contact_mode\": \"CAD fingertip\", \"tip_offset_from_middle_pad_m\": 0.03323891100000001, \"contact_tracking_error_m\": 8.50326530131074e-05}",
+      "ok": true,
+      "seconds": 12.696388244628906,
+      "start_sim_time": 129.6999999998912,
+      "end_sim_time": 143.69999999995804
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_3_892001_r2/episodes/candidate/shell_game_892001_EVOLVED/native/images/trial_0000_message0041_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_3_892001_r2/episodes/candidate/shell_game_892001_EVOLVED/native/images/trial_0000_message0043_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "b0c68d8cba9af040459f3bf79b63b53abe20a19388debe0d102bc3acd02861d3",
+    "after_sha256": "de6ecd7b290e1134fe0c5882c871a5bf28b54abc6e16e9935b66f6dd9e9bff3f",
+    "case": "C05",
+    "variant": "Full_s2_r3"
+  },
+  {
+    "action_index": 25,
+    "provider_call": 25,
+    "conversation_index": 49,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "red cube"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 25,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "red cube"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.03156, \"next_check\": \"Lift and inspect whether the intended object follows.\", \"grasp_center\": [0.2586301607779251, 0.07389895996306182, 0.04987750936831964], \"suggested_clearance_lift\": [0.2586301607779251, 0.07389895996306182, 0.09873239874269077], \"clearance_margin_m\": 0.02, \"contact_mode\": \"CAD fingertip\", \"tip_offset_from_middle_pad_m\": 0.03323891100000001, \"contact_tracking_error_m\": 0.00010913912096231541}",
+      "ok": true,
+      "seconds": 7.326444864273071,
+      "start_sim_time": 177.80000000012086,
+      "end_sim_time": 193.2000000001944
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_1_892002_r2/episodes/candidate/shell_game_892002_EVOLVED/native/images/trial_0000_message0049_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_1_892002_r2/episodes/candidate/shell_game_892002_EVOLVED/native/images/trial_0000_message0051_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "db7cdc6f5e1afd7e4a7333896020b1b9883644d484eb3c17970c140ef63c559f",
+    "after_sha256": "71de039b89d6fffdaeefae11646904e1c81553cbe25047d290a285cacccf0937",
+    "case": "C06",
+    "variant": "Full_s2_r1"
+  },
+  {
+    "action_index": 16,
+    "provider_call": 17,
+    "conversation_index": 31,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "red cube"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 17,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "red cube"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.02988, \"next_check\": \"Lift and inspect whether the intended object follows.\", \"grasp_center\": [0.2675160034133623, 0.07188908474710277, 0.050018275397264805], \"suggested_clearance_lift\": [0.2675160034133623, 0.07188908474710277, 0.09863756781421984], \"clearance_margin_m\": 0.02, \"contact_mode\": \"CAD fingertip\", \"tip_offset_from_middle_pad_m\": 0.03323891100000001, \"contact_tracking_error_m\": 6.62238037714457e-05}",
+      "ok": true,
+      "seconds": 6.768290758132935,
+      "start_sim_time": 127.24999999988484,
+      "end_sim_time": 142.89999999995422
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_2_892002_r2/episodes/candidate/shell_game_892002_EVOLVED/native/images/trial_0000_message0031_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_2_892002_r2/episodes/candidate/shell_game_892002_EVOLVED/native/images/trial_0000_message0033_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "72b073069a074449aa3a28a8e952b63dc8d20f694ff35d435832826c881cfb02",
+    "after_sha256": "22072106dd4bf841fa2c17660709644af021509b0fc92e3d601fca72d6fdd578",
+    "case": "C06",
+    "variant": "Full_s2_r2"
+  },
+  {
+    "action_index": 4,
+    "provider_call": 4,
+    "conversation_index": 7,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "leftmost green cup"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 4,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "leftmost green cup"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.05228, \"next_check\": \"Lift and inspect whether the intended object follows.\", \"grasp_center\": [0.3320325752817265, 0.2242975436976672, 0.12896100886031336], \"suggested_clearance_lift\": [0.3320325752817265, 0.2242975436976672, 0.25143349288875533], \"clearance_margin_m\": 0.02, \"contact_mode\": \"CAD fingertip\", \"tip_offset_from_middle_pad_m\": 0.03323891100000001, \"contact_tracking_error_m\": 9.714375725338757e-05}",
+      "ok": true,
+      "seconds": 16.18545389175415,
+      "start_sim_time": 19.649999999999988,
+      "end_sim_time": 33.69999999999522
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_3_892002_r2/episodes/candidate/shell_game_892002_EVOLVED/native/images/trial_0000_message0007_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_3_892002_r2/episodes/candidate/shell_game_892002_EVOLVED/native/images/trial_0000_message0009_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "c56254c914bfa61bee1b85820fa9deae5b1a367a8ccf02083b192a819a7a6e6e",
+    "after_sha256": "39c204f36d1f0e6ef23020eb221e7200811056c8405d2591a090682a41c22d8b",
+    "case": "C06",
+    "variant": "Full_s2_r3"
+  },
+  {
+    "action_index": 15,
+    "provider_call": 15,
+    "conversation_index": 29,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "juice bottle"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 15,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "juice bottle"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.0601, \"next_check\": \"Lift and inspect whether the intended object follows.\", \"grasp_center\": [0.2875441845504654, 0.3117214684929049, 0.06188288360885466], \"suggested_clearance_lift\": [0.2875441845504654, 0.3117214684929049, 0.12188288360885466], \"clearance_margin_m\": 0.02, \"contact_mode\": \"CAD fingertip\", \"tip_offset_from_middle_pad_m\": 0.03323891100000001, \"contact_tracking_error_m\": 0.001544075926273298}",
+      "ok": true,
+      "seconds": 12.350603580474854,
+      "start_sim_time": 115.29999999991269,
+      "end_sim_time": 130.3499999998943
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_1_891002_r2/episodes/candidate/apple_juice_order_891002_EVOLVED/native/images/trial_0000_message0029_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_1_891002_r2/episodes/candidate/apple_juice_order_891002_EVOLVED/native/images/trial_0000_message0031_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "3f935a16fe33fd13ef1e9be909c39569f8dc5f34488392b24d5d682a08fee510",
+    "after_sha256": "232d8bc332a5ab3881bc1987d32fab389ab730d01585591b8ed7bf8efee8c4b0",
+    "case": "C07",
+    "variant": "Full_s2_r1"
+  },
+  {
+    "action_index": 15,
+    "provider_call": 15,
+    "conversation_index": 29,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "juice bottle"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 15,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "juice bottle"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.05961, \"next_check\": \"Lift and inspect whether the intended object follows.\", \"grasp_center\": [0.287454543159582, 0.3117656593252111, 0.06191211979567107], \"suggested_clearance_lift\": [0.287454543159582, 0.3117656593252111, 0.12191211979567107], \"clearance_margin_m\": 0.02, \"contact_mode\": \"CAD fingertip\", \"tip_offset_from_middle_pad_m\": 0.03323891100000001, \"contact_tracking_error_m\": 0.001544075926273298}",
+      "ok": true,
+      "seconds": 8.700653076171875,
+      "start_sim_time": 115.29999999991269,
+      "end_sim_time": 130.5999999998955
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_2_891002_r2/episodes/candidate/apple_juice_order_891002_EVOLVED/native/images/trial_0000_message0029_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_2_891002_r2/episodes/candidate/apple_juice_order_891002_EVOLVED/native/images/trial_0000_message0031_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "3f935a16fe33fd13ef1e9be909c39569f8dc5f34488392b24d5d682a08fee510",
+    "after_sha256": "c5c36424a6a2b6993235539858cb63c7fa4ef89fc5a85f4ab0c180fa57745258",
+    "case": "C07",
+    "variant": "Full_s2_r2"
+  },
+  {
+    "action_index": 11,
+    "provider_call": 11,
+    "conversation_index": 21,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "juice bottle"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 11,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "juice bottle"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.04197, \"next_check\": \"Lift and inspect whether the intended object follows.\", \"grasp_center\": [0.28353428879905546, 0.154588694097178, 0.09434037018705291], \"suggested_clearance_lift\": [0.28353428879905546, 0.154588694097178, 0.22762461185344773], \"clearance_margin_m\": 0.02, \"contact_mode\": \"CAD fingertip\", \"tip_offset_from_middle_pad_m\": 0.03323891100000001, \"contact_tracking_error_m\": 7.164216973568632e-05}",
+      "ok": true,
+      "seconds": 8.712485551834106,
+      "start_sim_time": 53.50000000001942,
+      "end_sim_time": 69.30000000001989
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_3_891002_r2/episodes/candidate/apple_juice_order_891002_EVOLVED/native/images/trial_0000_message0021_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_3_891002_r2/episodes/candidate/apple_juice_order_891002_EVOLVED/native/images/trial_0000_message0023_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "52869768f594a14cc42fca5cb0632cc3a2f36d8ab05054914200cd7b6ff85c42",
+    "after_sha256": "2687c85fe2ed887799e54369238bf31808179ea02d791035339e466c9f1f52b8",
+    "case": "C07",
+    "variant": "Full_s2_r3"
+  },
+  {
+    "action_index": 11,
+    "provider_call": 11,
+    "conversation_index": 21,
+    "emitted_call": {
+      "name": "align",
+      "arguments": {
+        "target_name": "green cube",
+        "position": "top",
+        "clearance": "small"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 11,
+      "tool": "align",
+      "arguments": {
+        "target_name": "green cube",
+        "position": "top",
+        "clearance": "small"
+      },
+      "result": "{\"center\": [0.36026831931275594, 0.0859147619173361, 0.023855], \"extents\": [0.0528467101891445, 0.05781328493679697, 0.042530679508388694], \"motion\": \"success\", \"radial_tilt_deg\": 0}",
+      "ok": true,
+      "seconds": 10.498435974121094,
+      "start_sim_time": 33.04999999999443,
+      "end_sim_time": 40.250000000003226
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_NoReason_s1_1_894001_r2/episodes/candidate/cube_stack_reverse_894001_EVOLVED/native/images/trial_0000_message0021_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_NoReason_s1_1_894001_r2/episodes/candidate/cube_stack_reverse_894001_EVOLVED/native/images/trial_0000_message0023_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "bb33e9099b781ac7a99b078d4fa00389a5ca8314abd5b037ca08fa3213f263ea",
+    "after_sha256": "0f782a8b01173574cb2366f291abdb2593bdf1576348401cffb3fe9336e0b748",
+    "case": "C08",
+    "variant": "NoReason_s1_r1"
+  },
+  {
+    "action_index": 12,
+    "provider_call": 12,
+    "conversation_index": 23,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "green cube"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 12,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "green cube"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.05956, \"next_check\": \"Lift and inspect whether the intended object follows.\"}",
+      "ok": true,
+      "seconds": 15.914968252182007,
+      "start_sim_time": 40.250000000003226,
+      "end_sim_time": 61.850000000029624
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_NoReason_s1_2_894001_r2/episodes/candidate/cube_stack_reverse_894001_EVOLVED/native/images/trial_0000_message0023_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_NoReason_s1_2_894001_r2/episodes/candidate/cube_stack_reverse_894001_EVOLVED/native/images/trial_0000_message0025_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "0f782a8b01173574cb2366f291abdb2593bdf1576348401cffb3fe9336e0b748",
+    "after_sha256": "3adfa829a015880aac9c67adc15146621e97a7077b528be7ee0991dc3e5b6bbd",
+    "case": "C08",
+    "variant": "NoReason_s1_r2"
+  },
+  {
+    "action_index": 12,
+    "provider_call": 12,
+    "conversation_index": 23,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "green cube"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 12,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "green cube"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.05961, \"next_check\": \"Lift and inspect whether the intended object follows.\"}",
+      "ok": true,
+      "seconds": 16.32500958442688,
+      "start_sim_time": 40.250000000003226,
+      "end_sim_time": 61.55000000002926
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_NoReason_s1_3_894001_r2/episodes/candidate/cube_stack_reverse_894001_EVOLVED/native/images/trial_0000_message0023_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_NoReason_s1_3_894001_r2/episodes/candidate/cube_stack_reverse_894001_EVOLVED/native/images/trial_0000_message0025_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "0f782a8b01173574cb2366f291abdb2593bdf1576348401cffb3fe9336e0b748",
+    "after_sha256": "024937d515075ef3337f45abd1a271157ae8ae82a152cccda6158939da02e35f",
+    "case": "C08",
+    "variant": "NoReason_s1_r3"
+  },
+  {
+    "action_index": 3,
+    "provider_call": 3,
+    "conversation_index": 5,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "can"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 3,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "can"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.04946, \"next_check\": \"Lift and inspect whether the intended object follows.\"}",
+      "ok": true,
+      "seconds": 6.072124719619751,
+      "start_sim_time": 14.650000000001562,
+      "end_sim_time": 29.249999999994667
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/quality_search_v1/jobs/D_1400001/episodes/H0/can_in_bin_1400001_H0/native/images/trial_0000_message0005_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/quality_search_v1/jobs/D_1400001/episodes/H0/can_in_bin_1400001_H0/native/images/trial_0000_message0007_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "c3a9a6f0fa8df738df50cd9bd8ba73976954ca504c1601ce8c246a0aeb365da3",
+    "after_sha256": "fa8b61db3de81f746287ed31d11de467bfff1bc9c9f181e07dee62b637afebdf",
+    "case": "C09",
+    "variant": "H0"
+  },
+  {
+    "action_index": 3,
+    "provider_call": 3,
+    "conversation_index": 5,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "can"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 3,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "can"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.04946, \"next_check\": \"Lift and inspect whether the intended object follows.\"}",
+      "ok": true,
+      "seconds": 6.13908314704895,
+      "start_sim_time": 14.650000000001562,
+      "end_sim_time": 29.249999999994667
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00001_D_1400001/episodes/T0/can_in_bin_1400001_EVOLVED/native/images/trial_0000_message0005_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00001_D_1400001/episodes/T0/can_in_bin_1400001_EVOLVED/native/images/trial_0000_message0007_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "c3a9a6f0fa8df738df50cd9bd8ba73976954ca504c1601ce8c246a0aeb365da3",
+    "after_sha256": "fa8b61db3de81f746287ed31d11de467bfff1bc9c9f181e07dee62b637afebdf",
+    "case": "C09",
+    "variant": "r01_T0"
+  },
+  {
+    "action_index": 3,
+    "provider_call": 3,
+    "conversation_index": 5,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "can"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 3,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "can"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.04944, \"next_check\": \"Lift and inspect whether the intended object follows.\"}",
+      "ok": true,
+      "seconds": 6.282638788223267,
+      "start_sim_time": 14.650000000001562,
+      "end_sim_time": 29.399999999994584
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_D_1400001/episodes/T0/can_in_bin_1400001_EVOLVED/native/images/trial_0000_message0005_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_D_1400001/episodes/T0/can_in_bin_1400001_EVOLVED/native/images/trial_0000_message0007_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "c3a9a6f0fa8df738df50cd9bd8ba73976954ca504c1601ce8c246a0aeb365da3",
+    "after_sha256": "a52dd6003a3789b9de95c6edd38f57bafd40b739f24291d1c33bd21434b8d1a0",
+    "case": "C09",
+    "variant": "r02_T0"
+  },
+  {
+    "action_index": 3,
+    "provider_call": 3,
+    "conversation_index": 5,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "can"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 3,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "can"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.04944, \"next_check\": \"Lift and inspect whether the intended object follows.\"}",
+      "ok": true,
+      "seconds": 7.167330026626587,
+      "start_sim_time": 14.650000000001562,
+      "end_sim_time": 28.649999999995
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00023_D_1400001/episodes/T0/can_in_bin_1400001_EVOLVED/native/images/trial_0000_message0005_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00023_D_1400001/episodes/T0/can_in_bin_1400001_EVOLVED/native/images/trial_0000_message0007_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "c3a9a6f0fa8df738df50cd9bd8ba73976954ca504c1601ce8c246a0aeb365da3",
+    "after_sha256": "3bca3038c400a3134977206b39a53b522c451ae2794c8063b1f39e3555b2ef4e",
+    "case": "C09",
+    "variant": "r23_T0"
+  },
+  {
+    "action_index": 4,
+    "provider_call": 4,
+    "conversation_index": 7,
+    "emitted_call": {
+      "name": "align",
+      "arguments": {
+        "target_name": "apple",
+        "position": "top",
+        "clearance": "small"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 4,
+      "tool": "align",
+      "arguments": {
+        "target_name": "apple",
+        "position": "top",
+        "clearance": "small"
+      },
+      "result": "{\"center\": [0.2792220811065942, 0.1011966968696853, 0.053078], \"extents\": [0.21396595027222987, 0.07399028080464999, 0.09758831081349031], \"motion\": \"success\", \"radial_tilt_deg\": -5}",
+      "ok": true,
+      "seconds": 8.02292275428772,
+      "start_sim_time": 10.500000000000176,
+      "end_sim_time": 15.400000000001812
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/quality_search_v1/jobs/D_1402001/episodes/H0/apple_juice_order_1402001_H0/native/images/trial_0000_message0007_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/quality_search_v1/jobs/D_1402001/episodes/H0/apple_juice_order_1402001_H0/native/images/trial_0000_message0009_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "baabc9108fee79b05cf26b785df80a9a006b120cc0cab371c825ed54a3fa192d",
+    "after_sha256": "28fc63b9b6071294aff5df5b57f6562394649bb964d9d78fc1c3eaa0a96049dc",
+    "case": "C10",
+    "variant": "H0"
+  },
+  {
+    "action_index": 4,
+    "provider_call": 4,
+    "conversation_index": 7,
+    "emitted_call": {
+      "name": "align",
+      "arguments": {
+        "target_name": "apple",
+        "position": "top",
+        "clearance": "small"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 4,
+      "tool": "align",
+      "arguments": {
+        "target_name": "apple",
+        "position": "top",
+        "clearance": "small"
+      },
+      "result": "{\"center\": [0.2792220811065942, 0.1011966968696853, 0.053078], \"extents\": [0.21396595027222987, 0.07399028080464999, 0.09758831081349031], \"motion\": \"success\", \"radial_tilt_deg\": -5}",
+      "ok": true,
+      "seconds": 8.237020015716553,
+      "start_sim_time": 10.500000000000176,
+      "end_sim_time": 15.400000000001812
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00001_D_1402001/episodes/T0/apple_juice_order_1402001_EVOLVED/native/images/trial_0000_message0007_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00001_D_1402001/episodes/T0/apple_juice_order_1402001_EVOLVED/native/images/trial_0000_message0009_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "baabc9108fee79b05cf26b785df80a9a006b120cc0cab371c825ed54a3fa192d",
+    "after_sha256": "28fc63b9b6071294aff5df5b57f6562394649bb964d9d78fc1c3eaa0a96049dc",
+    "case": "C10",
+    "variant": "r01_T0"
+  },
+  {
+    "action_index": 4,
+    "provider_call": 4,
+    "conversation_index": 7,
+    "emitted_call": {
+      "name": "align",
+      "arguments": {
+        "target_name": "apple",
+        "position": "top",
+        "clearance": "small"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 4,
+      "tool": "align",
+      "arguments": {
+        "target_name": "apple",
+        "position": "top",
+        "clearance": "small"
+      },
+      "result": "{\"center\": [0.2792220811065942, 0.1011966968696853, 0.053078], \"extents\": [0.21396595027222987, 0.07399028080464999, 0.09758831081349031], \"motion\": \"success\", \"radial_tilt_deg\": -5}",
+      "ok": true,
+      "seconds": 8.091511726379395,
+      "start_sim_time": 10.500000000000176,
+      "end_sim_time": 15.400000000001812
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_D_1402001/episodes/T0/apple_juice_order_1402001_EVOLVED/native/images/trial_0000_message0007_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_D_1402001/episodes/T0/apple_juice_order_1402001_EVOLVED/native/images/trial_0000_message0009_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "baabc9108fee79b05cf26b785df80a9a006b120cc0cab371c825ed54a3fa192d",
+    "after_sha256": "28fc63b9b6071294aff5df5b57f6562394649bb964d9d78fc1c3eaa0a96049dc",
+    "case": "C10",
+    "variant": "r02_T0"
+  },
+  {
+    "action_index": 4,
+    "provider_call": 4,
+    "conversation_index": 7,
+    "emitted_call": {
+      "name": "align",
+      "arguments": {
+        "target_name": "apple",
+        "position": "top",
+        "clearance": "small"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 4,
+      "tool": "align",
+      "arguments": {
+        "target_name": "apple",
+        "position": "top",
+        "clearance": "small"
+      },
+      "result": "{\"center\": [0.2792220811065942, 0.1011966968696853, 0.053078], \"extents\": [0.21396595027222987, 0.07399028080464999, 0.09758831081349031], \"motion\": \"success\", \"radial_tilt_deg\": -5}",
+      "ok": true,
+      "seconds": 8.332310676574707,
+      "start_sim_time": 10.500000000000176,
+      "end_sim_time": 15.400000000001812
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00003_D_1402001/episodes/T0/apple_juice_order_1402001_EVOLVED/native/images/trial_0000_message0007_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00003_D_1402001/episodes/T0/apple_juice_order_1402001_EVOLVED/native/images/trial_0000_message0009_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "baabc9108fee79b05cf26b785df80a9a006b120cc0cab371c825ed54a3fa192d",
+    "after_sha256": "28fc63b9b6071294aff5df5b57f6562394649bb964d9d78fc1c3eaa0a96049dc",
+    "case": "C10",
+    "variant": "r03_T0"
+  },
+  {
+    "action_index": 12,
+    "provider_call": 12,
+    "conversation_index": 23,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "red tomato"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 12,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "red tomato"
+      },
+      "result": "{\"closure\": \"closed\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.00251, \"next_check\": \"Inspect the image and realign before trying again.\"}",
+      "ok": true,
+      "seconds": 26.09514617919922,
+      "start_sim_time": 62.750000000030724,
+      "end_sim_time": 78.19999999999915
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00009_D_1402001/episodes/T0/apple_juice_order_1402001_EVOLVED/native/images/trial_0000_message0023_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00009_D_1402001/episodes/T0/apple_juice_order_1402001_EVOLVED/native/images/trial_0000_message0025_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "1f93f2a079dd098ff06ee337f1c4334c1662e79e54e14411512fcf6ee748183b",
+    "after_sha256": "b1204becd2bac17d6908f9339cdc5356dd5f5d90c6cb8f1796fa40d1bca54f15",
+    "case": "C10",
+    "variant": "r09_T0"
+  },
+  {
+    "action_index": 12,
+    "provider_call": 12,
+    "conversation_index": 23,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "red tomato"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 12,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "red tomato"
+      },
+      "result": "{\"closure\": \"closed\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.00251, \"next_check\": \"Inspect the image and realign before trying again.\"}",
+      "ok": true,
+      "seconds": 62.98563504219055,
+      "start_sim_time": 62.750000000030724,
+      "end_sim_time": 78.19999999999915
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00023_D_1402001/episodes/T0/apple_juice_order_1402001_EVOLVED/native/images/trial_0000_message0023_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00023_D_1402001/episodes/T0/apple_juice_order_1402001_EVOLVED/native/images/trial_0000_message0025_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "1f93f2a079dd098ff06ee337f1c4334c1662e79e54e14411512fcf6ee748183b",
+    "after_sha256": "b1204becd2bac17d6908f9339cdc5356dd5f5d90c6cb8f1796fa40d1bca54f15",
+    "case": "C10",
+    "variant": "r23_T0"
+  },
+  {
+    "action_index": 11,
+    "provider_call": 11,
+    "conversation_index": 21,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "juice bottle"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 11,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "juice bottle"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.04196, \"next_check\": \"Lift and inspect whether the intended object follows.\", \"grasp_center\": [0.18723569612161906, 0.11911648000471572, 0.09431967410731894], \"suggested_clearance_lift\": [0.18723569612161906, 0.11911648000471572, 0.22719521278181565], \"clearance_margin_m\": 0.02, \"contact_mode\": \"CAD fingertip\", \"tip_offset_from_middle_pad_m\": 0.03323891100000001, \"contact_tracking_error_m\": 7.982954206778356e-05}",
+      "ok": true,
+      "seconds": 10.693128824234009,
+      "start_sim_time": 60.600000000028096,
+      "end_sim_time": 75.85000000000463
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00034_D_1402001/episodes/T1/apple_juice_order_1402001_EVOLVED/native/images/trial_0000_message0021_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00034_D_1402001/episodes/T1/apple_juice_order_1402001_EVOLVED/native/images/trial_0000_message0023_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "20d522851903ac76eec3995fb44efa90342bb544b7bedb94785fb0bc304ce93a",
+    "after_sha256": "72db23084672ae1bbece2b099126a74390cee3f1810cf667fc6d4c3be37db8aa",
+    "case": "C10",
+    "variant": "r34_T1"
+  },
+  {
+    "action_index": 11,
+    "provider_call": 11,
+    "conversation_index": 21,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "red cube"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 11,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "red cube"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.03208, \"next_check\": \"Lift and inspect whether the intended object follows.\", \"grasp_center\": [0.2870207629557765, 0.2215614988824538, 0.05004329021036877], \"suggested_clearance_lift\": [0.2870207629557765, 0.2215614988824538, 0.09858651922960793], \"clearance_margin_m\": 0.02, \"contact_mode\": \"CAD fingertip\", \"tip_offset_from_middle_pad_m\": 0.03323891100000001, \"contact_tracking_error_m\": 9.908064952450534e-05}",
+      "ok": true,
+      "seconds": 6.9201507568359375,
+      "start_sim_time": 80.24999999999437,
+      "end_sim_time": 95.64999999995848
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/quality_search_v1/jobs/D_1401001/episodes/H0/shell_game_1401001_H0/native/images/trial_0000_message0021_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/quality_search_v1/jobs/D_1401001/episodes/H0/shell_game_1401001_H0/native/images/trial_0000_message0023_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "6645846730c55a5a69b6032e8e72eba1e7d7c88333c4d46e1e7b98a3a9ab7b61",
+    "after_sha256": "0454ce98d1eaaf3c89987ace1f66e141ac83a8cbd1c8a128ed7f1a346af23c8f",
+    "case": "C11",
+    "variant": "H0"
+  },
+  {
+    "action_index": 11,
+    "provider_call": 11,
+    "conversation_index": 21,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "red cube"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 11,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "red cube"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.03208, \"next_check\": \"Lift and inspect whether the intended object follows.\", \"grasp_center\": [0.2870207629557765, 0.2215614988824538, 0.05004329021036877], \"suggested_clearance_lift\": [0.2870207629557765, 0.2215614988824538, 0.09858651922960793], \"clearance_margin_m\": 0.02, \"contact_mode\": \"CAD fingertip\", \"tip_offset_from_middle_pad_m\": 0.03323891100000001, \"contact_tracking_error_m\": 9.908064952450534e-05}",
+      "ok": true,
+      "seconds": 6.87807035446167,
+      "start_sim_time": 80.24999999999437,
+      "end_sim_time": 95.64999999995848
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00001_D_1401001/episodes/T0/shell_game_1401001_EVOLVED/native/images/trial_0000_message0021_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00001_D_1401001/episodes/T0/shell_game_1401001_EVOLVED/native/images/trial_0000_message0023_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "6645846730c55a5a69b6032e8e72eba1e7d7c88333c4d46e1e7b98a3a9ab7b61",
+    "after_sha256": "0454ce98d1eaaf3c89987ace1f66e141ac83a8cbd1c8a128ed7f1a346af23c8f",
+    "case": "C11",
+    "variant": "r01_T0"
+  },
+  {
+    "action_index": 18,
+    "provider_call": 18,
+    "conversation_index": 35,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "rightmost green cup"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 18,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "rightmost green cup"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.0522, \"next_check\": \"Lift and inspect whether the intended object follows.\", \"grasp_center\": [0.227140171491755, -0.09948885816086678, 0.1297601129218195], \"suggested_clearance_lift\": [0.227140171491755, -0.09948885816086678, 0.2521406281490654], \"clearance_margin_m\": 0.02, \"contact_mode\": \"CAD fingertip\", \"tip_offset_from_middle_pad_m\": 0.03323891100000001, \"contact_tracking_error_m\": 0.00011697691809930779}",
+      "ok": true,
+      "seconds": 9.017047643661499,
+      "start_sim_time": 116.04999999991094,
+      "end_sim_time": 129.6999999998912
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_D_1401001/episodes/T0/shell_game_1401001_EVOLVED/native/images/trial_0000_message0035_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_D_1401001/episodes/T0/shell_game_1401001_EVOLVED/native/images/trial_0000_message0037_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "6420cbaa91a25e8a2da29730f49ce5a5ec7a70fbada13908a634e8610e09ac15",
+    "after_sha256": "ffdb56e68f04ca6192ca40564163e0b0ebdf92f946311a2e89c3081967c09705",
+    "case": "C11",
+    "variant": "r02_T0"
+  },
+  {
+    "action_index": 14,
+    "provider_call": 14,
+    "conversation_index": 27,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "red cube"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 14,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "red cube"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.03218, \"next_check\": \"Lift and inspect whether the intended object follows.\", \"grasp_center\": [0.28707404951763027, 0.22151850444832, 0.050032352613243194], \"suggested_clearance_lift\": [0.28707404951763027, 0.22151850444832, 0.09857558163248235], \"clearance_margin_m\": 0.02, \"contact_mode\": \"CAD fingertip\", \"tip_offset_from_middle_pad_m\": 0.03323891100000001, \"contact_tracking_error_m\": 9.03288831024815e-05}",
+      "ok": true,
+      "seconds": 9.981805086135864,
+      "start_sim_time": 89.04999999997386,
+      "end_sim_time": 104.59999999993762
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00023_D_1401001/episodes/T0/shell_game_1401001_EVOLVED/native/images/trial_0000_message0027_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00023_D_1401001/episodes/T0/shell_game_1401001_EVOLVED/native/images/trial_0000_message0029_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "82189a1128a04f6ba4ce26bd7a7fb0f840eae5942d1576c7fe4dc737bfe981e6",
+    "after_sha256": "6056acc10242b3b27e89e1900db3e1848cacc1bd5f3a65eba5957b529353c7fe",
+    "case": "C11",
+    "variant": "r23_T0"
+  },
+  {
+    "action_index": 18,
+    "provider_call": 18,
+    "conversation_index": 35,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "rightmost green cup"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 18,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "rightmost green cup"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.0522, \"next_check\": \"Lift and inspect whether the intended object follows.\", \"grasp_center\": [0.227140171491755, -0.09948885816086678, 0.1297601129218195], \"suggested_clearance_lift\": [0.227140171491755, -0.09948885816086678, 0.2521406281490654], \"clearance_margin_m\": 0.02, \"contact_mode\": \"CAD fingertip\", \"tip_offset_from_middle_pad_m\": 0.03323891100000001, \"contact_tracking_error_m\": 0.00011697691809930779}",
+      "ok": true,
+      "seconds": 8.960876941680908,
+      "start_sim_time": 116.04999999991094,
+      "end_sim_time": 129.6999999998912
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00064_D_1401001/episodes/T1/shell_game_1401001_EVOLVED/native/images/trial_0000_message0035_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00064_D_1401001/episodes/T1/shell_game_1401001_EVOLVED/native/images/trial_0000_message0037_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "6420cbaa91a25e8a2da29730f49ce5a5ec7a70fbada13908a634e8610e09ac15",
+    "after_sha256": "ffdb56e68f04ca6192ca40564163e0b0ebdf92f946311a2e89c3081967c09705",
+    "case": "C11",
+    "variant": "r64_T1"
+  },
+  {
+    "action_index": 3,
+    "provider_call": 3,
+    "conversation_index": 5,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "can"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 3,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "can"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.04943, \"next_check\": \"Lift and inspect whether the intended object follows.\"}",
+      "ok": true,
+      "seconds": 5.657811403274536,
+      "start_sim_time": 17.550000000001152,
+      "end_sim_time": 32.39999999999363
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_D_1400000/episodes/T0/can_in_bin_1400000_EVOLVED/native/images/trial_0000_message0005_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_D_1400000/episodes/T0/can_in_bin_1400000_EVOLVED/native/images/trial_0000_message0007_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "c646456df1a5c6072819a9aa87f125412f57a048bc3108cf2e76f321d4a927a2",
+    "after_sha256": "357d9e388991679296766fb2f4b12bb3e693acd1b937fec6826cefb86c8588a4",
+    "case": "C12",
+    "variant": "r02_T0"
+  },
+  {
+    "action_index": 3,
+    "provider_call": 3,
+    "conversation_index": 5,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "can"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 3,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "can"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.04943, \"next_check\": \"Lift and inspect whether the intended object follows.\"}",
+      "ok": true,
+      "seconds": 5.749053478240967,
+      "start_sim_time": 17.550000000001152,
+      "end_sim_time": 32.39999999999363
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00047_D_1400000/episodes/T0/can_in_bin_1400000_EVOLVED/native/images/trial_0000_message0005_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00047_D_1400000/episodes/T0/can_in_bin_1400000_EVOLVED/native/images/trial_0000_message0007_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "c646456df1a5c6072819a9aa87f125412f57a048bc3108cf2e76f321d4a927a2",
+    "after_sha256": "357d9e388991679296766fb2f4b12bb3e693acd1b937fec6826cefb86c8588a4",
+    "case": "C12",
+    "variant": "r47_T0"
+  },
+  {
+    "action_index": 3,
+    "provider_call": 3,
+    "conversation_index": 5,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "can"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 3,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "can"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.04943, \"next_check\": \"Lift and inspect whether the intended object follows.\"}",
+      "ok": true,
+      "seconds": 5.660341501235962,
+      "start_sim_time": 17.550000000001152,
+      "end_sim_time": 32.39999999999363
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00064_D_1400000/episodes/T1/can_in_bin_1400000_EVOLVED/native/images/trial_0000_message0005_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00064_D_1400000/episodes/T1/can_in_bin_1400000_EVOLVED/native/images/trial_0000_message0007_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "c646456df1a5c6072819a9aa87f125412f57a048bc3108cf2e76f321d4a927a2",
+    "after_sha256": "357d9e388991679296766fb2f4b12bb3e693acd1b937fec6826cefb86c8588a4",
+    "case": "C12",
+    "variant": "r64_T1"
+  },
+  {
+    "action_index": 24,
+    "provider_call": 24,
+    "conversation_index": 47,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "middle green cup"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 24,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "middle green cup"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.05222, \"next_check\": \"Lift and inspect whether the intended object follows.\", \"grasp_center\": [0.22826234600088582, 0.0746036076991991, 0.12943315720860663], \"suggested_clearance_lift\": [0.22826234600088582, 0.0746036076991991, 0.2518316003395491], \"clearance_margin_m\": 0.02, \"contact_mode\": \"CAD fingertip\", \"tip_offset_from_middle_pad_m\": 0.03323891100000001, \"contact_tracking_error_m\": 0.00011454106207062583}",
+      "ok": true,
+      "seconds": 8.723464250564575,
+      "start_sim_time": 169.50000000008123,
+      "end_sim_time": 183.0000000001457
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/capability_evolution_20261106/jobs/v2_pilot_65910100/episodes/native_H0/shell_game_65910100_H0/native/images/trial_0000_message0047_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/capability_evolution_20261106/jobs/v2_pilot_65910100/episodes/native_H0/shell_game_65910100_H0/native/images/trial_0000_message0049_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "e3d3f2ea54c4da573fa071586d19c2c7f8bfcb4c84da61d76fedfa5f7ad5d821",
+    "after_sha256": "624ce1b130d538b8b935d1c23f05186243330c89a37f1c3c1563ee0689727d41",
+    "case": "C13",
+    "variant": "native_H0"
+  },
+  {
+    "action_index": 24,
+    "provider_call": 24,
+    "conversation_index": 47,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "middle green cup"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 24,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "middle green cup"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.05222, \"next_check\": \"Lift and inspect whether the intended object follows.\", \"grasp_center\": [0.22826234600088582, 0.0746036076991991, 0.12943315720860663], \"suggested_clearance_lift\": [0.22826234600088582, 0.0746036076991991, 0.2518316003395491], \"clearance_margin_m\": 0.02, \"contact_mode\": \"CAD fingertip\", \"tip_offset_from_middle_pad_m\": 0.03323891100000001, \"contact_tracking_error_m\": 0.00011454106207062583}",
+      "ok": true,
+      "seconds": 8.533434867858887,
+      "start_sim_time": 169.50000000008123,
+      "end_sim_time": 183.0000000001457
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/capability_evolution_20261106/jobs/v2_pilot_65910100/episodes/identity/shell_game_65910100_EVOLVED/native/images/trial_0000_message0047_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/capability_evolution_20261106/jobs/v2_pilot_65910100/episodes/identity/shell_game_65910100_EVOLVED/native/images/trial_0000_message0049_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "e3d3f2ea54c4da573fa071586d19c2c7f8bfcb4c84da61d76fedfa5f7ad5d821",
+    "after_sha256": "624ce1b130d538b8b935d1c23f05186243330c89a37f1c3c1563ee0689727d41",
+    "case": "C13",
+    "variant": "identity"
+  },
+  {
+    "action_index": 12,
+    "provider_call": 11,
+    "conversation_index": 21,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "red cube"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 11,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "red cube"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.03215, \"next_check\": \"Lift and inspect whether the intended object follows.\", \"grasp_center\": [0.29635062574123944, 0.2595036115939612, 0.049989617351263727], \"suggested_clearance_lift\": [0.29635062574123944, 0.2595036115939612, 0.09862721956172323], \"clearance_margin_m\": 0.02, \"contact_mode\": \"CAD fingertip\", \"tip_offset_from_middle_pad_m\": 0.03323891100000001, \"contact_tracking_error_m\": 9.318656932454054e-05}",
+      "ok": true,
+      "seconds": 8.303778171539307,
+      "start_sim_time": 87.39999999997771,
+      "end_sim_time": 102.79999999994182
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/capability_evolution_20261106/jobs/v2_pilot_65910100/episodes/observe_demo/shell_game_65910100_EVOLVED/native/images/trial_0000_message0021_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/capability_evolution_20261106/jobs/v2_pilot_65910100/episodes/observe_demo/shell_game_65910100_EVOLVED/native/images/trial_0000_message0023_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "004e1f683e5639d2b0672e69d788e4afe9c4353192921df7f73dce96c7e3f3dc",
+    "after_sha256": "068c893a79a719bda1a1d86894c5b361b0f76cbcd4cab180e7b69bfb47afcecd",
+    "case": "C13",
+    "variant": "observe_demo"
+  },
+  {
+    "action_index": 11,
+    "provider_call": 11,
+    "conversation_index": 21,
+    "emitted_call": {
+      "name": "move",
+      "arguments": {
+        "target_position": [
+          0.242,
+          0.159,
+          0.106
+        ]
+      }
+    },
+    "recorded_action": {
+      "provider_call": 11,
+      "tool": "move",
+      "arguments": {
+        "target_position": [
+          0.242,
+          0.159,
+          0.106
+        ]
+      },
+      "result": "{\"move\": \"success\", \"landed\": true, \"orientation_error_deg\": 0.1991, \"last_segment_error_m\": 0.00055, \"error_m\": 0.00055, \"completed_segments\": 2, \"planned_segments\": 2, \"execution\": \"completed\"}",
+      "ok": true,
+      "seconds": 1.1309411525726318,
+      "start_sim_time": 51.050000000016425,
+      "end_sim_time": 53.95000000001997
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/capability_evolution_20261106/jobs/base_66000300/episodes/H0/cube_stack_reverse_66000300_EVOLVED/native/images/trial_0000_message0021_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/capability_evolution_20261106/jobs/base_66000300/episodes/H0/cube_stack_reverse_66000300_EVOLVED/native/images/trial_0000_message0023_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "1ffd3113ae13404b040d204253daf8f595a5199028db4c0a77ce36ff237a55fc",
+    "after_sha256": "dd0fc89e006c5cd0665761ba0d87c995d48b100b026f9e5b8e510905f84f763d",
+    "case": "C14",
+    "variant": "H0"
+  },
+  {
+    "action_index": 11,
+    "provider_call": 11,
+    "conversation_index": 21,
+    "emitted_call": {
+      "name": "move",
+      "arguments": {
+        "target_position": [
+          0.242,
+          0.159,
+          0.106
+        ]
+      }
+    },
+    "recorded_action": {
+      "provider_call": 11,
+      "tool": "move",
+      "arguments": {
+        "target_position": [
+          0.242,
+          0.159,
+          0.106
+        ]
+      },
+      "result": "{\"move\": \"success\", \"landed\": true, \"orientation_error_deg\": 0.1991, \"last_segment_error_m\": 0.00055, \"error_m\": 0.00055, \"completed_segments\": 2, \"planned_segments\": 2, \"execution\": \"completed\"}",
+      "ok": true,
+      "seconds": 1.108607530593872,
+      "start_sim_time": 51.050000000016425,
+      "end_sim_time": 53.95000000001997
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/capability_evolution_20261106/jobs/r01_D_66000300/episodes/recursive_1/cube_stack_reverse_66000300_EVOLVED/native/images/trial_0000_message0021_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/capability_evolution_20261106/jobs/r01_D_66000300/episodes/recursive_1/cube_stack_reverse_66000300_EVOLVED/native/images/trial_0000_message0023_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "1ffd3113ae13404b040d204253daf8f595a5199028db4c0a77ce36ff237a55fc",
+    "after_sha256": "dd0fc89e006c5cd0665761ba0d87c995d48b100b026f9e5b8e510905f84f763d",
+    "case": "C14",
+    "variant": "recursive_r01"
+  },
+  {
+    "action_index": 17,
+    "provider_call": 17,
+    "conversation_index": 33,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "red cube"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 17,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "red cube"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.06218, \"next_check\": \"Lift and inspect whether the intended object follows.\"}",
+      "ok": true,
+      "seconds": 59.459614992141724,
+      "start_sim_time": 105.64999999993518,
+      "end_sim_time": 132.19999999990313
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/capability_evolution_20261106/jobs/r02_D_66000300/episodes/recursive_0/cube_stack_reverse_66000300_EVOLVED/native/images/trial_0000_message0033_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/capability_evolution_20261106/jobs/r02_D_66000300/episodes/recursive_0/cube_stack_reverse_66000300_EVOLVED/native/images/trial_0000_message0035_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "0ee71a9de44d6a92e2d736517b0711e4e41d9525b826492c72be6ea6221d7f05",
+    "after_sha256": "3fe1d9db15eb34e25c0bbe4104bb4a0ef4407a50335a817e0395cb48d3fff9e2",
+    "case": "C14",
+    "variant": "recursive_r02"
+  },
+  {
+    "action_index": 17,
+    "provider_call": 17,
+    "conversation_index": 33,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "red cube"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 17,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "red cube"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.06218, \"next_check\": \"Lift and inspect whether the intended object follows.\"}",
+      "ok": true,
+      "seconds": 69.63283610343933,
+      "start_sim_time": 105.64999999993518,
+      "end_sim_time": 134.79999999991554
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/capability_evolution_20261106/jobs/r03_D_66000300/episodes/recursive_0/cube_stack_reverse_66000300_EVOLVED/native/images/trial_0000_message0033_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/capability_evolution_20261106/jobs/r03_D_66000300/episodes/recursive_0/cube_stack_reverse_66000300_EVOLVED/native/images/trial_0000_message0035_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "0ee71a9de44d6a92e2d736517b0711e4e41d9525b826492c72be6ea6221d7f05",
+    "after_sha256": "ad9e8c399b477a523feead84d63fdfe771eeb2bf9cc9a02e93b38d46016e9b0e",
+    "case": "C14",
+    "variant": "recursive_r03"
+  },
+  {
+    "action_index": 17,
+    "provider_call": 17,
+    "conversation_index": 33,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "red cube"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 17,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "red cube"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.06218, \"next_check\": \"Lift and inspect whether the intended object follows.\"}",
+      "ok": true,
+      "seconds": 69.55413222312927,
+      "start_sim_time": 105.64999999993518,
+      "end_sim_time": 134.79999999991554
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/capability_evolution_20261106/jobs/r06_D_66000300/episodes/recursive_0/cube_stack_reverse_66000300_EVOLVED/native/images/trial_0000_message0033_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/capability_evolution_20261106/jobs/r06_D_66000300/episodes/recursive_0/cube_stack_reverse_66000300_EVOLVED/native/images/trial_0000_message0035_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "0ee71a9de44d6a92e2d736517b0711e4e41d9525b826492c72be6ea6221d7f05",
+    "after_sha256": "ad9e8c399b477a523feead84d63fdfe771eeb2bf9cc9a02e93b38d46016e9b0e",
+    "case": "C14",
+    "variant": "recursive_r06"
+  },
+  {
+    "action_index": 4,
+    "provider_call": null,
+    "conversation_index": 7,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "leftmost green cup"
+      }
+    },
+    "recorded_action": {
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "leftmost green cup"
+      },
+      "result": "{\"closure\": \"closed\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.00251, \"next_check\": \"Inspect the image and realign before trying again.\", \"grasp_center\": [0.22590331505019948, 0.18942962398839333, 0.1281978825499252], \"suggested_clearance_lift\": [0.22590331505019948, 0.18942962398839333, 0.25054605018429865], \"clearance_margin_m\": 0.02, \"contact_mode\": \"CAD fingertip\", \"tip_offset_from_middle_pad_m\": 0.03323891100000001, \"contact_tracking_error_m\": 0.0009998590931931766}",
+      "ok": true,
+      "seconds": 16.041554927825928,
+      "start_sim_time": 27.899999999995416,
+      "end_sim_time": 46.90000000001135
+    },
+    "before_path": "/data2/r1/piper_table_completion_20261101/jobs/T03_r2/episodes/exploratory/shell_game_872001_H0/native/images/trial_0000_message0007_image00.png",
+    "after_path": "/data2/r1/piper_table_completion_20261101/jobs/T03_r2/episodes/exploratory/shell_game_872001_H0/native/images/trial_0000_message0009_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "1f74b681749d8c16cd38bfc6d7e7494147f7da59b0ab4fc838a1117a6904c555",
+    "after_sha256": "77fe3836e88ac433eed8439db664b5a656592e0471e379f75227dd46d13d8240",
+    "case": "C15",
+    "variant": "Base_H0"
+  },
+  {
+    "action_index": 12,
+    "provider_call": null,
+    "conversation_index": 23,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "red cube"
+      }
+    },
+    "recorded_action": {
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "red cube"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.03213, \"next_check\": \"Lift and inspect whether the intended object follows.\", \"grasp_center\": [0.23325710149469273, 0.18859568560846854, 0.04995355652777589], \"suggested_clearance_lift\": [0.23325710149469273, 0.18859568560846854, 0.09855745771557817], \"clearance_margin_m\": 0.02, \"contact_mode\": \"CAD fingertip\", \"tip_offset_from_middle_pad_m\": 0.03323891100000001, \"contact_tracking_error_m\": 6.526660328978649e-05}",
+      "ok": true,
+      "seconds": 6.754877090454102,
+      "start_sim_time": 85.84999999998132,
+      "end_sim_time": 101.24999999994543
+    },
+    "before_path": "/data2/r1/piper_complex_tasks_20261031/jobs/C02/episodes/exploratory/shell_game_872001_H0/native/images/trial_0000_message0023_image00.png",
+    "after_path": "/data2/r1/piper_complex_tasks_20261031/jobs/C02/episodes/exploratory/shell_game_872001_H0/native/images/trial_0000_message0025_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "92f18b628862e496c0e41b97e0f31fca64d8182fe567e01ea60ef7e35a51a059",
+    "after_sha256": "65244abfe5eabebfe24c65c67c4fde2cc7522bdab6c8df8c666bf40abc294442",
+    "case": "C15",
+    "variant": "SFT_H0"
+  },
+  {
+    "action_index": 24,
+    "provider_call": null,
+    "conversation_index": 47,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "middle green cup"
+      }
+    },
+    "recorded_action": {
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "middle green cup"
+      },
+      "result": "{\"closure\": \"closed\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.00122, \"next_check\": \"Inspect the image and realign before trying again.\", \"grasp_center\": [0.34950186592021903, 0.10581393257327651, 0.1315710804457259], \"suggested_clearance_lift\": [0.34950186592021903, 0.10581393257327651, 0.2568860414926595], \"clearance_margin_m\": 0.02, \"contact_mode\": \"CAD fingertip\", \"tip_offset_from_middle_pad_m\": 0.03323891100000001, \"contact_tracking_error_m\": 9.962834421391916e-05}",
+      "ok": true,
+      "seconds": 11.645874261856079,
+      "start_sim_time": 88.09999999997608,
+      "end_sim_time": 95.8999999999579
+    },
+    "before_path": "/data2/r1/piper_table_completion_20261101/jobs/T08_r2/episodes/exploratory/shell_game_872002_H0/native/images/trial_0000_message0047_image00.png",
+    "after_path": "/data2/r1/piper_table_completion_20261101/jobs/T08_r2/episodes/exploratory/shell_game_872002_H0/native/images/trial_0000_message0049_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "78ecfbf5613d52b36014245dd4d8c98598cb887a0ebbb6681ca156363ecf7535",
+    "after_sha256": "db2a6ba85bcd8194219f481854103fbc5f5cb3f0bb444be7a45d7b30b67439c2",
+    "case": "C16",
+    "variant": "Base_H0"
+  },
+  {
+    "action_index": 13,
+    "provider_call": null,
+    "conversation_index": 25,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "red cube"
+      }
+    },
+    "recorded_action": {
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "red cube"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.03218, \"next_check\": \"Lift and inspect whether the intended object follows.\", \"grasp_center\": [0.35459343985220376, 0.25950316849198035, 0.050049182219806726], \"suggested_clearance_lift\": [0.35459343985220376, 0.25950316849198035, 0.09865104410781433], \"clearance_margin_m\": 0.02, \"contact_mode\": \"CAD fingertip\", \"tip_offset_from_middle_pad_m\": 0.03323891100000001, \"contact_tracking_error_m\": 4.1715100241323064e-05}",
+      "ok": true,
+      "seconds": 11.197967052459717,
+      "start_sim_time": 72.10000000001337,
+      "end_sim_time": 87.49999999997748
+    },
+    "before_path": "/data2/r1/piper_complex_tasks_20261031/jobs/C04/episodes/exploratory/shell_game_872002_H0/native/images/trial_0000_message0025_image00.png",
+    "after_path": "/data2/r1/piper_complex_tasks_20261031/jobs/C04/episodes/exploratory/shell_game_872002_H0/native/images/trial_0000_message0027_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "1c6352e926f345fc39a35b32d1c1027eae86620b92d7642b221615953ec3282f",
+    "after_sha256": "bdd2de6fd7117c5ba3582eb4bd4b610628f814b569cb01bbe4c8e1f8f1fed47a",
+    "case": "C16",
+    "variant": "SFT_H0"
+  },
+  {
+    "action_index": 9,
+    "provider_call": null,
+    "conversation_index": 17,
+    "emitted_call": {
+      "name": "align",
+      "arguments": {
+        "target_name": "juice bottle",
+        "position": "left",
+        "clearance": "medium"
+      }
+    },
+    "recorded_action": {
+      "tool": "align",
+      "arguments": {
+        "target_name": "juice bottle",
+        "position": "left",
+        "clearance": "medium"
+      },
+      "result": "Error: grasp-center motion failed: move_short",
+      "ok": false,
+      "seconds": 8.906502485275269,
+      "start_sim_time": 53.05000000001887,
+      "end_sim_time": 76.75000000000253
+    },
+    "before_path": "/data2/r1/piper_complex_tasks_20261031/jobs/C05/episodes/exploratory/apple_juice_order_871003_H0/native/images/trial_0000_message0017_image00.png",
+    "after_path": "/data2/r1/piper_complex_tasks_20261031/jobs/C05/episodes/exploratory/apple_juice_order_871003_H0/native/images/trial_0000_message0019_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "5e419e531421f114f2b461a94e1e322292e8fb26366d64d405b321c214b7c76a",
+    "after_sha256": "fb2c9487496e642d53c42d16a76f382a7d2d55ca08f99ef083b0223045164b66",
+    "case": "C17",
+    "variant": "SFT_H0"
+  },
+  {
+    "action_index": 9,
+    "provider_call": null,
+    "conversation_index": 17,
+    "emitted_call": {
+      "name": "align",
+      "arguments": {
+        "target_name": "juice bottle",
+        "position": "left",
+        "clearance": "medium"
+      }
+    },
+    "recorded_action": {
+      "tool": "align",
+      "arguments": {
+        "target_name": "juice bottle",
+        "position": "left",
+        "clearance": "medium"
+      },
+      "result": "Error: grasp-center motion failed: move_short",
+      "ok": false,
+      "seconds": 8.906825065612793,
+      "start_sim_time": 53.05000000001887,
+      "end_sim_time": 76.75000000000253
+    },
+    "before_path": "/data2/r1/piper_table_completion_20261101/jobs/T09_r2/episodes/exploratory/apple_juice_order_871003_H2/native/images/trial_0000_message0017_image00.png",
+    "after_path": "/data2/r1/piper_table_completion_20261101/jobs/T09_r2/episodes/exploratory/apple_juice_order_871003_H2/native/images/trial_0000_message0019_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "5e419e531421f114f2b461a94e1e322292e8fb26366d64d405b321c214b7c76a",
+    "after_sha256": "fb2c9487496e642d53c42d16a76f382a7d2d55ca08f99ef083b0223045164b66",
+    "case": "C17",
+    "variant": "SFT_H2"
+  },
+  {
+    "action_index": 6,
+    "provider_call": null,
+    "conversation_index": 11,
+    "emitted_call": {
+      "name": "release",
+      "arguments": {}
+    },
+    "recorded_action": {
+      "tool": "release",
+      "arguments": {},
+      "result": "released",
+      "ok": true,
+      "seconds": 0.4674685001373291,
+      "start_sim_time": 32.549999999993815,
+      "end_sim_time": 33.54999999999504
+    },
+    "before_path": "/data2/r1/piper_complex_tasks_20261031/jobs/C05/episodes/exploratory/apple_juice_order_871003_H3/native/images/trial_0000_message0011_image00.png",
+    "after_path": "/data2/r1/piper_complex_tasks_20261031/jobs/C05/episodes/exploratory/apple_juice_order_871003_H3/native/images/trial_0000_message0013_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "b986d12e077397c42f5f8731400f1514371736cca27c463548777fda3a9f1306",
+    "after_sha256": "c08a2d38498bf909b8887f167c3d5ad1b0f286fce3b067302919883b25b87ed5",
+    "case": "C17",
+    "variant": "SFT_H3"
+  },
+  {
+    "action_index": 10,
+    "provider_call": null,
+    "conversation_index": 19,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "juice bottle"
+      }
+    },
+    "recorded_action": {
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "juice bottle"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.04205, \"next_check\": \"Lift and inspect whether the intended object follows.\", \"grasp_center\": [0.3313866395223714, 0.05038558126450102, 0.09425320157338266], \"suggested_clearance_lift\": [0.3313866395223714, 0.05038558126450102, 0.22771067204813794], \"clearance_margin_m\": 0.02, \"contact_mode\": \"CAD fingertip\", \"tip_offset_from_middle_pad_m\": 0.03323891100000001, \"contact_tracking_error_m\": 8.699266664988189e-05}",
+      "ok": true,
+      "seconds": 10.121954679489136,
+      "start_sim_time": 54.50000000002064,
+      "end_sim_time": 69.45000000001954
+    },
+    "before_path": "/data2/r1/piper_table_completion_20261101/jobs/T09_r2/episodes/exploratory/apple_juice_order_871003_H4/native/images/trial_0000_message0019_image00.png",
+    "after_path": "/data2/r1/piper_table_completion_20261101/jobs/T09_r2/episodes/exploratory/apple_juice_order_871003_H4/native/images/trial_0000_message0021_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "aa731786c7299dff59f1c9c1d9fa37dbce7780958141b0f2513d983572255e02",
+    "after_sha256": "d01f236bcf3a9a5df439f299c7dfda0b7c8e9a439189504822ce9a33e93f020f",
+    "case": "C17",
+    "variant": "SFT_H4"
+  },
+  {
+    "action_index": 3,
+    "provider_call": 3,
+    "conversation_index": 5,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "red cube"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 3,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "red cube"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.05024, \"next_check\": \"Lift and inspect whether the intended object follows.\", \"grasp_center\": [0.27653907799940336, -0.029009781059826628, 0.06306044927041013], \"suggested_clearance_lift\": [0.27653907799940336, -0.029009781059826628, 0.1310328217323889], \"clearance_margin_m\": 0.02, \"contact_mode\": \"CAD fingertip\", \"tip_offset_from_middle_pad_m\": 0.03323891100000001, \"contact_tracking_error_m\": 0.00010260754995999565}",
+      "ok": true,
+      "seconds": 9.69687795639038,
+      "start_sim_time": 18.80000000000046,
+      "end_sim_time": 33.29999999999473
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/guava_transfer_sft_20261106/piper_guava15/jobs/344/baseline/attempt01/episodes/H0/remove_cube_from_tray_344_H0/native/images/trial_0000_message0005_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/guava_transfer_sft_20261106/piper_guava15/jobs/344/baseline/attempt01/episodes/H0/remove_cube_from_tray_344_H0/native/images/trial_0000_message0007_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "bdab970368c56f3f68e4dd5cb94fe0336c6332d18d2d38ee68f9960a7083d32d",
+    "after_sha256": "48af0306b7101af63acbe65611b8ad8aac35bc990ecbf421d2820c494063e3e7",
+    "case": "C18",
+    "variant": "baseline"
+  },
+  {
+    "action_index": 3,
+    "provider_call": 4,
+    "conversation_index": 5,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "red cube"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 4,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "red cube"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.05024, \"next_check\": \"Lift and inspect whether the intended object follows.\", \"grasp_center\": [0.27653907799940336, -0.029009781059826628, 0.06306044927041013], \"suggested_clearance_lift\": [0.27653907799940336, -0.029009781059826628, 0.1310328217323889], \"clearance_margin_m\": 0.02, \"contact_mode\": \"CAD fingertip\", \"tip_offset_from_middle_pad_m\": 0.03323891100000001, \"contact_tracking_error_m\": 0.00010260754995999565}",
+      "ok": true,
+      "seconds": 9.495073556900024,
+      "start_sim_time": 18.80000000000046,
+      "end_sim_time": 33.29999999999473
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/guava_transfer_sft_20261106/piper_guava15/jobs/344/finetuned/attempt01/episodes/H0/remove_cube_from_tray_344_H0/native/images/trial_0000_message0005_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/guava_transfer_sft_20261106/piper_guava15/jobs/344/finetuned/attempt01/episodes/H0/remove_cube_from_tray_344_H0/native/images/trial_0000_message0007_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "bdab970368c56f3f68e4dd5cb94fe0336c6332d18d2d38ee68f9960a7083d32d",
+    "after_sha256": "48af0306b7101af63acbe65611b8ad8aac35bc990ecbf421d2820c494063e3e7",
+    "case": "C18",
+    "variant": "finetuned"
+  },
+  {
+    "action_index": 20,
+    "provider_call": 20,
+    "conversation_index": 39,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "juice bottle"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 20,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "juice bottle"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.04233, \"next_check\": \"Lift and inspect whether the intended object follows.\", \"grasp_center\": [0.3695251503452617, 0.13656758215166653, 0.09430023902583148], \"suggested_clearance_lift\": [0.3695251503452617, 0.13656758215166653, 0.22761584525727502], \"clearance_margin_m\": 0.02, \"contact_mode\": \"CAD fingertip\", \"tip_offset_from_middle_pad_m\": 0.03323891100000001, \"contact_tracking_error_m\": 7.646823058569848e-05}",
+      "ok": true,
+      "seconds": 9.963825941085815,
+      "start_sim_time": 149.79999999998716,
+      "end_sim_time": 164.7000000000583
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/guava_transfer_sft_20261106/piper_guava15/jobs/315/baseline/attempt01/episodes/H0/apple_juice_order_315_H0/native/images/trial_0000_message0039_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/guava_transfer_sft_20261106/piper_guava15/jobs/315/baseline/attempt01/episodes/H0/apple_juice_order_315_H0/native/images/trial_0000_message0041_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "8180280c20398654df2050782ad31d359b79c1e79aa3b0f9dabf985c8e76e74d",
+    "after_sha256": "5cef370aba50382c3c366af87dd91fe4b0a668434e34fa6d1434dfaa9e36bc3c",
+    "case": "C19",
+    "variant": "baseline"
+  },
+  {
+    "action_index": 4,
+    "provider_call": 4,
+    "conversation_index": 7,
+    "emitted_call": {
+      "name": "release",
+      "arguments": {}
+    },
+    "recorded_action": {
+      "provider_call": 4,
+      "tool": "release",
+      "arguments": {},
+      "result": "released",
+      "ok": true,
+      "seconds": 0.48906850814819336,
+      "start_sim_time": 30.84999999999378,
+      "end_sim_time": 31.849999999993226
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/guava_transfer_sft_20261106/piper_guava15/jobs/315/finetuned/attempt01/episodes/H0/apple_juice_order_315_H0/native/images/trial_0000_message0007_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/guava_transfer_sft_20261106/piper_guava15/jobs/315/finetuned/attempt01/episodes/H0/apple_juice_order_315_H0/native/images/trial_0000_message0009_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "f274c3601a93687315a2a95050b46477c7adc7028f4864872c5d9fe247f3d7a1",
+    "after_sha256": "58e79f5b7596d65c97014ef65eaa6fce63a5fdb4ac412e2ae61a6eaea69aae57",
+    "case": "C19",
+    "variant": "finetuned"
+  },
+  {
+    "action_index": 21,
+    "provider_call": 21,
+    "conversation_index": 41,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "apple"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 21,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "apple"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.06989, \"next_check\": \"Lift and inspect whether the intended object follows.\"}",
+      "ok": true,
+      "seconds": 7.627906560897827,
+      "start_sim_time": 128.49999999988546,
+      "end_sim_time": 149.4499999999855
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_E_final_891303_r2/episodes/H0/apple_juice_order_891303_H0/native/images/trial_0000_message0041_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_E_final_891303_r2/episodes/H0/apple_juice_order_891303_H0/native/images/trial_0000_message0043_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "81ac23dd89438099f04ecb3ac6f8f1bb428f3ca8cb7c07008038c12382b42f9f",
+    "after_sha256": "0822afbc4107a979eeb93204dbef697eae7e9e9fce8223162f41fad3d02337d7",
+    "case": "C20",
+    "variant": "H0"
+  },
+  {
+    "action_index": 5,
+    "provider_call": 5,
+    "conversation_index": 9,
+    "emitted_call": {
+      "name": "grasp",
+      "arguments": {
+        "target_name": "apple"
+      }
+    },
+    "recorded_action": {
+      "provider_call": 5,
+      "tool": "grasp",
+      "arguments": {
+        "target_name": "apple"
+      },
+      "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.06149, \"next_check\": \"Lift and inspect whether the intended object follows.\"}",
+      "ok": true,
+      "seconds": 6.204150199890137,
+      "start_sim_time": 18.20000000000079,
+      "end_sim_time": 34.4999999999962
+    },
+    "before_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_E_final_891303_r2/episodes/Full_s2/apple_juice_order_891303_EVOLVED/native/images/trial_0000_message0009_image00.png",
+    "after_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_E_final_891303_r2/episodes/Full_s2/apple_juice_order_891303_EVOLVED/native/images/trial_0000_message0011_image00.png",
+    "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+    "before_sha256": "7ca8376cb248d50140e73022e3acdda464542a65cd9cbc24c904cf0044880bff",
+    "after_sha256": "31b592d33244b07ee067336fffd5fc0e8407a91288ef91169021f03df374b9b7",
+    "case": "C20",
+    "variant": "Full_s2"
+  }
+]

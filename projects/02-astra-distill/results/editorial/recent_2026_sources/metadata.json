@@ -1,0 +1,152 @@
+[
+  {
+    "key": "whale2026",
+    "id": "2609.00196",
+    "title": "WHALE: A Simple Recipe for Joint Harness-Weight Optimization",
+    "authors": [
+      "Kim, Haechan",
+      "Lee, Yoonho",
+      "Lee, Gisang",
+      "Finn, Chelsea",
+      "Lee, Kangwook"
+    ],
+    "date": "2026/08/31",
+    "metadata_source": "https://arxiv.org/abs/2609.00196",
+    "status": "preprint; venue not asserted"
+  },
+  {
+    "key": "harnessevolve2026",
+    "id": "2609.00829",
+    "title": "HarnessEvolve: Learning from Reference Trajectories for Reliable Agent Self-Evolution",
+    "authors": [
+      "Jiang, Wen",
+      "Chu, Mingmin",
+      "Tian, Yimeng",
+      "Zhang, Qianxin",
+      "Yang, Haofei",
+      "Yang, Rui",
+      "Liu, Yang",
+      "Lv, Tao",
+      "Li, Fangming"
+    ],
+    "date": "2026/09/01",
+    "metadata_source": "https://arxiv.org/abs/2609.00829",
+    "status": "preprint; venue not asserted"
+  },
+  {
+    "key": "harmony2026",
+    "id": "2610.15150",
+    "title": "Harmony Harness: Multi-Objective Self-Evolution of Agent Harnesses",
+    "authors": [
+      "Yu, Weichen",
+      "Miculicich, Lesly",
+      "Mishra, Bhavana Dalvi",
+      "Chen, Jiefeng",
+      "Li, Shuo",
+      "Fredrikson, Matt",
+      "Pfister, Tomas",
+      "Le, Long T."
+    ],
+    "date": "2026/10/10",
+    "metadata_source": "https://arxiv.org/abs/2610.15150",
+    "status": "preprint; venue not asserted"
+  },
+  {
+    "key": "evolvenet2026",
+    "id": "2608.04968",
+    "title": "EvolveNet: Collaborative Harness Evolution for Agent Self-Improvement",
+    "authors": [
+      "Nie, Jun",
+      "Zhang, Yonggang",
+      "Cai, Qianshu",
+      "Cheung, Yiu-ming",
+      "Tian, Xinmei",
+      "Han, Bo"
+    ],
+    "date": "2026/08/05",
+    "metadata_source": "https://arxiv.org/abs/2608.04968",
+    "status": "preprint; venue not asserted"
+  },
+  {
+    "key": "harnesseval2026",
+    "id": "2607.12227",
+    "title": "Rethinking the Evaluation of Harness Evolution for Agents",
+    "authors": [
+      "Wang, Yike",
+      "Zhu, Huaisheng",
+      "Hu, Zhengyu",
+      "Yuan, Yige",
+      "Chen, Zhengyu",
+      "Senthil, Shakti",
+      "Hajishirzi, Hannaneh",
+      "Tsvetkov, Yulia",
+      "Smith, Noah A.",
+      "Dasigi, Pradeep",
+      "Xiao, Teng"
+    ],
+    "date": "2026/07/14",
+    "metadata_source": "https://arxiv.org/abs/2607.12227",
+    "status": "preprint; venue not asserted"
+  },
+  {
+    "key": "sear2026",
+    "id": "2610.18792",
+    "title": "SEAR: Self-Evolving Agentic Robotics",
+    "authors": [
+      "Wang, Xinyi",
+      "Li, Bangzheng",
+      "Wang, Hanyu",
+      "Zhang, Lin",
+      "Cui, Andrea Yaoyun",
+      "Tang, Zhenggang",
+      "Buch, Shyamal",
+      "Xu, Dejia"
+    ],
+    "date": "2026/10/13",
+    "metadata_source": "https://arxiv.org/abs/2610.18792",
+    "status": "preprint; venue not asserted"
+  },
+  {
+    "key": "urai2026",
+    "id": "2609.39018",
+    "title": "Make Code as Policy Great Again: Frontier Agents Write, Call, and Evolve Robot Tools",
+    "authors": [
+      "Ge, Shijia",
+      "Zhou, Alex",
+      "Zeng, Jianshu",
+      "Wan, Yexing",
+      "Wu, Di",
+      "Zheng, Zelin",
+      "Wang, Yazhe",
+      "Jia, Zhiqi",
+      "Shangguan, Xuan",
+      "Zhu, Jay",
+      "Liu, Yijun",
+      "He, Lingyu",
+      "Wu, Sihang",
+      "He, Xiao",
+      "Gao, Hongcheng"
+    ],
+    "date": "2026/09/30",
+    "metadata_source": "https://arxiv.org/abs/2609.39018",
+    "status": "preprint; venue not asserted"
+  },
+  {
+    "key": "diver2026",
+    "id": "2610.04933",
+    "title": "DiVeR: Decision-Critical Verifier Learning for VLA Test-Time Scaling",
+    "authors": [
+      "Park, Seongheon",
+      "Kim, Heecheol",
+      "Tian, Shulin",
+      "Makabe, Lilika",
+      "Saito, Namiko",
+      "Ikeuchi, Katsushi",
+      "Li, Sharon",
+      "Matsushita, Yasuyuki"
+    ],
+    "date": "2026/10/04",
+    "metadata_source": "https://arxiv.org/abs/2610.04933",
+    "status": "preprint; venue not asserted"
+  }
+]

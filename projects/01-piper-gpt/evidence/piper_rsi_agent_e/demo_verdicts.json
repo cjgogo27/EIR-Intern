@@ -1,0 +1,866 @@
+{
+ "verifier_version": "1.0.0",
+ "robot": "Piper",
+ "task": "can_in_bin",
+ "seed": 0,
+ "recovery_switch": false,
+ "gripper_anatomy": {
+  "finger_joint_names": [
+   "gripper0_right_finger_joint1",
+   "gripper0_right_finger_joint2"
+  ],
+  "finger_body_names": [
+   "gripper0_right_link7",
+   "gripper0_right_link8"
+  ],
+  "pad_geom_names": [
+   "gripper0_right_link7_pad_collision",
+   "gripper0_right_link8_pad_collision"
+  ],
+  "finger_qpos_adr": [
+   6,
+   7
+  ],
+  "finger_ranges": [
+   [
+    0.0,
+    0.035
+   ],
+   [
+    -0.035,
+    0.0
+   ]
+  ],
+  "open_sign": [
+   1.0,
+   -1.0
+  ],
+  "robot_namespace_prefixes": [
+   "fixed",
+   "gripper0",
+   "robot0"
+  ],
+  "resolved_by": "name"
+ },
+ "cases": [
+  {
+   "case": "C1_align_ok",
+   "expect": "landed=true, reason=ok",
+   "verdict": {
+    "primitive": "align",
+    "hidden": false,
+    "attempt": 1,
+    "landed": true,
+    "timeout": false,
+    "grasp_confirmed": null,
+    "failure_reason": null,
+    "achieved": {
+     "arm_status": "success",
+     "eef_pos_m": [
+      0.200002,
+      0.0001,
+      0.090015
+     ],
+     "eef_quat_wxyz": [
+      -3.9e-05,
+      0.747184,
+      -0.664618,
+      -0.000191
+     ],
+     "pad_center_m": [
+      -0.300002,
+      0.0001,
+      0.840015
+     ],
+     "pad_gap_m": 0.067509,
+     "projected": false,
+     "residual_mm": 0.0709
+    },
+    "text": "[V seq=1] align attempt=1 hidden=false recovery=false landed=true timeout=false grasp_confirmed=unknown reason=ok\n  requested={\"name\": \"clear_space\", \"target_pos_m\": [0.200032, 9.4e-05, 0.089951], \"target_quat_wxyz\": [0.0, 0.747179, -0.664623, 0.0]}\n  achieved={\"arm_status\": \"success\", \"eef_pos_m\": [0.200002, 0.0001, 0.090015], \"eef_quat_wxyz\": [-3.9e-05, 0.747184, -0.664618, -0.000191], \"pad_center_m\": [-0.300002, 0.0001, 0.840015], \"pad_gap_m\": 0.067509, \"projected\": false, \"residual_mm\": 0.0709}\njson={\"achieved\": {\"arm_status\": \"success\", \"eef_pos_m\": [0.200002, 0.0001, 0.090015], \"eef_quat_wxyz\": [-3.9e-05, 0.747184, -0.664618, -0.000191], \"pad_center_m\": [-0.300002, 0.0001, 0.840015], \"pad_gap_m\": 0.067509, \"projected\": false, \"residual_mm\": 0.0709}, \"attempt\": 1, \"detail\": {\"control\": {\"contact_blocked\": false, \"joint_residual_rad\": 0.011381, \"torque_saturated\": true}, \"move_error_tolerance_m\": 0.01, \"moved_to_m\": [0.200032, 9.4e-05, 0.089951]}, \"failure_reason\": null, \"grasp_confirmed\": null, \"hidden\": false, \"landed\": true, \"primitive\": \"align\", \"recovery\": false, \"requested\": {\"name\": \"clear_space\", \"target_pos_m\": [0.200032, 9.4e-05, 0.089951], \"target_quat_wxyz\": [0.0, 0.747179, -0.664623, 0.0]}, \"seq\": 1, \"timeout\": false, \"ts\": 1791788629.378}"
+   },
+   "elapsed_s": 2.07,
+   "verifier": {
+    "finger_joint_names": [
+     "gripper0_right_finger_joint1",
+     "gripper0_right_finger_joint2"
+    ],
+    "finger_body_names": [
+     "gripper0_right_link7",
+     "gripper0_right_link8"
+    ],
+    "pad_geom_names": [
+     "gripper0_right_link7_pad_collision",
+     "gripper0_right_link8_pad_collision"
+    ],
+    "finger_qpos_adr": [
+     6,
+     7
+    ],
+    "finger_ranges": [
+     [
+      0.0,
+      0.035
+     ],
+     [
+      -0.035,
+      0.0
+     ]
+    ],
+    "open_sign": [
+     1.0,
+     -1.0
+    ],
+    "robot_namespace_prefixes": [
+     "fixed",
+     "gripper0",
+     "robot0"
+    ],
+    "resolved_by": "name"
+   },
+   "recovery_switch": false,
+   "memory_frozen": true,
+   "log": "/home/eir/cjfrank/piper_rsi/agent_E/out/demo/case_logs/case01_can_in_bin.jsonl"
+  },
+  {
+   "case": "C2_align_never_reports_aligned_when_short",
+   "expect": "(a) gate passes but the servo stops short -> landed=false, reason=align_not_reached, real residual propagated; (b) out of workspace -> landed=false, reason=ik_reject",
+   "verdict": {
+    "primitive": "align",
+    "hidden": false,
+    "attempt": 1,
+    "landed": false,
+    "timeout": true,
+    "grasp_confirmed": null,
+    "failure_reason": "align_not_reached",
+    "achieved": {
+     "arm_status": "move_short",
+     "eef_pos_m": [
+      0.243856,
+      0.016194,
+      0.085652
+     ],
+     "eef_quat_wxyz": [
+      0.018655,
+      0.747931,
+      -0.663329,
+      0.015673
+     ],
+     "pad_center_m": [
+      -0.272732,
+      0.014201,
+      0.835771
+     ],
+     "pad_gap_m": 0.069029,
+     "projected": false,
+     "residual_mm": 48.983
+    },
+    "text": "[V seq=1] align attempt=1 hidden=false recovery=false landed=false timeout=true grasp_confirmed=unknown reason=align_not_reached\n  requested={\"name\": \"grid3\", \"target_pos_m\": [0.269644, 0.037997, 0.05017], \"target_quat_wxyz\": null}\n  achieved={\"arm_status\": \"move_short\", \"eef_pos_m\": [0.243856, 0.016194, 0.085652], \"eef_quat_wxyz\": [0.018655, 0.747931, -0.663329, 0.015673], \"pad_center_m\": [-0.272732, 0.014201, 0.835771], \"pad_gap_m\": 0.069029, \"projected\": false, \"residual_mm\": 48.983}\njson={\"achieved\": {\"arm_status\": \"move_short\", \"eef_pos_m\": [0.243856, 0.016194, 0.085652], \"eef_quat_wxyz\": [0.018655, 0.747931, -0.663329, 0.015673], \"pad_center_m\": [-0.272732, 0.014201, 0.835771], \"pad_gap_m\": 0.069029, \"projected\": false, \"residual_mm\": 48.983}, \"attempt\": 1, \"detail\": {\"control\": {\"contact_blocked\": true, \"joint_residual_rad\": 0.163206, \"torque_saturated\": true}, \"move_error_tolerance_m\": 0.01, \"moved_to_m\": [0.269644, 0.037997, 0.05017]}, \"failure_reason\": \"align_not_reached\", \"grasp_confirmed\": null, \"hidden\": false, \"landed\": false, \"primitive\": \"align\", \"recovery\": false, \"requested\": {\"name\": \"grid3\", \"target_pos_m\": [0.269644, 0.037997, 0.05017], \"target_quat_wxyz\": null}, \"seq\": 1, \"timeout\": true, \"ts\": 1791788639.523}",
+    "baseline_O_reference": {
+     "target": "grid3",
+     "recorded_result": "move_short",
+     "err_mm": 39.416,
+     "timeout": true,
+     "joint_residual_rad": 0.1598
+    }
+   },
+   "second_verdict": {
+    "primitive": "align",
+    "hidden": false,
+    "attempt": 1,
+    "landed": false,
+    "timeout": null,
+    "grasp_confirmed": null,
+    "failure_reason": "ik_reject",
+    "achieved": {
+     "arm_status": "ik_rejected:no_orientation_passed_gate",
+     "eef_pos_m": [
+      0.243856,
+      0.016194,
+      0.085652
+     ],
+     "eef_quat_wxyz": [
+      0.018655,
+      0.747931,
+      -0.663329,
+      0.015673
+     ],
+     "pad_center_m": [
+      -0.272732,
+      0.014201,
+      0.835771
+     ],
+     "pad_gap_m": 0.069029,
+     "projected": false,
+     "residual_mm": 404.7925
+    },
+    "text": "[V seq=2] align attempt=1 hidden=false recovery=false landed=false timeout=unknown grasp_confirmed=unknown reason=ik_reject\n  requested={\"name\": \"far_target\", \"target_pos_m\": [0.550032, 9.4e-05, 0.349951], \"target_quat_wxyz\": [0.0, 0.74821, -0.663462, 0.0]}\n  achieved={\"arm_status\": \"ik_rejected:no_orientation_passed_gate\", \"eef_pos_m\": [0.243856, 0.016194, 0.085652], \"eef_quat_wxyz\": [0.018655, 0.747931, -0.663329, 0.015673], \"pad_center_m\": [-0.272732, 0.014201, 0.835771], \"pad_gap_m\": 0.069029, \"projected\": false, \"residual_mm\": 404.7925}\njson={\"achieved\": {\"arm_status\": \"ik_rejected:no_orientation_passed_gate\", \"eef_pos_m\": [0.243856, 0.016194, 0.085652], \"eef_quat_wxyz\": [0.018655, 0.747931, -0.663329, 0.015673], \"pad_center_m\": [-0.272732, 0.014201, 0.835771], \"pad_gap_m\": 0.069029, \"projected\": false, \"residual_mm\": 404.7925}, \"attempt\": 1, \"detail\": {\"control\": {\"contact_blocked\": true, \"joint_residual_rad\": 0.163206, \"torque_saturated\": true}, \"move_error_tolerance_m\": 0.01, \"moved_to_m\": [0.550032, 9.4e-05, 0.349951]}, \"failure_reason\": \"ik_reject\", \"grasp_confirmed\": null, \"hidden\": false, \"landed\": false, \"primitive\": \"align\", \"recovery\": false, \"requested\": {\"name\": \"far_target\", \"target_pos_m\": [0.550032, 9.4e-05, 0.349951], \"target_quat_wxyz\": [0.0, 0.74821, -0.663462, 0.0]}, \"seq\": 2, \"timeout\": null, \"ts\": 1791788668.297}"
+   },
+   "grid_target_used": [
+    0.2696435126132889,
+    0.037996541900552926,
+    0.05016957817686658
+   ],
+   "elapsed_s": 38.92,
+   "verifier": {
+    "finger_joint_names": [
+     "gripper0_right_finger_joint1",
+     "gripper0_right_finger_joint2"
+    ],
+    "finger_body_names": [
+     "gripper0_right_link7",
+     "gripper0_right_link8"
+    ],
+    "pad_geom_names": [
+     "gripper0_right_link7_pad_collision",
+     "gripper0_right_link8_pad_collision"
+    ],
+    "finger_qpos_adr": [
+     6,
+     7
+    ],
+    "finger_ranges": [
+     [
+      0.0,
+      0.035
+     ],
+     [
+      -0.035,
+      0.0
+     ]
+    ],
+    "open_sign": [
+     1.0,
+     -1.0
+    ],
+    "robot_namespace_prefixes": [
+     "fixed",
+     "gripper0",
+     "robot0"
+    ],
+    "resolved_by": "name"
+   },
+   "recovery_switch": false,
+   "memory_frozen": true,
+   "log": "/home/eir/cjfrank/piper_rsi/agent_E/out/demo/case_logs/case02_can_in_bin.jsonl"
+  },
+  {
+   "case": "C3_pads_close_on_each_other",
+   "expect": "grasp_confirmed=false, reason=grasp_pads_self_contact",
+   "verdict": {
+    "primitive": "close_gripper",
+    "hidden": false,
+    "attempt": 1,
+    "landed": null,
+    "timeout": null,
+    "grasp_confirmed": false,
+    "failure_reason": "grasp_pads_self_contact",
+    "achieved": {
+     "arm_grasp_status": "closed",
+     "pad_contact_bodies": [
+      [],
+      []
+     ],
+     "pad_gap_after_m": 0.002562,
+     "pad_gap_before_m": 0.067704,
+     "pads_closed_on_each_other": true,
+     "pads_self_contact": false
+    },
+    "text": "[V seq=1] close_gripper attempt=1 hidden=false recovery=false landed=unknown timeout=unknown grasp_confirmed=false reason=grasp_pads_self_contact\n  requested={\"gripper_fraction\": 0.0}\n  achieved={\"arm_grasp_status\": \"closed\", \"pad_contact_bodies\": [[], []], \"pad_gap_after_m\": 0.002562, \"pad_gap_before_m\": 0.067704, \"pads_closed_on_each_other\": true, \"pads_self_contact\": false}\njson={\"achieved\": {\"arm_grasp_status\": \"closed\", \"pad_contact_bodies\": [[], []], \"pad_gap_after_m\": 0.002562, \"pad_gap_before_m\": 0.067704, \"pads_closed_on_each_other\": true, \"pads_self_contact\": false}, \"attempt\": 1, \"detail\": {\"note\": \"closure only -- NOT evidence of a grasp\"}, \"failure_reason\": \"grasp_pads_self_contact\", \"grasp_confirmed\": false, \"hidden\": false, \"landed\": null, \"primitive\": \"close_gripper\", \"recovery\": false, \"requested\": {\"gripper_fraction\": 0.0}, \"seq\": 1, \"timeout\": null, \"ts\": 1791788669.048}"
+   },
+   "elapsed_s": 1.44,
+   "verifier": {
+    "finger_joint_names": [
+     "gripper0_right_finger_joint1",
+     "gripper0_right_finger_joint2"
+    ],
+    "finger_body_names": [
+     "gripper0_right_link7",
+     "gripper0_right_link8"
+    ],
+    "pad_geom_names": [
+     "gripper0_right_link7_pad_collision",
+     "gripper0_right_link8_pad_collision"
+    ],
+    "finger_qpos_adr": [
+     6,
+     7
+    ],
+    "finger_ranges": [
+     [
+      0.0,
+      0.035
+     ],
+     [
+      -0.035,
+      0.0
+     ]
+    ],
+    "open_sign": [
+     1.0,
+     -1.0
+    ],
+    "robot_namespace_prefixes": [
+     "fixed",
+     "gripper0",
+     "robot0"
+    ],
+    "resolved_by": "name"
+   },
+   "recovery_switch": false,
+   "memory_frozen": true,
+   "log": "/home/eir/cjfrank/piper_rsi/agent_E/out/demo/case_logs/case03_can_in_bin.jsonl"
+  },
+  {
+   "case": "C4_wrong_object_between_pads",
+   "expect": "both pads on the SAME body, but NOT the bound target -> grasp_confirmed=false, reason=grasp_wrong_object",
+   "verdict": {
+    "primitive": "grasp",
+    "hidden": false,
+    "attempt": 1,
+    "landed": null,
+    "timeout": null,
+    "grasp_confirmed": false,
+    "failure_reason": "grasp_wrong_object",
+    "achieved": {
+     "arm_grasp_status": "grasped",
+     "both_pads": true,
+     "identity_ok": false,
+     "ncon": 23,
+     "non_target_contact_bodies": [
+      "can_main"
+     ],
+     "pad_centers_world_m": [
+      [
+       -0.27414,
+       0.003129,
+       0.849965
+      ],
+      [
+       -0.32734,
+       -0.003114,
+       0.849977
+      ]
+     ],
+     "pad_contact_bodies": [
+      [
+       "can_main"
+      ],
+      [
+       "can_main"
+      ]
+     ],
+     "pad_contact_raw_bodies": [
+      [
+       "can_main"
+      ],
+      [
+       "can_main"
+      ]
+     ],
+     "pad_gap_after_m": 0.049565,
+     "pad_gap_before_m": 0.0675,
+     "pad_hits_target": [
+      false,
+      false
+     ],
+     "pads_self_contact": false,
+     "target_pos_world_before_m": [
+      3.2e-05,
+      0.2,
+      0.834978
+     ]
+    },
+    "text": "[V seq=1] grasp attempt=1 hidden=false recovery=false landed=unknown timeout=unknown grasp_confirmed=false reason=grasp_wrong_object\n  requested={\"lift_m\": 0.03, \"min_rise_m\": 0.01, \"stab_tol_m\": 0.008, \"target\": \"bin_root\", \"target_closure_bodies\": [\"bin_root\"], \"target_quat_wxyz\": null}\n  achieved={\"arm_grasp_status\": \"grasped\", \"both_pads\": true, \"identity_ok\": false, \"ncon\": 23, \"non_target_contact_bodies\": [\"can_main\"], \"pad_centers_world_m\": [[-0.27414, 0.003129, 0.849965], [-0.32734, -0.003114, 0.849977]], \"pad_contact_bodies\": [[\"can_main\"], [\"can_main\"]], \"pad_contact_raw_bodies\": [[\"can_main\"], [\"can_main\"]], \"pad_gap_after_m\": 0.049565, \"pad_gap_before_m\": 0.0675, \"pad_hits_target\": [false, false], \"pads_self_contact\": false, \"target_pos_world_before_m\": [3.2e-05, 0.2, 0.834978]}\njson={\"achieved\": {\"arm_grasp_status\": \"grasped\", \"both_pads\": true, \"identity_ok\": false, \"ncon\": 23, \"non_target_contact_bodies\": [\"can_main\"], \"pad_centers_world_m\": [[-0.27414, 0.003129, 0.849965], [-0.32734, -0.003114, 0.849977]], \"pad_contact_bodies\": [[\"can_main\"], [\"can_main\"]], \"pad_contact_raw_bodies\": [[\"can_main\"], [\"can_main\"]], \"pad_gap_after_m\": 0.049565, \"pad_gap_before_m\": 0.0675, \"pad_hits_target\": [false, false], \"pads_self_contact\": false, \"target_pos_world_before_m\": [3.2e-05, 0.2, 0.834978]}, \"attempt\": 1, \"detail\": {\"eef_world_before_m\": [-0.300076, 8.6e-05, 0.849971], \"gripper_parts\": {\"finger_body_names\": [\"gripper0_right_link7\", \"gripper0_right_link8\"], \"finger_joint_names\": [\"gripper0_right_finger_joint1\", \"gripper0_right_finger_joint2\"], \"finger_qpos_adr\": [6, 7], \"finger_ranges\": [[0.0, 0.035], [-0.035, 0.0]], \"open_sign\": [1.0, -1.0], \"pad_geom_names\": [\"gripper0_right_link7_pad_collision\", \"gripper0_right_link8_pad_collision\"], \"resolved_by\": \"name\", \"robot_namespace_prefixes\": [\"fixed\", \"gripper0\", \"robot0\"]}, \"pad_center_offset_from_eef_m\": [0.000109, 8e-06, -2e-05], \"pad_center_world_before_m\": [-0.299968, 9.4e-05, 0.849951]}, \"failure_reason\": \"grasp_wrong_object\", \"grasp_confirmed\": false, \"hidden\": false, \"landed\": null, \"primitive\": \"grasp\", \"recovery\": false, \"requested\": {\"lift_m\": 0.03, \"min_rise_m\": 0.01, \"stab_tol_m\": 0.008, \"target\": \"bin_root\", \"target_closure_bodies\": [\"bin_root\"], \"target_quat_wxyz\": null}, \"seq\": 1, \"timeout\": null, \"ts\": 1791788670.876}",
+    "bound_target": "bin_root (bound by the caller)",
+    "physical_object_between_pads": "can_main (both pads, same body)"
+   },
+   "elapsed_s": 2.0,
+   "verifier": {
+    "finger_joint_names": [
+     "gripper0_right_finger_joint1",
+     "gripper0_right_finger_joint2"
+    ],
+    "finger_body_names": [
+     "gripper0_right_link7",
+     "gripper0_right_link8"
+    ],
+    "pad_geom_names": [
+     "gripper0_right_link7_pad_collision",
+     "gripper0_right_link8_pad_collision"
+    ],
+    "finger_qpos_adr": [
+     6,
+     7
+    ],
+    "finger_ranges": [
+     [
+      0.0,
+      0.035
+     ],
+     [
+      -0.035,
+      0.0
+     ]
+    ],
+    "open_sign": [
+     1.0,
+     -1.0
+    ],
+    "robot_namespace_prefixes": [
+     "fixed",
+     "gripper0",
+     "robot0"
+    ],
+    "resolved_by": "name"
+   },
+   "recovery_switch": false,
+   "memory_frozen": true,
+   "log": "/home/eir/cjfrank/piper_rsi/agent_E/out/demo/case_logs/case04_can_in_bin.jsonl"
+  },
+  {
+   "case": "C5_grasp_then_slip",
+   "expect": "grasp_confirmed=false with a rise/stability reason",
+   "verdict": {
+    "primitive": "grasp",
+    "hidden": false,
+    "attempt": 1,
+    "landed": null,
+    "timeout": false,
+    "grasp_confirmed": false,
+    "failure_reason": "grasp_no_signed_rise",
+    "achieved": {
+     "arm_grasp_status": "grasped",
+     "both_pads": true,
+     "follow_ratio": 0.0,
+     "gripper_dz_m": 0.049708,
+     "identity_ok": true,
+     "lift_arm_status": "success",
+     "ncon": 23,
+     "non_target_contact_bodies": [],
+     "pad_center_world_after_m": [
+      -0.300212,
+      6.7e-05,
+      0.899659
+     ],
+     "pad_centers_world_m": [
+      [
+       -0.27414,
+       0.003129,
+       0.849965
+      ],
+      [
+       -0.32734,
+       -0.003113,
+       0.849977
+      ]
+     ],
+     "pad_contact_bodies": [
+      [
+       "can_main"
+      ],
+      [
+       "can_main"
+      ]
+     ],
+     "pad_contact_raw_bodies": [
+      [
+       "can_main"
+      ],
+      [
+       "can_main"
+      ]
+     ],
+     "pad_gap_after_m": 0.049565,
+     "pad_gap_before_m": 0.0675,
+     "pad_hits_target": [
+      true,
+      true
+     ],
+     "pads_self_contact": false,
+     "relative_offset_before_m": [
+      -0.002303,
+      0.001158,
+      -0.009897
+     ],
+     "relative_stability_m": 0.049709,
+     "target_dz_m": 2e-06,
+     "target_pos_world_after_m": [
+      -0.302189,
+      0.001218,
+      0.840057
+     ],
+     "target_pos_world_before_m": [
+      -0.302271,
+      0.001252,
+      0.840054
+     ]
+    },
+    "text": "[V seq=1] grasp attempt=1 hidden=false recovery=false landed=unknown timeout=false grasp_confirmed=false reason=grasp_no_signed_rise\n  requested={\"lift_m\": 0.05, \"min_rise_m\": 0.01, \"stab_tol_m\": 0.008, \"target\": \"can_main\", \"target_closure_bodies\": [\"can_main\"], \"target_quat_wxyz\": null}\n  achieved={\"arm_grasp_status\": \"grasped\", \"both_pads\": true, \"follow_ratio\": 0.0, \"gripper_dz_m\": 0.049708, \"identity_ok\": true, \"lift_arm_status\": \"success\", \"ncon\": 23, \"non_target_contact_bodies\": [], \"pad_center_world_after_m\": [-0.300212, 6.7e-05, 0.899659], \"pad_centers_world_m\": [[-0.27414, 0.003129, 0.849965], [-0.32734, -0.003113, 0.849977]], \"pad_contact_bodies\": [[\"can_main\"], [\"can_main\"]], \"pad_contact_raw_bodies\": [[\"can_main\"], [\"can_main\"]], \"pad_gap_after_m\": 0.049565, \"pad_gap_before_m\": 0.0675, \"pad_hits_target\": [true, true], \"pads_self_contact\": false, \"relative_offset_before_m\": [-0.002303, 0.001158, -0.009897], \"relative_stability_m\": 0.049709, \"target_dz_m\": 2e-06, \"target_pos_world_after_m\": [-0.302189, 0.001218, 0.840057], \"target_pos_world_before_m\": [-0.302271, 0.001252, 0.840054]}\njson={\"achieved\": {\"arm_grasp_status\": \"grasped\", \"both_pads\": true, \"follow_ratio\": 0.0, \"gripper_dz_m\": 0.049708, \"identity_ok\": true, \"lift_arm_status\": \"success\", \"ncon\": 23, \"non_target_contact_bodies\": [], \"pad_center_world_after_m\": [-0.300212, 6.7e-05, 0.899659], \"pad_centers_world_m\": [[-0.27414, 0.003129, 0.849965], [-0.32734, -0.003113, 0.849977]], \"pad_contact_bodies\": [[\"can_main\"], [\"can_main\"]], \"pad_contact_raw_bodies\": [[\"can_main\"], [\"can_main\"]], \"pad_gap_after_m\": 0.049565, \"pad_gap_before_m\": 0.0675, \"pad_hits_target\": [true, true], \"pads_self_contact\": false, \"relative_offset_before_m\": [-0.002303, 0.001158, -0.009897], \"relative_stability_m\": 0.049709, \"target_dz_m\": 2e-06, \"target_pos_world_after_m\": [-0.302189, 0.001218, 0.840057], \"target_pos_world_before_m\": [-0.302271, 0.001252, 0.840054]}, \"attempt\": 1, \"detail\": {\"eef_world_before_m\": [-0.300076, 8.6e-05, 0.849971], \"gripper_parts\": {\"finger_body_names\": [\"gripper0_right_link7\", \"gripper0_right_link8\"], \"finger_joint_names\": [\"gripper0_right_finger_joint1\", \"gripper0_right_finger_joint2\"], \"finger_qpos_adr\": [6, 7], \"finger_ranges\": [[0.0, 0.035], [-0.035, 0.0]], \"open_sign\": [1.0, -1.0], \"pad_geom_names\": [\"gripper0_right_link7_pad_collision\", \"gripper0_right_link8_pad_collision\"], \"resolved_by\": \"name\", \"robot_namespace_prefixes\": [\"fixed\", \"gripper0\", \"robot0\"]}, \"pad_center_offset_from_eef_m\": [0.000109, 8e-06, -2e-05], \"pad_center_world_before_m\": [-0.299968, 9.4e-05, 0.849951], \"stability_samples_m\": [[-0.002031, 0.001207, -0.059602], [-0.00197, 0.001189, -0.059604], [-0.001999, 0.001208, -0.059605], [-0.001962, 0.001208, -0.059602], [-0.001977, 0.001152, -0.059602]]}, \"failure_reason\": \"grasp_no_signed_rise\", \"grasp_confirmed\": false, \"hidden\": false, \"landed\": null, \"primitive\": \"grasp\", \"recovery\": false, \"requested\": {\"lift_m\": 0.05, \"min_rise_m\": 0.01, \"stab_tol_m\": 0.008, \"target\": \"can_main\", \"target_closure_bodies\": [\"can_main\"], \"target_quat_wxyz\": null}, \"seq\": 1, \"timeout\": false, \"ts\": 1791788672.871}",
+    "slip_mechanism": "jaw opened to gripper_fraction=0.80 (~55 mm) while a 50 mm can was held; the can is no longer pinched"
+   },
+   "elapsed_s": 7.17,
+   "verifier": {
+    "finger_joint_names": [
+     "gripper0_right_finger_joint1",
+     "gripper0_right_finger_joint2"
+    ],
+    "finger_body_names": [
+     "gripper0_right_link7",
+     "gripper0_right_link8"
+    ],
+    "pad_geom_names": [
+     "gripper0_right_link7_pad_collision",
+     "gripper0_right_link8_pad_collision"
+    ],
+    "finger_qpos_adr": [
+     6,
+     7
+    ],
+    "finger_ranges": [
+     [
+      0.0,
+      0.035
+     ],
+     [
+      -0.035,
+      0.0
+     ]
+    ],
+    "open_sign": [
+     1.0,
+     -1.0
+    ],
+    "robot_namespace_prefixes": [
+     "fixed",
+     "gripper0",
+     "robot0"
+    ],
+    "resolved_by": "name"
+   },
+   "recovery_switch": false,
+   "memory_frozen": true,
+   "log": "/home/eir/cjfrank/piper_rsi/agent_E/out/demo/case_logs/case05_can_in_bin.jsonl"
+  },
+  {
+   "case": "C6_true_success",
+   "expect": "grasp_confirmed=true; hold confirmed; release opened and the can stopped following",
+   "verdict": {
+    "primitive": "grasp",
+    "hidden": false,
+    "attempt": 1,
+    "landed": null,
+    "timeout": false,
+    "grasp_confirmed": true,
+    "failure_reason": null,
+    "achieved": {
+     "arm_grasp_status": "grasped",
+     "both_pads": true,
+     "follow_ratio": 0.9999,
+     "gripper_dz_m": 0.049683,
+     "identity_ok": true,
+     "lift_arm_status": "success",
+     "ncon": 23,
+     "non_target_contact_bodies": [],
+     "pad_center_world_after_m": [
+      -0.300655,
+      1.9e-05,
+      0.899634
+     ],
+     "pad_centers_world_m": [
+      [
+       -0.27414,
+       0.003129,
+       0.849965
+      ],
+      [
+       -0.32734,
+       -0.003114,
+       0.849977
+      ]
+     ],
+     "pad_contact_bodies": [
+      [
+       "can_main"
+      ],
+      [
+       "can_main"
+      ]
+     ],
+     "pad_contact_raw_bodies": [
+      [
+       "can_main"
+      ],
+      [
+       "can_main"
+      ]
+     ],
+     "pad_gap_after_m": 0.049565,
+     "pad_gap_before_m": 0.0675,
+     "pad_hits_target": [
+      true,
+      true
+     ],
+     "pads_self_contact": false,
+     "relative_offset_before_m": [
+      -0.002303,
+      0.001158,
+      -0.009897
+     ],
+     "relative_stability_m": 0.002163,
+     "target_dz_m": 0.049678,
+     "target_pos_world_after_m": [
+      -0.300806,
+      0.001387,
+      0.889732
+     ],
+     "target_pos_world_before_m": [
+      -0.302271,
+      0.001252,
+      0.840054
+     ]
+    },
+    "text": "[V seq=1] grasp attempt=1 hidden=false recovery=false landed=unknown timeout=false grasp_confirmed=true reason=ok\n  requested={\"lift_m\": 0.05, \"min_rise_m\": 0.01, \"stab_tol_m\": 0.008, \"target\": \"can_main\", \"target_closure_bodies\": [\"can_main\"], \"target_quat_wxyz\": null}\n  achieved={\"arm_grasp_status\": \"grasped\", \"both_pads\": true, \"follow_ratio\": 0.9999, \"gripper_dz_m\": 0.049683, \"identity_ok\": true, \"lift_arm_status\": \"success\", \"ncon\": 23, \"non_target_contact_bodies\": [], \"pad_center_world_after_m\": [-0.300655, 1.9e-05, 0.899634], \"pad_centers_world_m\": [[-0.27414, 0.003129, 0.849965], [-0.32734, -0.003114, 0.849977]], \"pad_contact_bodies\": [[\"can_main\"], [\"can_main\"]], \"pad_contact_raw_bodies\": [[\"can_main\"], [\"can_main\"]], \"pad_gap_after_m\": 0.049565, \"pad_gap_before_m\": 0.0675, \"pad_hits_target\": [true, true], \"pads_self_contact\": false, \"relative_offset_before_m\": [-0.002303, 0.001158, -0.009897], \"relative_stability_m\": 0.002163, \"target_dz_m\": 0.049678, \"target_pos_world_after_m\": [-0.300806, 0.001387, 0.889732], \"target_pos_world_before_m\": [-0.302271, 0.001252, 0.840054]}\njson={\"achieved\": {\"arm_grasp_status\": \"grasped\", \"both_pads\": true, \"follow_ratio\": 0.9999, \"gripper_dz_m\": 0.049683, \"identity_ok\": true, \"lift_arm_status\": \"success\", \"ncon\": 23, \"non_target_contact_bodies\": [], \"pad_center_world_after_m\": [-0.300655, 1.9e-05, 0.899634], \"pad_centers_world_m\": [[-0.27414, 0.003129, 0.849965], [-0.32734, -0.003114, 0.849977]], \"pad_contact_bodies\": [[\"can_main\"], [\"can_main\"]], \"pad_contact_raw_bodies\": [[\"can_main\"], [\"can_main\"]], \"pad_gap_after_m\": 0.049565, \"pad_gap_before_m\": 0.0675, \"pad_hits_target\": [true, true], \"pads_self_contact\": false, \"relative_offset_before_m\": [-0.002303, 0.001158, -0.009897], \"relative_stability_m\": 0.002163, \"target_dz_m\": 0.049678, \"target_pos_world_after_m\": [-0.300806, 0.001387, 0.889732], \"target_pos_world_before_m\": [-0.302271, 0.001252, 0.840054]}, \"attempt\": 1, \"detail\": {\"eef_world_before_m\": [-0.300076, 8.6e-05, 0.849971], \"gripper_parts\": {\"finger_body_names\": [\"gripper0_right_link7\", \"gripper0_right_link8\"], \"finger_joint_names\": [\"gripper0_right_finger_joint1\", \"gripper0_right_finger_joint2\"], \"finger_qpos_adr\": [6, 7], \"finger_ranges\": [[0.0, 0.035], [-0.035, 0.0]], \"open_sign\": [1.0, -1.0], \"pad_geom_names\": [\"gripper0_right_link7_pad_collision\", \"gripper0_right_link8_pad_collision\"], \"resolved_by\": \"name\", \"robot_namespace_prefixes\": [\"fixed\", \"gripper0\", \"robot0\"]}, \"pad_center_offset_from_eef_m\": [0.000109, 8e-06, -2e-05], \"pad_center_world_before_m\": [-0.299968, 9.4e-05, 0.849951], \"stability_samples_m\": [[-0.00015, 0.001368, -0.009902], [-0.00015, 0.001368, -0.009902], [-0.000151, 0.001368, -0.009902], [-0.000151, 0.001368, -0.009902], [-0.000151, 0.001368, -0.009902]]}, \"failure_reason\": null, \"grasp_confirmed\": true, \"hidden\": false, \"landed\": null, \"primitive\": \"grasp\", \"recovery\": false, \"requested\": {\"lift_m\": 0.05, \"min_rise_m\": 0.01, \"stab_tol_m\": 0.008, \"target\": \"can_main\", \"target_closure_bodies\": [\"can_main\"], \"target_quat_wxyz\": null}, \"seq\": 1, \"timeout\": false, \"ts\": 1791788679.557}"
+   },
+   "hold_recheck": {
+    "primitive": "verify_hold",
+    "hidden": true,
+    "attempt": 1,
+    "landed": null,
+    "timeout": null,
+    "grasp_confirmed": true,
+    "failure_reason": null,
+    "achieved": {
+     "both_pads": true,
+     "gripper_dz_m": 0.019318,
+     "identity_ok": true,
+     "lift_arm_status": "success",
+     "non_target_contact_bodies": [],
+     "pad_contact_bodies": [
+      [
+       "can_main"
+      ],
+      [
+       "can_main"
+      ]
+     ],
+     "relative_stability_m": 0.000883,
+     "target_dz_m": 0.019342
+    },
+    "text": "[V seq=3] verify_hold attempt=1 hidden=true recovery=false landed=unknown timeout=unknown grasp_confirmed=true reason=ok\n  requested={\"lift_m\": 0.02, \"target\": \"can_main\"}\n  achieved={\"both_pads\": true, \"gripper_dz_m\": 0.019318, \"identity_ok\": true, \"lift_arm_status\": \"success\", \"non_target_contact_bodies\": [], \"pad_contact_bodies\": [[\"can_main\"], [\"can_main\"]], \"relative_stability_m\": 0.000883, \"target_dz_m\": 0.019342}\njson={\"achieved\": {\"both_pads\": true, \"gripper_dz_m\": 0.019318, \"identity_ok\": true, \"lift_arm_status\": \"success\", \"non_target_contact_bodies\": [], \"pad_contact_bodies\": [[\"can_main\"], [\"can_main\"]], \"relative_stability_m\": 0.000883, \"target_dz_m\": 0.019342}, \"attempt\": 1, \"detail\": {\"note\": \"standalone hold re-verification\"}, \"failure_reason\": null, \"grasp_confirmed\": true, \"hidden\": true, \"landed\": null, \"primitive\": \"verify_hold\", \"recovery\": false, \"requested\": {\"lift_m\": 0.02, \"target\": \"can_main\"}, \"seq\": 3, \"timeout\": null, \"ts\": 1791788684.91}"
+   },
+   "release": {
+    "primitive": "release",
+    "hidden": false,
+    "attempt": 1,
+    "landed": null,
+    "timeout": false,
+    "grasp_confirmed": null,
+    "failure_reason": null,
+    "achieved": {
+     "arm_release_status": "released",
+     "opened": true,
+     "pad_center_after_m": [
+      -0.2999,
+      9.1e-05,
+      0.919024
+     ],
+     "pad_center_before_m": [
+      -0.300488,
+      2.1e-05,
+      0.918952
+     ],
+     "pad_contact_bodies": [
+      [],
+      []
+     ],
+     "pad_gap_after_m": 0.0675,
+     "pad_gap_before_m": 0.04954,
+     "pad_gap_delta_m": 0.01796,
+     "retract_arm_status": "success",
+     "still_held": false,
+     "target_dz_after_retract_m": -9e-06,
+     "target_pos_world_after_m": [
+      -0.296997,
+      0.000685,
+      0.840052
+     ],
+     "target_pos_world_before_m": [
+      -0.299756,
+      0.001389,
+      0.909074
+     ]
+    },
+    "text": "[V seq=4] release attempt=1 hidden=false recovery=false landed=unknown timeout=false grasp_confirmed=unknown reason=ok\n  requested={\"min_open_m\": 0.005, \"retract_m\": 0.02, \"target\": \"can_main\"}\n  achieved={\"arm_release_status\": \"released\", \"opened\": true, \"pad_center_after_m\": [-0.2999, 9.1e-05, 0.919024], \"pad_center_before_m\": [-0.300488, 2.1e-05, 0.918952], \"pad_contact_bodies\": [[], []], \"pad_gap_after_m\": 0.0675, \"pad_gap_before_m\": 0.04954, \"pad_gap_delta_m\": 0.01796, \"retract_arm_status\": \"success\", \"still_held\": false, \"target_dz_after_retract_m\": -9e-06, \"target_pos_world_after_m\": [-0.296997, 0.000685, 0.840052], \"target_pos_world_before_m\": [-0.299756, 0.001389, 0.909074]}\njson={\"achieved\": {\"arm_release_status\": \"released\", \"opened\": true, \"pad_center_after_m\": [-0.2999, 9.1e-05, 0.919024], \"pad_center_before_m\": [-0.300488, 2.1e-05, 0.918952], \"pad_contact_bodies\": [[], []], \"pad_gap_after_m\": 0.0675, \"pad_gap_before_m\": 0.04954, \"pad_gap_delta_m\": 0.01796, \"retract_arm_status\": \"success\", \"still_held\": false, \"target_dz_after_retract_m\": -9e-06, \"target_pos_world_after_m\": [-0.296997, 0.000685, 0.840052], \"target_pos_world_before_m\": [-0.299756, 0.001389, 0.909074]}, \"attempt\": 1, \"detail\": {\"note\": \"release check: pads opened AND target no longer carried\"}, \"failure_reason\": null, \"grasp_confirmed\": null, \"hidden\": false, \"landed\": null, \"primitive\": \"release\", \"recovery\": false, \"requested\": {\"min_open_m\": 0.005, \"retract_m\": 0.02, \"target\": \"can_main\"}, \"seq\": 4, \"timeout\": false, \"ts\": 1791788694.005}"
+   },
+   "elapsed_s": 24.55,
+   "verifier": {
+    "finger_joint_names": [
+     "gripper0_right_finger_joint1",
+     "gripper0_right_finger_joint2"
+    ],
+    "finger_body_names": [
+     "gripper0_right_link7",
+     "gripper0_right_link8"
+    ],
+    "pad_geom_names": [
+     "gripper0_right_link7_pad_collision",
+     "gripper0_right_link8_pad_collision"
+    ],
+    "finger_qpos_adr": [
+     6,
+     7
+    ],
+    "finger_ranges": [
+     [
+      0.0,
+      0.035
+     ],
+     [
+      -0.035,
+      0.0
+     ]
+    ],
+    "open_sign": [
+     1.0,
+     -1.0
+    ],
+    "robot_namespace_prefixes": [
+     "fixed",
+     "gripper0",
+     "robot0"
+    ],
+    "resolved_by": "name"
+   },
+   "recovery_switch": false,
+   "memory_frozen": true,
+   "log": "/home/eir/cjfrank/piper_rsi/agent_E/out/demo/case_logs/case06_can_in_bin.jsonl"
+  },
+  {
+   "case": "C7_blocked_stall_is_not_a_grasp",
+   "expect": "identity + bilateral contact pass, but target_dz stays ~0 -> grasp_confirmed=false, reason=grasp_no_signed_rise",
+   "verdict": {
+    "primitive": "grasp",
+    "hidden": false,
+    "attempt": 1,
+    "landed": null,
+    "timeout": false,
+    "grasp_confirmed": false,
+    "failure_reason": "grasp_no_signed_rise",
+    "achieved": {
+     "arm_grasp_status": "grasped",
+     "both_pads": true,
+     "follow_ratio": 0.002,
+     "gripper_dz_m": 0.028954,
+     "identity_ok": true,
+     "lift_arm_status": "success",
+     "ncon": 21,
+     "non_target_contact_bodies": [],
+     "pad_center_world_after_m": [
+      -0.304737,
+      -0.000315,
+      0.878932
+     ],
+     "pad_centers_world_m": [
+      [
+       -0.296748,
+       0.000449,
+       0.849942
+      ],
+      [
+       -0.312775,
+       -0.001429,
+       0.849977
+      ]
+     ],
+     "pad_contact_bodies": [
+      [
+       "bin_root"
+      ],
+      [
+       "bin_root"
+      ]
+     ],
+     "pad_contact_raw_bodies": [
+      [
+       "bin_root"
+      ],
+      [
+       "bin_root"
+      ]
+     ],
+     "pad_gap_after_m": 0.012137,
+     "pad_gap_before_m": 0.067542,
+     "pad_hits_target": [
+      true,
+      true
+     ],
+     "pads_self_contact": false,
+     "relative_offset_before_m": [
+      -0.07463,
+      -0.000616,
+      -0.01502
+     ],
+     "relative_stability_m": 0.02926,
+     "target_dz_m": 5.9e-05,
+     "target_pos_world_after_m": [
+      -0.374777,
+      -0.000582,
+      0.835017
+     ],
+     "target_pos_world_before_m": [
+      -0.374739,
+      -0.000565,
+      0.834957
+     ]
+    },
+    "text": "[V seq=1] grasp attempt=1 hidden=false recovery=false landed=unknown timeout=false grasp_confirmed=false reason=grasp_no_signed_rise\n  requested={\"lift_m\": 0.03, \"min_rise_m\": 0.01, \"stab_tol_m\": 0.008, \"target\": \"bin_root\", \"target_closure_bodies\": [\"bin_root\"], \"target_quat_wxyz\": null}\n  achieved={\"arm_grasp_status\": \"grasped\", \"both_pads\": true, \"follow_ratio\": 0.002, \"gripper_dz_m\": 0.028954, \"identity_ok\": true, \"lift_arm_status\": \"success\", \"ncon\": 21, \"non_target_contact_bodies\": [], \"pad_center_world_after_m\": [-0.304737, -0.000315, 0.878932], \"pad_centers_world_m\": [[-0.296748, 0.000449, 0.849942], [-0.312775, -0.001429, 0.849977]], \"pad_contact_bodies\": [[\"bin_root\"], [\"bin_root\"]], \"pad_contact_raw_bodies\": [[\"bin_root\"], [\"bin_root\"]], \"pad_gap_after_m\": 0.012137, \"pad_gap_before_m\": 0.067542, \"pad_hits_target\": [true, true], \"pads_self_contact\": false, \"relative_offset_before_m\": [-0.07463, -0.000616, -0.01502], \"relative_stability_m\": 0.02926, \"target_dz_m\": 5.9e-05, \"target_pos_world_after_m\": [-0.374777, -0.000582, 0.835017], \"target_pos_world_before_m\": [-0.374739, -0.000565, 0.834957]}\njson={\"achieved\": {\"arm_grasp_status\": \"grasped\", \"both_pads\": true, \"follow_ratio\": 0.002, \"gripper_dz_m\": 0.028954, \"identity_ok\": true, \"lift_arm_status\": \"success\", \"ncon\": 21, \"non_target_contact_bodies\": [], \"pad_center_world_after_m\": [-0.304737, -0.000315, 0.878932], \"pad_centers_world_m\": [[-0.296748, 0.000449, 0.849942], [-0.312775, -0.001429, 0.849977]], \"pad_contact_bodies\": [[\"bin_root\"], [\"bin_root\"]], \"pad_contact_raw_bodies\": [[\"bin_root\"], [\"bin_root\"]], \"pad_gap_after_m\": 0.012137, \"pad_gap_before_m\": 0.067542, \"pad_hits_target\": [true, true], \"pads_self_contact\": false, \"relative_offset_before_m\": [-0.07463, -0.000616, -0.01502], \"relative_stability_m\": 0.02926, \"target_dz_m\": 5.9e-05, \"target_pos_world_after_m\": [-0.374777, -0.000582, 0.835017], \"target_pos_world_before_m\": [-0.374739, -0.000565, 0.834957]}, \"attempt\": 1, \"detail\": {\"eef_world_before_m\": [-0.300527, 6e-06, 0.84995], \"gripper_parts\": {\"finger_body_names\": [\"gripper0_right_link7\", \"gripper0_right_link8\"], \"finger_joint_names\": [\"gripper0_right_finger_joint1\", \"gripper0_right_finger_joint2\"], \"finger_qpos_adr\": [6, 7], \"finger_ranges\": [[0.0, 0.035], [-0.035, 0.0]], \"open_sign\": [1.0, -1.0], \"pad_geom_names\": [\"gripper0_right_link7_pad_collision\", \"gripper0_right_link8_pad_collision\"], \"resolved_by\": \"name\", \"robot_namespace_prefixes\": [\"fixed\", \"gripper0\", \"robot0\"]}, \"pad_center_offset_from_eef_m\": [0.000418, 4.5e-05, 2.7e-05], \"pad_center_world_before_m\": [-0.300109, 5.1e-05, 0.849977], \"stability_samples_m\": [[-0.070032, -0.000267, -0.043907], [-0.070035, -0.000267, -0.043907], [-0.070039, -0.000267, -0.043906], [-0.070038, -0.000267, -0.043911], [-0.07004, -0.000268, -0.043915]]}, \"failure_reason\": \"grasp_no_signed_rise\", \"grasp_confirmed\": false, \"hidden\": false, \"landed\": null, \"primitive\": \"grasp\", \"recovery\": false, \"requested\": {\"lift_m\": 0.03, \"min_rise_m\": 0.01, \"stab_tol_m\": 0.008, \"target\": \"bin_root\", \"target_closure_bodies\": [\"bin_root\"], \"target_quat_wxyz\": null}, \"seq\": 1, \"timeout\": false, \"ts\": 1791788704.147}",
+    "bound_target": "bin_root (both pads really are on it)",
+    "physical_object_between_pads": "bin_root via geom bin_wall3; wall centred on the jaw axis to 0.00 mm"
+   },
+   "elapsed_s": 5.77,
+   "verifier": {
+    "finger_joint_names": [
+     "gripper0_right_finger_joint1",
+     "gripper0_right_finger_joint2"
+    ],
+    "finger_body_names": [
+     "gripper0_right_link7",
+     "gripper0_right_link8"
+    ],
+    "pad_geom_names": [
+     "gripper0_right_link7_pad_collision",
+     "gripper0_right_link8_pad_collision"
+    ],
+    "finger_qpos_adr": [
+     6,
+     7
+    ],
+    "finger_ranges": [
+     [
+      0.0,
+      0.035
+     ],
+     [
+      -0.035,
+      0.0
+     ]
+    ],
+    "open_sign": [
+     1.0,
+     -1.0
+    ],
+    "robot_namespace_prefixes": [
+     "fixed",
+     "gripper0",
+     "robot0"
+    ],
+    "resolved_by": "name"
+   },
+   "recovery_switch": false,
+   "memory_frozen": true,
+   "log": "/home/eir/cjfrank/piper_rsi/agent_E/out/demo/case_logs/case07_can_in_bin.jsonl"
+  }
+ ],
+ "elapsed_s": 81.93,
+ "scene_setup_note": "C1/C2/C3/C7 use the task's own deterministic layout (the can and bin are moved OUT of the arm's volume for C3/C7).  C4/C5/C6 MOVE the can and/or bin by writing their free-joint qpos so that the route's own primitives can actually reach the target: this is a scripted sim fixture, not a controller action.  All contacts, masses, friction and gripper dynamics are the real MuJoCo ones, and the verifier reads physics state only."
+}

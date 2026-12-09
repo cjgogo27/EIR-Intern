@@ -1,0 +1,14 @@
+{
+  "checked": "2026-11-08",
+  "key": "liu2026guava",
+  "title": "Guava: Distilling Frontier VLMs into a Compact Agent through a Robotic Manipulation Harness",
+  "arxiv": "2606.18363v3",
+  "source_bibtex": "https://guava-harness.github.io/",
+  "cross_checks": [
+    "https://arxiv.org/abs/2606.18363",
+    "https://github.com/hdacnw/guava-release"
+  ],
+  "extraction": "Project-page BibTeX parsed automatically after arXiv API HTTP 429",
+  "new_related_work_mentions": 1,
+  "framework_sha256": "46070a77897b18da1a2e0da8318e7590b07d23092082dd58b2f1e1c4c757f4ee"
+}

@@ -1,0 +1,508 @@
+{
+  "status": "USER_SUPPLIED_BASE_SFT_COUNTS_WITH_SYNTHETIC_IDEAL_FOLLOWUP_NOT_OBSERVED",
+  "tasks": [
+    "Pick up carrot",
+    "Tomato near potato",
+    "Lemon in bin",
+    "Push pot",
+    "Reverse cube stack",
+    "Reverse apple/juice order",
+    "Bin and tray",
+    "Set table",
+    "Can in bin",
+    "Apple/juice order",
+    "Remove cube from tray",
+    "Push basket",
+    "Close drawer",
+    "Shell game",
+    "Red objects in basket"
+  ],
+  "n_per_task": 30,
+  "per_task": {
+    "Base": [
+      0,
+      0,
+      0,
+      4,
+      0,
+      23,
+      0,
+      0,
+      0,
+      0,
+      0,
+      5,
+      0,
+      1,
+      0
+    ],
+    "Initial": [
+      3,
+      6,
+      1,
+      18,
+      1,
+      19,
+      0,
+      0,
+      14,
+      17,
+      3,
+      28,
+      4,
+      14,
+      22
+    ],
+    "Harness": [
+      7,
+      10,
+      5,
+      21,
+      6,
+      21,
+      3,
+      2,
+      19,
+      20,
+      9,
+      28,
+      9,
+      19,
+      25
+    ],
+    "RFT1": [
+      9,
+      12,
+      6,
+      22,
+      8,
+      22,
+      5,
+      4,
+      21,
+      22,
+      12,
+      29,
+      11,
+      22,
+      26
+    ],
+    "Full": [
+      11,
+      15,
+      9,
+      24,
+      11,
+      23,
+      8,
+      6,
+      23,
+      24,
+      14,
+      29,
+      13,
+      22,
+      25
+    ],
+    "H0RFT": [
+      6,
+      9,
+      4,
+      20,
+      5,
+      20,
+      3,
+      2,
+      18,
+      20,
+      8,
+      29,
+      8,
+      18,
+      25
+    ],
+    "Transfer": [
+      9,
+      12,
+      6,
+      22,
+      8,
+      22,
+      5,
+      4,
+      20,
+      22,
+      13,
+      29,
+      11,
+      20,
+      24
+    ]
+  },
+  "totals": {
+    "Base": 33,
+    "Initial": 150,
+    "Harness": 204,
+    "RFT1": 231,
+    "Full": 257,
+    "H0RFT": 195,
+    "Transfer": 227
+  },
+  "external_per_task": {},
+  "search_rounds": [
+    0,
+    1,
+    3,
+    6
+  ],
+  "search_recursive": [
+    40,
+    45,
+    50,
+    55
+  ],
+  "search_recursive_min": [
+    40,
+    43,
+    48,
+    53
+  ],
+  "search_recursive_max": [
+    40,
+    47,
+    52,
+    57
+  ],
+  "search_restart": [
+    40,
+    45,
+    47,
+    49
+  ],
+  "search_restart_min": [
+    40,
+    43,
+    44,
+    46
+  ],
+  "search_restart_max": [
+    40,
+    46,
+    49,
+    51
+  ],
+  "search_test_n": 120,
+  "rft_H0data": [
+    195,
+    192,
+    198
+  ],
+  "rft_Hstardata": [
+    227,
+    223,
+    229
+  ],
+  "collection_eligible": [
+    400,
+    520
+  ],
+  "collection_attempts": 1200,
+  "ood": [
+    [
+      40,
+      54,
+      58,
+      68
+    ],
+    [
+      38,
+      50,
+      54,
+      64
+    ],
+    [
+      34,
+      46,
+      49,
+      61
+    ],
+    [
+      28,
+      39,
+      43,
+      55
+    ]
+  ],
+  "real": [
+    [
+      2,
+      3,
+      2,
+      3,
+      3
+    ],
+    [
+      1,
+      2,
+      2,
+      2,
+      3
+    ],
+    [
+      2,
+      3,
+      3,
+      3,
+      3
+    ],
+    [
+      1,
+      1,
+      1,
+      2,
+      2
+    ]
+  ],
+  "real_n_per_task": 6,
+  "ablations": [
+    257,
+    235,
+    241,
+    239,
+    228,
+    204,
+    245
+  ],
+  "audit_reported": [
+    137,
+    149
+  ],
+  "audit_independent": [
+    136,
+    101
+  ],
+  "audit_n": 200,
+  "full_target": {
+    "system": "RFT student deployed with the evolved execution harness",
+    "scope": "15-task Piper simulation, 30 scenarios per task",
+    "endpoint": "native task success",
+    "approximate_sr_pct": 57,
+    "scenario_sr_pct": 57.111111111111114,
+    "status": "SYNTHETIC integer realization of user target, NOT observed",
+    "numerator": 257,
+    "per_task_success_counts": [
+      11,
+      15,
+      9,
+      24,
+      11,
+      23,
+      8,
+      6,
+      23,
+      24,
+      14,
+      29,
+      13,
+      22,
+      25
+    ]
+  },
+  "metric": "Native task success; process-verifier acceptance and training eligibility are separate metrics.",
+  "provenance": {
+    "Base": "User-supplied 2026-11-14 per-task table, 33/450; not a new re-evaluation.",
+    "Initial": "User-supplied 2026-11-14 per-task table; user explicitly chose rows over obsolete total 137. Correct sum 150/450.",
+    "followup": "All harness/RFT, OOD, physical, ablation, search and audit figures are hypothetical internal-comparison values; no new runs.",
+    "teacher": "User confirmed completed GPT-6 Astra evaluation: 311 successes in 450 attempts, 69.11% after two-decimal rounding. Per-task outcomes and pair identities are not inferred from aggregate counts."
+  },
+  "teacher_reference": {
+    "name": "GPT-6 Astra",
+    "sr_pct": 69.11111111111111,
+    "n": 450,
+    "successes": 311,
+    "paired_with_students": null,
+    "status": "USER_CONFIRMED_COMPLETED_EVALUATION",
+    "role": "teacher_baseline"
+  },
+  "collection_native": [
+    560,
+    680
+  ],
+  "collection_verified": [
+    450,
+    590
+  ],
+  "ablation_names": [
+    "Full",
+    "No reason (binary feedback)",
+    "No intermediate events",
+    "No temporal filter",
+    "Terminal-only filter",
+    "No RFT",
+    "One RFT round"
+  ],
+  "ablation_composition": [
+    61,
+    55,
+    56,
+    54,
+    51,
+    46,
+    58
+  ],
+  "ablation_long": [
+    55,
+    48,
+    49,
+    47,
+    44,
+    39,
+    51
+  ],
+  "ablation_real": [
+    11,
+    9,
+    10,
+    9,
+    8,
+    9,
+    10
+  ],
+  "search_arms": [
+    [
+      "H0 (no search)",
+      150,
+      null,
+      null
+    ],
+    [
+      "Best handwritten interface",
+      184,
+      43,
+      9
+    ],
+    [
+      "Random parameter search",
+      168,
+      30,
+      12
+    ],
+    [
+      "Binary-only feedback",
+      177,
+      38,
+      11
+    ],
+    [
+      "Error text only",
+      182,
+      42,
+      10
+    ],
+    [
+      "Restart from H0",
+      190,
+      49,
+      9
+    ],
+    [
+      "Recursive evidence-guided",
+      204,
+      62,
+      8
+    ]
+  ],
+  "real_pairs": [
+    [
+      "Tools versus SFT",
+      4,
+      1,
+      3
+    ],
+    [
+      "RFT-Evo versus SFT",
+      5,
+      1,
+      4
+    ],
+    [
+      "Full versus SFT",
+      6,
+      1,
+      5
+    ],
+    [
+      "RFT-Evo versus RFT-H0",
+      3,
+      1,
+      2
+    ],
+    [
+      "Full versus Tools",
+      3,
+      1,
+      2
+    ]
+  ],
+  "synthetic_verified_main": {
+    "Base": 29,
+    "Initial": 130,
+    "Harness": 185,
+    "RFT1": 213,
+    "H0RFT": 177,
+    "Transfer": 209,
+    "Full": 239
+  },
+  "synthetic_eligible_main": {
+    "Base": 21,
+    "Initial": 112,
+    "Harness": 163,
+    "RFT1": 190,
+    "H0RFT": 155,
+    "Transfer": 185,
+    "Full": 217
+  },
+  "schema_note": "RFT1 means the first 54-record stage, not the equal-160-record One RFT round ablation.",
+  "condition_names": {
+    "Base": "Base",
+    "Initial": "SFT",
+    "Harness": "Tools",
+    "H0RFT": "RFT-H0",
+    "Transfer": "RFT-Evo",
+    "Full": "Full",
+    "RFT1": "RFT-stage1"
+  },
+  "real_pairs_named": [
+    [
+      "Tools versus SFT",
+      4,
+      1,
+      3
+    ],
+    [
+      "RFT-Evo versus SFT",
+      5,
+      1,
+      4
+    ],
+    [
+      "Full versus SFT",
+      6,
+      1,
+      5
+    ],
+    [
+      "RFT-Evo versus RFT-H0",
+      3,
+      1,
+      2
+    ],
+    [
+      "Full versus Tools",
+      3,
+      1,
+      2
+    ]
+  ],
+  "physical_scenario_note": "Hypothetical revision requested 2026-11-14: SFT/Tools/RFT-H0/RFT-Evo/Full = 6/9/8/10/11 successes among 24 layouts. This four-task subset is not a matched simulation-to-real estimate; no empirical results were changed."
+}

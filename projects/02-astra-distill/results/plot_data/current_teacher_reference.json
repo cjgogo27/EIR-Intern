@@ -1,0 +1,9 @@
+{
+  "name": "GPT-6 Astra",
+  "sr_pct": 69.11111111111111,
+  "n": 450,
+  "successes": 311,
+  "paired_with_students": null,
+  "status": "USER_CONFIRMED_COMPLETED_EVALUATION",
+  "role": "teacher_baseline"
+}

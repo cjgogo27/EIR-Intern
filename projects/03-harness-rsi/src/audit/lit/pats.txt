@@ -1,0 +1,9 @@
+selfimp	self-improvement|self-improving|improve (itself|themselves)|improvement loop|self-improve
+rollout	rollout|trajector|group size|batch size|samples per|number of (rollouts|samples)
+cascade	cascade|staged evaluation|early stop|successive halving
+select	select(ed|ion)? the best|select the best|best-performing|best performing|best reward|argmax
+seedn	\d+ (random )?seeds|three seeds|3 seeds|five seeds|5 seeds|multiple seeds
+nstat	statistical(ly)? significan|significance test|p-value|p < 0\.|confidence interval|standard error|error bar|bootstrap
+heldout	held-out|held out|unseen|test set|validation set|dev set
+revert	revert|roll.?back|restore|undo|previous (version|optimal)
+snapshot	every .{0,20}(step|iteration)|checkpoint|per iteration|each iteration|each round

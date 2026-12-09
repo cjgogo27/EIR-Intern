@@ -1,0 +1,232 @@
+[
+  {
+    "url": "/api/robot-model/meshes/0da1350898b2787b76b84698253aeb1efd2ddb6360b2fa2ae03ecff389883af8",
+    "status": 200,
+    "bytes": 176476
+  },
+  {
+    "url": "/api/robot-model/meshes/17cee6f92b741f21e29e4a3a3f600ba8093af3e1f61ae717747e03251a76982c",
+    "status": 200,
+    "bytes": 3142573
+  },
+  {
+    "url": "/api/robot-model/meshes/2a4d28b04341c22fdc38e9fc576c2386bf6f1e8ef0526d5b2cf179ea9ea650b3",
+    "status": 200,
+    "bytes": 1402164
+  },
+  {
+    "url": "/api/robot-model/meshes/421c3e20c6109df3c96c5ce18ff0b2609b6604135ff790e4bfc1d9a281b0701a",
+    "status": 200,
+    "bytes": 285243
+  },
+  {
+    "url": "/api/robot-model/meshes/92f67e27b573969b4a1806ff3bc427bf9219c8ff78fec80d91ce3f32d69b1b9d",
+    "status": 200,
+    "bytes": 88161
+  },
+  {
+    "url": "/api/robot-model/meshes/99cd5083e485e3eb739d967c57451f11e32e80b9f4f293815ba3b546d99bdc3c",
+    "status": 200,
+    "bytes": 1006256
+  },
+  {
+    "url": "/api/robot-model/meshes/aaea10ec06709d6a3343dd3378553eee3df40b43ee276df10c5b68ac7f61bae2",
+    "status": 200,
+    "bytes": 2721338
+  },
+  {
+    "url": "/api/robot-model/meshes/b4aaf0e024d09eb0454e70e0c5092638edcf7da7c253d1effdeeaec46f76427b",
+    "status": 200,
+    "bytes": 176476
+  },
+  {
+    "url": "/api/robot-model/meshes/ea11f3382f6b32ec6d2283db4320ba2065ee1d24358f9b236ce71cfd4cd352cd",
+    "status": 200,
+    "bytes": 734613
+  },
+  {
+    "url": "/api/robot-model/meshes/f6a723ff09c605a4bab19c1581b8879461967afe5626a3b7ca0a884e5f11a869",
+    "status": 200,
+    "bytes": 6923319
+  },
+  {
+    "url": "/api/robot-model/meshes/fc7253ad4128731fded02700d5f35b94a30f3c219cd2b75b62b0abbd81bf7bff",
+    "status": 200,
+    "bytes": 1362521
+  },
+  {
+    "url": "/static/agent.js",
+    "status": 200,
+    "bytes": 6163
+  },
+  {
+    "url": "/static/app.js",
+    "status": 200,
+    "bytes": 22117
+  },
+  {
+    "url": "/static/branding.css",
+    "status": 200,
+    "bytes": 1435
+  },
+  {
+    "url": "/static/branding/eir-logo.png",
+    "status": 200,
+    "bytes": 449455
+  },
+  {
+    "url": "/static/calibration.css",
+    "status": 200,
+    "bytes": 3130
+  },
+  {
+    "url": "/static/calibration.js",
+    "status": 200,
+    "bytes": 9975
+  },
+  {
+    "url": "/static/camera-preview.js",
+    "status": 200,
+    "bytes": 4502
+  },
+  {
+    "url": "/static/commissioning.js",
+    "status": 200,
+    "bytes": 5795
+  },
+  {
+    "url": "/static/confirmations.js",
+    "status": 200,
+    "bytes": 2390
+  },
+  {
+    "url": "/static/continuation.js",
+    "status": 200,
+    "bytes": 7498
+  },
+  {
+    "url": "/static/depth-alignment.js",
+    "status": 200,
+    "bytes": 726
+  },
+  {
+    "url": "/static/emergency.js",
+    "status": 200,
+    "bytes": 1653
+  },
+  {
+    "url": "/static/evidence.html",
+    "status": 200,
+    "bytes": 2657
+  },
+  {
+    "url": "/static/evidence.js",
+    "status": 200,
+    "bytes": 4081
+  },
+  {
+    "url": "/static/extrinsics.js",
+    "status": 200,
+    "bytes": 2103
+  },
+  {
+    "url": "/static/home.js",
+    "status": 200,
+    "bytes": 2554
+  },
+  {
+    "url": "/static/index.html",
+    "status": 200,
+    "bytes": 50460
+  },
+  {
+    "url": "/static/online.js",
+    "status": 200,
+    "bytes": 18509
+  },
+  {
+    "url": "/static/planning.js",
+    "status": 200,
+    "bytes": 4550
+  },
+  {
+    "url": "/static/recovery.js",
+    "status": 200,
+    "bytes": 3365
+  },
+  {
+    "url": "/static/robot-model.js",
+    "status": 200,
+    "bytes": 5957
+  },
+  {
+    "url": "/static/rounds.js",
+    "status": 200,
+    "bytes": 5521
+  },
+  {
+    "url": "/static/services.js",
+    "status": 200,
+    "bytes": 1448
+  },
+  {
+    "url": "/static/style.css",
+    "status": 200,
+    "bytes": 25260
+  },
+  {
+    "url": "/static/summary.html",
+    "status": 200,
+    "bytes": 3950
+  },
+  {
+    "url": "/static/summary.js",
+    "status": 200,
+    "bytes": 8699
+  },
+  {
+    "url": "/static/tasks.js",
+    "status": 200,
+    "bytes": 10080
+  },
+  {
+    "url": "/static/vendor/three/LICENSE.txt",
+    "status": 200,
+    "bytes": 1081
+  },
+  {
+    "url": "/static/vendor/three/PROVENANCE.json",
+    "status": 200,
+    "bytes": 710
+  },
+  {
+    "url": "/static/vendor/three/loaders/ColladaLoader.js",
+    "status": 200,
+    "bytes": 85542
+  },
+  {
+    "url": "/static/vendor/three/loaders/TGALoader.js",
+    "status": 200,
+    "bytes": 11818
+  },
+  {
+    "url": "/static/vendor/three/three.core.min.js",
+    "status": 200,
+    "bytes": 381124
+  },
+  {
+    "url": "/static/vendor/three/three.module.min.js",
+    "status": 200,
+    "bytes": 338908
+  },
+  {
+    "url": "/static/videos.html",
+    "status": 200,
+    "bytes": 1980
+  },
+  {
+    "url": "/static/videos.js",
+    "status": 200,
+    "bytes": 3514
+  }
+]

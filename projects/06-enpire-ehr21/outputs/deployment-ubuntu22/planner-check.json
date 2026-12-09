@@ -1,0 +1,24 @@
+{
+  "success": true,
+  "path_points": 82,
+  "checked_samples": 162,
+  "environment_collision_checked": true,
+  "joint_limits_checked": true,
+  "fingertip_floor_checked": true,
+  "joint_limit_rejection": {
+    "valid": false,
+    "reason": "joint_limit"
+  },
+  "world_collision_rejection": {
+    "valid": false,
+    "reason": "world_collision",
+    "link": "base_link",
+    "obstacle": "overlap",
+    "clearance_m": -0.042925850513799754,
+    "warnings": []
+  },
+  "self_collision_policy": "Existing supplied Piper policy retained; self-collision disabled in source",
+  "elapsed_seconds": 2.91,
+  "hardware_accessed": false,
+  "executable": false
+}

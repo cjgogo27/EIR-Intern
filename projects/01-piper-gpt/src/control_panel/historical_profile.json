@@ -1,0 +1,139 @@
+{
+  "profile": "pinned_historical_success_20261013",
+  "references": {
+    "top_intrinsics": {
+      "path": "/home/ehr123/ENPIRE/tools/top/20261012_181305_3ffd84/intrinsics.json",
+      "sha256": "eb7344c97188335c681dc4f341990091ae11b21172a778b8d87b5b1ba55a7aa1",
+      "unchanged_since_success": true
+    },
+    "wrist_intrinsics": {
+      "path": "/home/ehr123/ENPIRE/tools/wrist/20261012_183308_31190d/intrinsics.json",
+      "sha256": "fb7af3284a4657dcd4ab1c71d829f2e79c6d076429bf946eeeba4af6b70410a7",
+      "unchanged_since_success": true
+    },
+    "extrinsics": {
+      "path": "/home/ehr123/ENPIRE/tools/handeye_results/20261013T134219Z_e8ee814c/extrinsics.json",
+      "sha256": "1009536a737c85e8e9c3ab468e725f6987ac393c5b49d6a68a094d0bc7589497",
+      "unchanged_since_success": true
+    },
+    "tcp": {
+      "path": "/home/ehr123/ENPIRE/tools/tcp_results/20261013T015918Z_bb6a7174/tcp.json",
+      "sha256": "efe3721e7f683db39743cf26fc9bb8cdb8972b0bec18c19dbaedecc62fe55183",
+      "unchanged_since_success": true
+    }
+  },
+  "candidate_depth_corrections_applied": false,
+  "T_base_table": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "table_origin_note": "historical base-aligned table z reference0m retained; measured physical plane is a separate collision surface",
+  "T_base_top": [
+    [
+      -0.1632517063567044,
+      -0.7497628470872754,
+      0.6412523321588841,
+      -0.1633295904502074
+    ],
+    [
+      -0.9846538066102223,
+      0.08317910109985191,
+      -0.15342137487397345,
+      0.2369212217475405
+    ],
+    [
+      0.0616908542623949,
+      -0.6564578510976955,
+      -0.7518359716271712,
+      0.6738892207291243
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_link6_wrist": [
+    [
+      0.07952877730409826,
+      0.9214398858891543,
+      0.3802942417038392,
+      -0.07167864441754086
+    ],
+    [
+      -0.9968312583829949,
+      0.07289474847072104,
+      0.031840194031534014,
+      -0.0032864196149344615
+    ],
+    [
+      0.00161737166124035,
+      -0.3816213992138976,
+      0.9243173111929348,
+      0.0356613130266004
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "rgb_K": [
+    [
+      479.01552511417816,
+      0.0,
+      322.97131180934656
+    ],
+    [
+      0.0,
+      479.1789331701998,
+      221.2321084493478
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "rgb_D": [
+    0.10276209321600308,
+    -0.30549022694294825,
+    0.004111011762856976,
+    0.002673337088064197,
+    0.28143514949140297
+  ],
+  "position_uncertainty_m": 0.015,
+  "table_plane_base": [
+    -0.030856079077267826,
+    -0.04961157565793282,
+    0.01934807553746267
+  ],
+  "table_uncertainty_m": 0.008100996145068387,
+  "table_plane_evidence": "/home/ehr123/guava_piper_real/astra_can_in_bin_20261018_v3/runs/scene_20261018_181134/geometry_analysis.json",
+  "calibration_accuracy_note": "Historical task successes and unchanged file provenance; no claim of5mm global heldout accuracy.",
+  "reference_hashes_checked": true
+}

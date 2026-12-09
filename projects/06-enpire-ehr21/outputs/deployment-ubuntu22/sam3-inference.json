@@ -1,0 +1,39 @@
+{
+  "bbox_xywh": [
+    47,
+    157,
+    903,
+    315
+  ],
+  "score": 0.8477,
+  "mask_area": 196437,
+  "height": 667,
+  "width": 1000,
+  "masks": null,
+  "health": {
+    "status": "ok",
+    "native_provenance": {
+      "implementation": "meta_native_sam3",
+      "checkpoint_sha256": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e",
+      "checkpoint": "/home/ubuntu/ENPIRE-transfer/ENPIRE_NEW/.local/models/sam3/sam3.pt",
+      "sam3_package": "/home/ubuntu/ENPIRE-transfer/ENPIRE_NEW/.local/vendor/sam3/sam3/__init__.py",
+      "downloads_enabled": false
+    },
+    "model_loaded": true,
+    "attn_implementation": null,
+    "processor_ref": "meta_native_sam3",
+    "model_ref": "/home/ubuntu/ENPIRE-transfer/ENPIRE_NEW/.local/models/sam3/sam3.pt"
+  },
+  "mask_shape": [
+    667,
+    1000
+  ],
+  "mask_fraction": 0.2945082458770615,
+  "elapsed_seconds": 0.43,
+  "input_image": ".local/vendor/sam3/assets/images/truck.jpg",
+  "image_size": [
+    1000,
+    667
+  ],
+  "hardware_accessed": false
+}

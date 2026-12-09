@@ -1,0 +1,18 @@
+\section{\method{}: Weight-Harness Alternating Learning}
+\label{sec:method}
+
+Weight-Harness Alternating Learning (\method{}) consists of two alternating phases, each improving one component while holding the other fixed: each cycle trains the model weights under the current harness, then searches for a better harness under the updated model, and repeats. \method{} requires only black-box interfaces for the two update procedures, and can therefore accommodate any weight-update and harness-search method. Starting from an initial model--harness pair $(\theta_0,h_0)$, cycle $k$ computes
+\begin{equation}
+    \theta_{k+1} = \operatorname{ModelUpdate}(\theta_k; h_k,\mathcal{D}_{\mathrm{weight}}),
+    \qquad
+    h_{k+1} = \operatorname{HarnessSearch}(h_k; \theta_{k+1},\mathcal{D}_{\mathrm{harness}}).
+    \label{eq:alternation}
+\end{equation}
+Budgets and other algorithm-specific settings belong to the instantiation. We instantiate $\operatorname{ModelUpdate}$ with RSFT (Section~\ref{sec:rsft}) and $\operatorname{HarnessSearch}$ with MH (Section~\ref{sec:mh}). For RSFT, the weight-update phase budget $E$ is the number of training epochs: cycle $k$ consumes the span $\mathcal{D}_{\mathrm{weight}}^{[kE:(k+1)E)}$ from a persistent sampler. For MH, the harness-search phase budget $I$ is the number of harness-search iterations, and $M$ is the number of candidate harnesses proposed per iteration. Algorithm~\ref{alg:alternating-rsft-mh}\atapp{app:algorithms} details the \method{} procedure for our instantiation with RSFT and MH.
+
+\ifarxiv\input{main_body/float_algorithm_whale}\fi
+
+The two phases use different update data and local objectives, but are coupled through the induced trajectory distribution $\pi_{\theta,h}$: the weight-update phase adapts the model to the prompts, tools, observations, and termination policy defined by $h_k$, changing behavior such as response length and reasoning patterns, and the harness-search phase then searches for a harness better matched to the updated $\theta_{k+1}$. Repeating the two lets the components co-adapt.
+
+\paragraph{Adaptive \method{}}
+replaces these fixed phase budgets with a per-phase stopping rule. We monitor the training metrics of each phase. After a minimum phase length, the weight-update phase stops once its training reward, averaged over a sliding window of recent steps, has not improved for a fixed number of steps. The harness-search phase stops once the best training score in its archive has not improved for a fixed number of iterations. The rule is early stopping in spirit, but it is applied per phase rather than per run and is driven only by training signals, never by a validation dataset. This removes the schedule $(E,I)$ from the hyperparameters. Algorithm~\ref{alg:adaptive-whale} in Appendix~\ref{app:adaptive-algorithm} details the procedure and its stopping parameters, and Section~\ref{sec:adaptive-schedule} evaluates this adaptive schedule.

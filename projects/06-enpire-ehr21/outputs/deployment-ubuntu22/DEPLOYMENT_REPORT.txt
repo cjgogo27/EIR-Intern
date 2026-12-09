@@ -1,0 +1,251 @@
+ENPIRE runtime deployment — 2026-11-19 (Asia/Shanghai)
+
+Current status (updated after EICaP verification): Main Piper software, local
+vision, offline GPU planning and ROS 2 Humble/EHR21 dependencies are installed.
+EHR21G simulation startup, ROS nodes, GUI creation and clean shutdown passed.
+The user confirmed the simulation window was visible and closed it. Operational
+simulation warnings remain below; no motion task or physical robot was tested.
+EICaP browser, local model inference and concurrent offline planning now pass.
+The workbench and vision services remain running in tmux session eicap, in
+offline mode at http://127.0.0.1:18734. See the latest follow-up below.
+Earlier sections record the original installation sequence and resolved blockers.
+
+RECEIVED PACKAGE
+Five ENPIRE_NEW-runtime.tar.gz.part-* files were read in numeric order.
+SHA256: 5f020d3a4f4ed426d3585adb48f8590c70530b0e7834a8921e01c5b6c30d5862
+This matches the supplied checksum. Extraction completed successfully into
+ENPIRE_NEW, without creating a redundant combined archive or overwriting an
+existing project. Original archive parts are retained. No Git metadata is
+present by design; no repository/submodule reset or upstream replacement ran.
+The 31 packaged symlinks resolve. All eight station resource hashes passed.
+
+HOST AND PYTHON ENVIRONMENTS
+Ubuntu 22.04.5 LTS, x86_64, approximately 64 GB RAM.
+NVIDIA GeForce RTX 5090, 32607 MiB VRAM, driver 580.105.08.
+An initial sandbox-only NVIDIA-SMI error was resolved by checking the host;
+the installed driver was healthy and was not changed.
+uv 0.13.9 and CPython 3.11.18 are installed under ../.bootstrap.
+Source observed Python was 3.11.16; the new patch release satisfies >=3.11,<3.12.
+No system Python replacement or global pip installation was performed.
+A project-local Ubuntu Git package is available while system Git awaits sudo.
+
+Main .venv: installed using the original uv.lock, with cap, vision, vlm,
+control-piper, camera-orbbec, experiment-ui and planning-local extras.
+cuRobo is 0.8.0, built from bundled source without Git by setting
+SETUPTOOLS_SCM_PRETEND_VERSION_FOR_NVIDIA_CUROBO=0.8.0.
+PyTorch 2.11.0+cu128, CUDA runtime 12.8, Warp 1.12.0, NumPy 2.4.6.
+
+SAM3 .local/sam3-venv: PyTorch 2.11.0+cu128, torchvision 0.26.0+cu128,
+NumPy 2.4.6, native bundled SAM3 source/checkpoint, observed constraints applied.
+The first installation attempt inherited the root PyPI index and could not
+resolve +cu128. Using uv --no-config for the isolated environment fixed this;
+no original manifest, constraint file, or lock was modified.
+
+Qwen .local/qwen-venv: vLLM 0.11.2, PyTorch 2.9.0, torchvision 0.24.0,
+transformers 4.57.6 and NumPy 2.2.6, with supplied observed constraints.
+Its unconstrained transitive packages were resolved from the current index.
+All three environments pass uv pip check. Complete installed versions are in
+environment-versions.json and *-installed.txt.
+
+FUNCTIONAL VERIFICATION
+- ENPIRE 0.1.0 imports; GPU/CUDA and cuRobo imports pass.
+- enpire doctor reports 8/9 Python client capabilities, without hardware probe.
+- 00_hello_environment succeeds in three steps. Tool listing succeeds.
+- Piper offline station inspection and all eight asset hashes pass.
+- Orbbec SDK ldd resolves every required shared library; cameras were not opened.
+- model-open, model-planning and model-planning-open were generated under
+  outputs/deployment-ubuntu22/artifacts with current filesystem paths.
+- Both planning models retain 267 spheres, matching the supplied manifests.
+  Source hashes, collision semantics pairs and station geometry match.
+  Convex-hull coverage checks pass. The bundled restored SRDF hash is correctly
+  recorded; no historical provenance hash was forged. Upstream fitting used
+  its built-in fallbacks on some thin meshes, followed by coverage validation.
+- SAM3 loads the bundled checkpoint and segments the bundled truck photograph.
+  Test image 1000x667; mask has 196437 pixels, confidence 0.8477; 0.83 seconds.
+  Health confirms model_loaded=true and downloads_enabled=false.
+- Qwen answers the photograph: "A white pickup truck with a canopy is parked
+  on the side of a street." Initial inference took 37.53 seconds including
+  warmup; repeated request took 0.32 seconds. No remote image service was used.
+- Qwen's default 0.45 VRAM fraction left 0.47 GiB KV cache, below the 0.84 GiB
+  required for 6144 tokens. The deployment wrapper uses 0.50; successful startup
+  reported 2.57 GiB KV cache. Model, context length and single-request limit are
+  unchanged. Original tools/start_qwen_vlm.sh is preserved.
+- cuRobo GPU preview succeeds: 82 path points, 162 independently checked samples,
+  about 5.82 seconds. Environment obstacle checks, joint limits and calibrated
+  fingertip floor checks are enabled. Separate joint-limit and overlapping-box
+  inputs are correctly rejected. No controller or hardware was accessed.
+  The supplied Piper implementation disables self-collision; this existing
+  policy was not changed and this result is not a physical-motion approval.
+- SAM3 and Qwen stayed loaded during the GPU planner check. Observed GPU memory
+  after checks was 18715 MiB; this is a sample, not a measured peak or exhaustive
+  load/concurrency guarantee.
+- Offline workbench /api/services and /api/robot-model both return HTTP 200.
+  SAM3 and Qwen are healthy. Motion command count is zero.
+- Codex CLI 0.114.0 is installed and reports logged in using ChatGPT. Existing
+  bridge:openai_codex / gpt-6-astra configuration is preserved. Actual remote
+  agent invocation/model entitlement was not tested; no credentials were read,
+  copied into project files, or included in the report.
+
+CURRENT PROCESS STATE
+All three validation servers were stopped cleanly after verification. Ports
+6767, 8402 and 18734 are free; GPU memory returned to approximately 145 MiB.
+No autorun service or shell startup change was installed. Use start-runtime.sh
+below to launch the validated offline stack in a local terminal.
+
+REMAINING WORK
+The host has no /opt/ros/humble/setup.bash. EHR21's controller still lacks ROS 2
+and native libraries, including rclcpp, tf2_ros, GLFW, YAML-CPP, URDFDOM,
+Assimp, Octomap and Boost serialization. See ehr21-ldd.txt and ehr21-status.json.
+The bundled EHR run.sh passes Bash syntax validation; simulation was not started.
+The concrete install-system.sh script includes the handoff's Ubuntu/ROS 2
+packages plus libassimp5 and liboctomap1.9 identified by ldd. sudo -n requires a
+password, so this step needs execution in the user's local terminal. Do not send
+the password through chat. No automatic approval review rejection occurred.
+After installation, EHR21 still needs a real graphical simulation startup and
+controller/log verification; package installation alone does not establish it.
+
+No CAN/USB device mapping, camera acquisition, live calibration or physical robot
+motion was performed. motion_ready remains false. AnyGrasp and BundleSDF remain
+optional and undeployed; CKPT99 and PLD training are intentionally outside scope.
+
+COMMANDS (from ENPIRE_NEW)
+Install remaining system and ROS dependencies in a local terminal:
+  bash outputs/deployment-ubuntu22/install-system.sh
+Start the main offline workbench with SAM3 and Qwen (Ctrl+C stops these services):
+  bash outputs/deployment-ubuntu22/start-runtime.sh
+  Open http://127.0.0.1:18734 once the workbench starts.
+Start EHR21 simulation after system installation, in a clean graphical terminal:
+  bash outputs/deployment-ubuntu22/start-ehr21-sim.sh
+Stop EHR21, whose run.sh can leave its controller running after Ctrl+C:
+  cd ENPIRE_ehr_21/ws_ehr_share && ./run.sh --stop
+Re-sync Python environments with all required extras:
+  bash outputs/deployment-ubuntu22/sync-python.sh
+Rebuild local models:
+  bash outputs/deployment-ubuntu22/prepare-models.sh
+Expose the project's uv/Git/Python tools in a shell:
+  source ../.bootstrap/activate.sh
+Keep ENPIRE_NEW and its sibling .bootstrap directory together. The virtualenvs
+refer to the managed interpreter there; rebuild environments after relocating.
+
+FOLLOW-UP: ROS INSTALLATION HTTP 403
+The user ran install-system.sh: base tools (including system Git, curl, FFmpeg
+and tmux) are now present, but a curl download returned HTTP 403 before ROS was
+installed. The failing URL cannot be identified from that single error line;
+the two GitHub URLs worked on retry in the agent's host environment.
+Downloaded ros2-apt-source_1.3.0.jammy_all.deb from the official release and
+matched its SHA256 against the GitHub asset digest:
+110b9a462d55252decb8b7c816f61c2ba0d9890ce5fb93ac504e97cae5860d76
+install-system.sh now uses and verifies this local package, eliminating both
+GitHub curl requests. Official HTTP ROS apt metadata was also reachable.
+
+At the user's suggestion, consulted https://fishros.com/ and its current
+installer source. Added install-with-fishros.sh as an alternative: it invokes
+the downloaded FishROS entry point, then installs EHR21-specific native/ROS
+packages. Select ROS installation, expert mode, preserve the working Ubuntu
+system sources, choose a ROS mirror, Humble (ROS2), and Desktop. USTC and
+Tsinghua ROS 2 mirror InRelease endpoints were reachable over HTTPS.
+The wrapper skips FishROS if Humble is already installed, and does not add the
+other script's official source package after FishROS has configured a mirror.
+Do not run the two installation methods concurrently. sudo still requires the
+user's local password. This follow-up has not yet installed or tested EHR21.
+
+
+FOLLOW-UP: SYSTEM INSTALLATION AND EHR21 STARTUP VERIFIED
+Date: 2026-11-19, Asia/Shanghai. The user completed the FishROS/EHR21 installer.
+/opt/ros/humble/setup.bash is present; rviz2 and controller_manager resolve.
+Controller ldd with ROS and bundled libraries now reports zero missing libraries.
+See ehr21-system-packages.txt and ehr21-ldd-after-install.txt.
+
+Launched only run.sh -sg (hardware:=false, ehr_half_gripper). MuJoCo 3.3.7 loaded,
+the log explicitly selected the simulation backend, and main_controller,
+robot_state_publisher, joy_stick_publisher and rviz2 nodes were visible. ROS joint
+state, feedback and debug topics were advertised. The controller initialized
+its estimator, solver and planner loops and entered Still safe damping mode.
+X11 reported both MuJoCo and RViz windows; the user confirmed seeing the
+successful simulation startup and then closed the window. No image capture or
+motion command was needed. No sustained trajectory/control acceptance test ran.
+
+Closing the GUI left controller/ROS processes running. Used the project's
+run.sh --stop; controller tasks and the simulation exited cleanly. Final process
+and ROS node checks were empty. The log viewer was also stopped. No restart was
+performed after the user's closure.
+
+Observed limitations, preserved rather than hidden:
+- OpenGL currently uses llvmpipe software rendering, not established GPU display
+  acceleration. This did not prevent windows from opening.
+- The normal user lacks real-time scheduler and /dev/cpu_dma_latency privileges.
+- No joystick receiver was attached; the startup warning is expected in this setup.
+- The bundled model reports several absent position/velocity sensors.
+- simulation_feedback_error.enabled is already true in the transferred gripper
+  config for torso_31 and torso_33. The source configuration was not changed.
+- The flight recorder recorded sdk_communication fault frames. A causal link to
+  feedback-error injection or scheduler permissions has not been established.
+  This limits the result to environment/startup verification, not fault-free
+  control validation. Original logs and recordings were retained.
+
+The previous sudo/ROS installation blocker is resolved. The validated start
+command remains bash outputs/deployment-ubuntu22/start-ehr21-sim.sh. For a full
+stop, run ./run.sh --stop from ENPIRE_ehr_21/ws_ehr_share; closing a window alone
+is insufficient. Current EHR21 status is recorded in ehr21-status.json.
+
+
+FOLLOW-UP: EICaP DEPENDENCIES AND COMBINED STARTUP VERIFIED
+Date: 2026-11-19, Asia/Shanghai.
+The EICaP interface is the Piper web workbench with bundled static JavaScript,
+CSS and Three.js. It does not require a Node/npm frontend build. All three
+Python dependency checks passed: main 123 packages, SAM3 76, Qwen 170.
+The required runtime extras and model files are already installed; no additional
+package was needed. The generic doctor's missing planning.freespace entry is
+for the separate mujoco/mink planning extra, not the validated Piper cuRobo path.
+
+Found a real combined-startup failure: starting SAM3 and Qwen simultaneously
+changed GPU allocations during vLLM profiling, leaving its computed KV cache
+budget negative. Fixed start-runtime.sh to wait for the workbench API, then
+SAM3 model_loaded=true, before starting Qwen and waiting for /v1/models.
+Each wait detects early child exit and has a 180-second deadline. The existing
+Qwen GPU memory utilization of 0.50 is retained. Successful combined startup
+logs: runtime-20261119T214310/. Earlier failed logs remain for diagnosis.
+
+Verified the actual EICaP page visually in the browser. Eight backend endpoints
+returned HTTP 200; all 46 static assets and robot mesh URLs returned nonempty
+HTTP 200 responses. SAM3 and Qwen both report healthy through /api/services.
+Actual local inference on the bundled truck image passed: SAM3 mask area
+196437 pixels (0.43 seconds); Qwen described a white pickup with canopy
+(2.15 seconds). While both services remained loaded, the cuRobo offline check
+passed in 2.91 seconds with 82 path points, 162 checked samples and positive
+joint-limit/world-collision rejection checks. Existing self-collision policy
+is unchanged. No physical robot/camera access or motion command occurred.
+
+Codex CLI is present and reports Logged in using ChatGPT. Remote agent model
+permission/invocation was not tested. AnyGrasp and BundleSDF remain excluded
+by UBUNTU22_RUNTIME_PACKAGE.md and their service entries show unavailable;
+their specialized tools are not part of this verification.
+
+Services remain running in tmux session eicap:
+  URL: http://127.0.0.1:18734
+  Inspect logs: tmux attach -t eicap
+  Stop this launched stack: tmux send-keys -t eicap C-c
+  Start again after stopping:
+    bash /home/ubuntu/ENPIRE-transfer/ENPIRE_NEW/outputs/deployment-ubuntu22/start-runtime.sh
+The workbench is deliberately in offline mode; real-device operation needs a
+separate connection and commissioning check. Closing the browser does not stop
+the background services. See eicap-status.json, eicap-api-check.json and
+eicap-assets-check.json for the recorded verification results.
+
+
+FOLLOW-UP: UNIFIED SIMULATION / PHYSICAL WORKSPACE ENTRY
+Date: 2026-11-20 (Asia/Shanghai). The start-workbench.sh wrapper now serves
+the environment/robot selector. Startup leaves physical devices disconnected
+and does not start simulation unless explicitly selected. start-runtime.sh
+retains its sequential SAM3/Qwen launch and serves the same selector.
+EHR21G is displayed as 天行者二号. Initial simulation feedback adaptation and
+browser lifecycle tests passed; trajectory/task execution is not implemented.
+See outputs/ehr21-adaptation/ADAPTATION_NOTES.txt for current scope and evidence.
+
+
+FOLLOW-UP: EHR21G SIMULATION MOTION STREAM
+2026-11-20: Added PDF-guided mode switching, actual masked stream feedback,
+bounded arm/gripper probes, Pause/Resume/Stop and owner-bound simulation IPC.
+Native controller tests passed for interface/lifecycle behavior; measured
+tracking error remains. See outputs/ehr21-adaptation/motion-validation.json
+and ADAPTATION_NOTES.txt. Simulation stopped; physical devices disconnected.

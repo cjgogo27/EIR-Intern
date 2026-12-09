@@ -1,0 +1,11 @@
+{
+  "transforms\\utils\\__init__.py": "552586a389a07b503ff28ba0c72aa5e5832773f30a3a770c9d1283a4037d4ec3",
+  "transforms\\utils\\_utils.py": "17e214b218b463542182e5025789ebf07f8e52dbcfaa6b1e5226fdd45d3c8471",
+  "transforms\\__init__.py": "d6c2cbaa4b2f217e95dd966c664088a27c836cb4807124be56a786a1aaf1783d",
+  "transforms\\_se3.py": "6e19767efefb019b141d3ee5510c2e966e62d7792e57a0ff30b033b657d99462",
+  "transforms\\_so3.py": "a1cde5cf20ef11960213d5052490788967ccccd8a980dd20ffcb3f3aa5452a13",
+  "transforms\\_base.py": "109dab63e48339ea83477908327d4f426a2a99a4f77175b8b01f702b14c04cb1",
+  "transforms\\_so2.py": "c799e6918d514985e8848d658e61f53d5ad18ac8959dce996307989a05f3d4d5",
+  "transforms\\_se2.py": "2d3bdde7eaafc726d90ccee0d9890cd5f8826fcdbaa0a937b8b400b4a33eba83",
+  "transforms\\hints\\__init__.py": "45a6ece4712435387d375d45eaa5818f1d8ffa625ef0bf9a2bdf492072b17dad"
+}

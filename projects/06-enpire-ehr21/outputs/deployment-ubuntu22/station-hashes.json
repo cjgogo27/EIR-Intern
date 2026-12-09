@@ -1,0 +1,10 @@
+{
+  "urdf": true,
+  "extrinsics": true,
+  "tcp": true,
+  "top_intrinsics": true,
+  "wrist_intrinsics": true,
+  "arm_calibration": true,
+  "top_rgbd": true,
+  "wrist_rgbd": true
+}

@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-14",
+  "main2_cited_references": 39,
+  "year_counts": {
+    "2025": 6,
+    "2023": 5,
+    "2026": 20,
+    "2024": 7,
+    "2022": 1
+  },
+  "h2_cited_keys": [
+    "whale2026",
+    "harnessevolve2026",
+    "harmony2026",
+    "evolvenet2026",
+    "harnesseval2026",
+    "sear2026",
+    "urai2026",
+    "diver2026",
+    "roboace2026",
+    "embodiedrsi2026",
+    "counterfactual2026",
+    "evoundo2026"
+  ],
+  "introduction_h2_keys": [
+    "embodiedrsi2026",
+    "roboace2026",
+    "sear2026",
+    "urai2026",
+    "whale2026"
+  ],
+  "related_h2_keys": [
+    "counterfactual2026",
+    "diver2026",
+    "embodiedrsi2026",
+    "evolvenet2026",
+    "evoundo2026",
+    "harmony2026",
+    "harnesseval2026",
+    "harnessevolve2026",
+    "roboace2026",
+    "sear2026",
+    "urai2026",
+    "whale2026"
+  ],
+  "guava_citation_count": 1,
+  "removed_ideal_keys": [
+    "dreamcoder",
+    "lilo",
+    "amodei",
+    "skalse"
+  ],
+  "layout_checks": "No overflow, unresolved references/citations, or duplicate labels; changed pages rendered and visually reviewed.",
+  "source_metrics_changed": false
+}

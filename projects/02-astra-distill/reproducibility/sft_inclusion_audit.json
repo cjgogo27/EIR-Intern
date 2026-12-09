@@ -1,0 +1,29 @@
+{
+  "training_args_dataset_verified": true,
+  "trainer_global_step": 99,
+  "rows": 1041,
+  "ordered_ids_match_manifest": true,
+  "unique_source_ids": 1041,
+  "native_dataset_matches_frozen_hash": true,
+  "task_counts": {
+    "apple_juice_order": 178,
+    "close_drawer": 147,
+    "red_objects_in_basket": 198,
+    "can_in_bin": 200,
+    "push_basket": 82,
+    "remove_cube_from_tray": 165,
+    "shell_game": 71
+  },
+  "review_labels": {
+    "approved": 200,
+    "unreviewed": 724,
+    "needs_review": 90,
+    "rejected": 27
+  },
+  "historical_review_gate": "bypassed_by_explicit_user_request; labels unchanged",
+  "teacher_provenance": {
+    "gpt-6-astra": 1041
+  },
+  "source_audit_sha256": "7501d8504e6e2b7ed24f6ee87a1954c0e2d9c1f1d563bc269958441df960a575",
+  "training_file_sha256": "a50831cadb601d05ea23411bf84a71021f26a8e57b75758a9b8740cd22cbe36d"
+}

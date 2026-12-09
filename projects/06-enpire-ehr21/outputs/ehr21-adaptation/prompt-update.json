@@ -1,0 +1,11 @@
+{
+  "task_id": "default",
+  "revision": 2,
+  "prompt_sha256": "f84e4310984365ea5851aa7848ff1cd8eb91a44d2c8c38c42349ad197239ffc9",
+  "piper_tasks_sha256": "40dab6782f0f3b2bbed4acf2b9bad21855f3b3ff471b0831b4c5a5861cca2090",
+  "active_task_verified": true,
+  "new_task_default_verified": true,
+  "prompt_package_data_verified": true,
+  "live_catalog_reload_pending": true,
+  "running_simulation_preserved": true
+}

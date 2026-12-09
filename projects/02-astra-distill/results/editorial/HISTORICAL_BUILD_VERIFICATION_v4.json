@@ -1,0 +1,61 @@
+{
+  "main": {
+    "pages": 11,
+    "body_pages": 9,
+    "warnings": [],
+    "all_letter": true,
+    "has_type3": false,
+    "text_outside_page": [],
+    "pdf_sha256": "0fa9883197d53fb569ce7a364f869fc3f609740d92edc9da0a64ee4a87fc7d87",
+    "source": "v3 preserved"
+  },
+  "supplement": {
+    "pages": 4,
+    "body_pages": null,
+    "warnings": [],
+    "all_letter": true,
+    "has_type3": false,
+    "text_outside_page": [],
+    "pdf_sha256": "de169b26e4db4fced4b7a6286988eec5fe98e59554be1f703b8f929c4097cca8",
+    "source": "v3 preserved"
+  },
+  "main2": {
+    "pages": 11,
+    "body_pages": 9,
+    "warnings": [],
+    "all_letter": true,
+    "has_type3": false,
+    "text_outside_page": [],
+    "pdf_sha256": "46ce6b1c4548a5faf4d0140a0736a6fc8684932a131266c3bd50389a5dd73202",
+    "source": "v4 recompiled"
+  },
+  "supplement2": {
+    "pages": 7,
+    "body_pages": null,
+    "warnings": [],
+    "all_letter": true,
+    "has_type3": false,
+    "text_outside_page": [],
+    "pdf_sha256": "e490a92a44f2ddbfff0f37aa9f7b047ed48cef342f970b49f5dec171f3f2aa68",
+    "source": "v4 recompiled"
+  },
+  "checks": {
+    "original_entrypoints_and_pdfs_unchanged": true,
+    "official_cvpr_style_unchanged": true,
+    "cancelled_figure_absent": true,
+    "guava_reference_once": true,
+    "framework_original_bytes": true
+  },
+  "package_checks": {
+    "all_input_graphics_paths_resolve": true,
+    "plot_script_syntax_valid": true,
+    "visual_review": "All ideal main and supplementary pages rendered and inspected. Archived case composites and RGB-D reviewed. Original PDFs preserved.",
+    "scope": "Editorial and format checks, primary-source bibliographic validation, archived native-output consistency and initial-file pairing; not a new simulation or blinded audit.",
+    "ideal_body_pages": 9,
+    "ideal_supplement_pages": 7,
+    "original_body_pages": 9,
+    "recent_new_refs": 8,
+    "actual_archived_cases_separate_from_hypothetical_results": true,
+    "source_video_hold_not_displayed_as_video": true
+  }
+}

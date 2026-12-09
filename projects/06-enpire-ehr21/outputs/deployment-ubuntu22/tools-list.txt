@@ -1,0 +1,12 @@
+control.get_state          control    ready
+  Read current arm and gripper state.
+control.set_gripper        control    ready
+  Command one YAM gripper.
+planning.freespace         planning   install extra: planning
+  Plan and execute collision-aware end-effector motion.
+vision.detect              vision     ready
+  Run the original one-shot multi-view object detector.
+vision.segment             vision     ready
+  Segment a named object through the original SAM service client.
+vlm.query                  vlm        ready
+  Query a configured local or hosted vision-language backend.

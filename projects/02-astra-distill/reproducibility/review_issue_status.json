@@ -1,0 +1,242 @@
+[
+  {
+    "id": "01",
+    "issue": "主结果证据身份",
+    "source": "R3 F1；R1/R2 证据范围",
+    "status": "仍需实证",
+    "action": "保留文末统一状态；本轮未把构造比较改为实测，也未启动实验。",
+    "location": "Result Status and Scope"
+  },
+  {
+    "id": "02",
+    "issue": "native / full / eligibility 定义",
+    "source": "R1 F1；R2 F1；R3 M1",
+    "status": "规范已补；重算待完成",
+    "action": "上一版已有逐任务合同、mm/度、31×20 Hz、失败分母；本轮补嵌套交叉计数。",
+    "location": "Operational Evaluation Contract；checker_cross.tex"
+  },
+  {
+    "id": "03",
+    "issue": "450 场景假通过率",
+    "source": "R1 F1；R2 F1",
+    "status": "仍需日志与盲审",
+    "action": "现有反例及规划交叉数不等于总体实测误判率。",
+    "location": "Result Status and Scope"
+  },
+  {
+    "id": "04",
+    "issue": "生成器四要素",
+    "source": "R1 F2；R2 F2；R3 M2",
+    "status": "说明已补",
+    "action": "固定 Qwen 快照、完整函数输出、AST 权限面、拒绝规则与完整 prompt schema 已有；本轮收紧正文。",
+    "location": "§3.4；Generator and Controller Reproducibility"
+  },
+  {
+    "id": "05",
+    "issue": "主要研究 H⋆ diff / 接受台账",
+    "source": "R1 F2；R2 F2；R3 M2",
+    "status": "仍需产物绑定",
+    "action": "旧 D8 源码不能冒充拟议 D12 主研究；未捏造最终 diff 或提案成功数。",
+    "location": "Generator and Controller Reproducibility；文末"
+  },
+  {
+    "id": "06",
+    "issue": "等接口与多步预算",
+    "source": "R1 M5；R3 M3",
+    "status": "记账定义已补",
+    "action": "分别定义模型决策、原生调用、子动作、图像、等待、token 与总时间。",
+    "location": "§3.1；Implementation and Comparison Details"
+  },
+  {
+    "id": "07",
+    "issue": "固定 settle / retry / 额外观测控制",
+    "source": "R2 F2/M4；R3 M3",
+    "status": "仍需实验",
+    "action": "已有手写和随机控制不等价；正文按总 harness 作用叙述，缺项集中说明。",
+    "location": "§4.3；文末"
+  },
+  {
+    "id": "08",
+    "issue": "归属 A(τ) 的操作定义",
+    "source": "R3 M4；R1 method",
+    "status": "已修说明",
+    "action": "检查点、原输出、此前输入、来源分支和执行命令分别绑定。",
+    "location": "§3.5；附录 Attribution"
+  },
+  {
+    "id": "09",
+    "issue": "源收益被说成学会某个修复",
+    "source": "R3 M4",
+    "status": "已收窄归因",
+    "action": "保留来源总效用与等数据控制，取消单个 repair 已内化的结论。",
+    "location": "§4.2 Data utility"
+  },
+  {
+    "id": "10",
+    "issue": "递归与重启混杂代码/历史",
+    "source": "R3 M6；R2 search",
+    "status": "已修叙述；独立因素未测",
+    "action": "明确联合干预，保留 190/204 描述；不从边际造 paired p。",
+    "location": "§3.4；§4.3 Search"
+  },
+  {
+    "id": "11",
+    "issue": "主统计 W/L、CI、Holm",
+    "source": "R1 F2；R2 F3/M4",
+    "status": "数学已补；实证未补",
+    "action": "复算已有构造联合计数的 13 项检验，保留小差异不显著；缺实测逐场台账。",
+    "location": "Paired Statistical Analysis；recompute_statistics.py"
+  },
+  {
+    "id": "12",
+    "issue": "场景/任务/seed 独立单位",
+    "source": "R1/R2 statistics；R3 m3",
+    "status": "已修说明",
+    "action": "主表写 seed1；15 个固定任务内场景为配对单位，不将帧、条件和 seed 相乘。",
+    "location": "Table 1；Paired Statistical Analysis"
+  },
+  {
+    "id": "13",
+    "issue": "7 源任务 / 8 新任务混合",
+    "source": "R1 M2；R2 M2；R3 M7",
+    "status": "已修口径",
+    "action": "摘要、正文、表格按 210/240 分层；暴露定义限项目数据。",
+    "location": "摘要；§4.1；taskgroups.tex"
+  },
+  {
+    "id": "14",
+    "issue": "OOD 缺 RFT-H0、W/L、暴露清单",
+    "source": "R1/R2 OOD；R3 M5",
+    "status": "描述已修；数据待补",
+    "action": "统一 long-horizon=sequence-length，当前四条件只报告对应原生终点。",
+    "location": "§4.4；文末"
+  },
+  {
+    "id": "15",
+    "issue": "2×2 与 3×2、负交互",
+    "source": "R1 F1；R2 M6",
+    "status": "已纠正；第六格未测",
+    "action": "两策略2×2完整；三策略×两harness缺 π_orig,H⋆；保留 −5.56pp verified 交互。",
+    "location": "§4.2 Nonadditive effects"
+  },
+  {
+    "id": "16",
+    "issue": "循环进化 / 固定池三阶段",
+    "source": "R1/R2 closed loop",
+    "status": "已修范围",
+    "action": "写清先搜索后固定池更新；图删除重新采集回箭头，未声称反复闭环完成。",
+    "location": "摘要；§3.5；Figure 2"
+  },
+  {
+    "id": "17",
+    "issue": "27 rejected 实际纳入 SFT",
+    "source": "R2 M3；R3 M7",
+    "status": "已核查披露；重训待做",
+    "action": "全1041进入训练事实保留；附加固定快照、99步、全语言侧训练参数。",
+    "location": "§3.3；SFT config；recorded_sft_configuration.json"
+  },
+  {
+    "id": "18",
+    "issue": "根轨迹划分 / 去重 / 160抽样",
+    "source": "R1 data；R3 M7",
+    "status": "规则已补；清单待核",
+    "action": "补根来源划分、精确重复、种子配额、同一 V∧A；实际交集与原因仍需清单。",
+    "location": "附录 Attribution and matched-data export"
+  },
+  {
+    "id": "19",
+    "issue": "教师协议与等量教师示范",
+    "source": "R1/R2 teacher；R3 M7",
+    "status": "协议已写；新控制待做",
+    "action": "保留用户确认311/450，H0、同观察/调用预算；教师 V、成本与160示范控制未造。",
+    "location": "§4.1；文末"
+  },
+  {
+    "id": "20",
+    "issue": "真机次数、硬件、盲评与失败",
+    "source": "R1/R2 F4；R3 M5",
+    "status": "规划已补；真机仍待执行",
+    "action": "20/任务/条件、80布局、400主尝试及规划失败表已有；不是已完成试验。",
+    "location": "Physical protocol；文末"
+  },
+  {
+    "id": "21",
+    "issue": "图1 概念图来源",
+    "source": "R1 Fig1；R3 m2",
+    "status": "已修",
+    "action": "图注明确 Conceptual motivation，LLM statement 点名，不重复防御句。",
+    "location": "Figure 1；LLM Usage Statement"
+  },
+  {
+    "id": "22",
+    "issue": "图2 gate/符号/箭头/API",
+    "source": "R1 Fig2",
+    "status": "已修",
+    "action": "V 与 A 双门槛，candidate、edit、Trace标签统一，删未执行循环。",
+    "location": "Figure 2；§3.1/3.5"
+  },
+  {
+    "id": "23",
+    "issue": "图3 调用帧与训练资格",
+    "source": "R2 F5；R3 m2",
+    "status": "帧已核查；资格如实保留",
+    "action": "精确匹配 shell892001 r2，第13调用，前消息25/后27；不把等待事件独立时间点混同。",
+    "location": "Figure 3；recorded_shell_frame_alignment.json"
+  },
+  {
+    "id": "24",
+    "issue": "图4 π⋆ 标签和固定学生矛盾",
+    "source": "R1 Fig4；R3 m2",
+    "status": "已修文字/图",
+    "action": "删除未经绑定的策略条件标签，保留案例、记录结果和相机图；正文不再声称固定学生。",
+    "location": "Figure 4；§4.3"
+  },
+  {
+    "id": "25",
+    "issue": "图5 把照片说成 OOD 证据",
+    "source": "R1 Fig5；R3 m2",
+    "status": "已修",
+    "action": "按多物体操作序列描述；保留用户要求的单栏。",
+    "location": "Figure 5"
+  },
+  {
+    "id": "26",
+    "issue": "外部基线 / 最近工作差异",
+    "source": "R1 novelty；R2 M1；R3 M6",
+    "status": "定位已补；外部运行待做",
+    "action": "核对4篇原始论文，补适应对象/控制比较；主文保留适配表。",
+    "location": "§2.3；comparability；nearest comparisons"
+  },
+  {
+    "id": "27",
+    "issue": "成本缺搜索/训练、重复计算",
+    "source": "R1 cost；R2 M5；R3 M3",
+    "status": "范围/预算已修；实耗待补",
+    "action": "288为24×12上限；列全部额外budget；删除消融的1–9ms细小排名。",
+    "location": "§4.2；termcost；ablation；附录 budget"
+  },
+  {
+    "id": "28",
+    "issue": "组件引用与版本",
+    "source": "R2 component refs",
+    "status": "已补可核验条目",
+    "action": "新增Qwen模型卡、Piper SDK、SAM3官方实现；教师沿记录型号，不造论文。",
+    "location": "main.bib；§3.3；§4.1"
+  },
+  {
+    "id": "29",
+    "issue": "源码/PDF、标红和附录交接",
+    "source": "R3 m1；用户要求",
+    "status": "编译及源码核验通过",
+    "action": "正文与补充材料编译通过，无未定义引用或溢出；提供逐文件 SHA 和修改对照。",
+    "location": "main.tex；supplement.tex；SHA256SUMS.json"
+  },
+  {
+    "id": "30",
+    "issue": "过度自限与 rebuttal 文风",
+    "source": "用户最新要求",
+    "status": "已改写",
+    "action": "删重复否定句，保留贡献、方法和具体统计事实；必要状态集中文末。",
+    "location": "正文、图注、附录与翻译对照"
+  }
+]

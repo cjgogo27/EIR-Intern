@@ -1,0 +1,21 @@
+{
+  "actual_total_base": 33,
+  "actual_total_initial": 137,
+  "ideal_totals_verified": {
+    "Base": 29,
+    "Initial": 91,
+    "Harness": 139,
+    "RFT1": 143,
+    "Full": null,
+    "H0RFT": 105,
+    "Transfer": 134
+  },
+  "official_style_sha256": "1cd7f434b13d41c475df4a1901a5d82d9ca8b80b8cf6205dc4602a5c164286b4",
+  "official_bst_sha256": "e38e6166bd7b1e6d23a1b79dcdb55c656e4fcdbe91bdf6b50d827e6b5d1aacfc",
+  "plots": 7,
+  "v3_note": "Earlier task-specific ceilings retired. Later approximate teacher reference and overall Full target have different endpoints and populations.",
+  "matched_teacher_30_trials": false,
+  "full_verified_target_pct_approx": 55,
+  "later_reported_teacher_sr_pct_approx": 63,
+  "full_task_count_allocation": null
+}

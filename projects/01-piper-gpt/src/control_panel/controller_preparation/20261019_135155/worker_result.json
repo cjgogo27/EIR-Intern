@@ -1,0 +1,1 @@
+{"ok": false, "error": "joint_2 越界: -0.0341 rad 不在 [0.0000, 3.1416]", "error_type": "SafetyError"}

@@ -1,0 +1,85 @@
+[
+  {
+    "key": "roboace2026",
+    "title": "RoboACE: Adversarial Co-Evolution for Robot Self-Improvement",
+    "authors": [
+      "Delin Zhao",
+      "Zhengrong Yue",
+      "Junlin He",
+      "Yali Wang"
+    ],
+    "id": "2611.13034",
+    "first": "2026-11-09",
+    "version": "v1",
+    "claim": "Jointly evolves curriculum and execution harnesses around frozen foundation models; alternating updates use admitted fixed challenge snapshots.",
+    "url": "https://arxiv.org/abs/2611.13034",
+    "full_text": "https://arxiv.org/html/2611.13034v1",
+    "verified_on": "2026-11-14",
+    "status": "arXiv preprint; no peer-reviewed venue asserted"
+  },
+  {
+    "key": "embodiedrsi2026",
+    "title": "EmbodiedRSI: Active Continual Robot Learning Through Hypothesis-Guided Co-Evolution",
+    "authors": [
+      "Python Song",
+      "Zhixuan Liang",
+      "Kelsey Fu",
+      "Mengdi Wang",
+      "Junfeng Yang",
+      "Shilong Liu"
+    ],
+    "id": "2610.10498",
+    "first": "2026-10-07",
+    "version": "v2",
+    "revised": "2026-11-12",
+    "claim": "Maintains competing code/skill hypotheses, selects informative physical experiments, and updates code, skills and hierarchical memory.",
+    "url": "https://arxiv.org/abs/2610.10498",
+    "full_text": "https://arxiv.org/html/2610.10498v2",
+    "verified_on": "2026-11-14",
+    "status": "arXiv preprint; no peer-reviewed venue asserted"
+  },
+  {
+    "key": "evoundo2026",
+    "title": "EvoUndo: Recoverability-Constrained Self-Evolution for LLM Agent Harnesses",
+    "authors": [
+      "Tanmay Sah",
+      "Dolly Sah",
+      "Harshul Jain",
+      "Tanya Sah"
+    ],
+    "id": "2608.28363",
+    "first": "2026-08-28",
+    "version": "v2",
+    "revised": "2026-09-16",
+    "claim": "Independently verifies recoverability of agent modifications across counterfactual states, separating capability improvement from recoverability.",
+    "url": "https://arxiv.org/abs/2608.28363",
+    "full_text": "https://arxiv.org/html/2608.28363v2",
+    "verified_on": "2026-11-14",
+    "status": "arXiv preprint; no peer-reviewed venue asserted"
+  },
+  {
+    "key": "counterfactual2026",
+    "title": "Counterfactual Self-Evolving Agents for Evidence-Grounded Reasoning",
+    "authors": [
+      "Xing Han",
+      "Yuxin Wang",
+      "Chen Chen",
+      "Wei Dai",
+      "Gautham Krishna Gudur",
+      "Shijun Li",
+      "Hsing-Huan Chung",
+      "Gregory D. Hager",
+      "Joydeep Ghosh",
+      "Paul Pu Liang",
+      "Suchi Saria"
+    ],
+    "id": "2609.32870",
+    "first": "2026-09-26",
+    "version": "v1",
+    "claim": "A trained proposer creates evidence edits, a verifier evaluates them, and accepted counterfactuals accumulate in memory for a frozen solver.",
+    "url": "https://arxiv.org/abs/2609.32870",
+    "full_text": "https://arxiv.org/html/2609.32870v1",
+    "verified_on": "2026-11-14",
+    "status": "arXiv preprint; no peer-reviewed venue asserted"
+  }
+]

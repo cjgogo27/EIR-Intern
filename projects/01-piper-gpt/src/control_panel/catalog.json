@@ -1,0 +1,184 @@
+{
+  "scope": "collection_pipeline_on_real_robot",
+  "source": "https://guava-harness.github.io/#results",
+  "source_note": "原7项训练采集流程，另含真机任务入口；橙子沿用拿起胡萝卜的任务协议。",
+  "tasks": [
+    {
+      "id": "can_in_bin",
+      "name": "罐子入箱",
+      "english": "Place can in box",
+      "icon": "box",
+      "instruction": "Place the can inside the open box, release it, and leave it resting inside the box.",
+      "scene": "一个罐子、一个打开的纸箱。",
+      "objects": [
+        "can",
+        "box"
+      ],
+      "source_task": "can_in_bin",
+      "turn_budget": 20,
+      "max_tokens": 2048,
+      "max_retries": 3
+    },
+    {
+      "id": "pick_up_orange",
+      "name": "拿起橙子",
+      "english": "Pick up orange",
+      "icon": "fruit",
+      "instruction": "Pick up the orange from the table and hold it lifted clear of the tabletop.",
+      "scene": "一个橙子，周围留出抓取空间。",
+      "objects": [
+        "orange"
+      ],
+      "source_task": "pick_up_carrot",
+      "turn_budget": 10,
+      "max_tokens": 2048,
+      "max_retries": 3
+    },
+    {
+      "id": "arrange_by_size",
+      "name": "苹果果汁排序",
+      "english": "Arrange by size",
+      "icon": "sort",
+      "instruction": "Arrange the apple and the juice bottle from left to right by increasing size.",
+      "scene": "一个苹果和一瓶果汁；按画面从左到右，由小到大排列。",
+      "objects": [
+        "apple",
+        "juice bottle"
+      ],
+      "source_task": "apple_juice_order",
+      "turn_budget": 25,
+      "max_tokens": 2048,
+      "max_retries": 3
+    },
+    {
+      "id": "remove_cube_from_tray",
+      "name": "托盘取方块",
+      "english": "Remove cube from tray",
+      "icon": "tray",
+      "instruction": "Remove the cube from the tray and place it on the clear tabletop outside the tray.",
+      "scene": "方块放在托盘内，旁边留出空桌面。",
+      "objects": [
+        "cube",
+        "tray"
+      ],
+      "source_task": "remove_cube_from_tray",
+      "turn_budget": 10,
+      "max_tokens": 2048,
+      "max_retries": 3
+    },
+    {
+      "id": "push_basket",
+      "name": "推篮子",
+      "english": "Push basket",
+      "icon": "push",
+      "instruction": "Push the basket to the left in the camera view.",
+      "scene": "一个篮子，画面左侧留出可推动的空位。",
+      "objects": [
+        "basket"
+      ],
+      "source_task": "push_basket",
+      "turn_budget": 20,
+      "max_tokens": 2048,
+      "max_retries": 3
+    },
+    {
+      "id": "red_objects_in_basket",
+      "name": "红色物体入篮",
+      "english": "All red objects in basket",
+      "icon": "basket",
+      "instruction": "Put all red objects into the basket. Leave objects of other colors on the table.",
+      "scene": "红色目标、其他颜色干扰物、一个篮子。",
+      "objects": [
+        "red objects",
+        "basket"
+      ],
+      "source_task": "red_objects_in_basket",
+      "turn_budget": 25,
+      "max_tokens": 2048,
+      "max_retries": 3
+    },
+    {
+      "id": "lemon_in_bin",
+      "name": "柠檬入箱",
+      "english": "Lemon in bin",
+      "icon": "fruit",
+      "instruction": "Put the lemon inside the open container, release it, and leave it resting inside.",
+      "scene": "一个柠檬、一个打开的容器。",
+      "objects": [
+        "lemon",
+        "container"
+      ],
+      "source_task": "lemon_in_bin",
+      "turn_budget": 25,
+      "max_tokens": 2048,
+      "max_retries": 3
+    },
+    {
+      "id": "bin_and_tray_simple",
+      "name": "食物与餐具分类",
+      "english": "Separate food and utensils",
+      "icon": "sort",
+      "instruction": "Place utensils on the tray and food into the basket.",
+      "scene": "食物、餐具、篮子、托盘。",
+      "objects": [
+        "food",
+        "utensils",
+        "basket",
+        "tray"
+      ],
+      "source_task": "bin_and_tray_simple",
+      "turn_budget": 20,
+      "max_tokens": 2048,
+      "max_retries": 3
+    },
+    {
+      "id": "set_table",
+      "name": "摆餐桌",
+      "english": "Set table",
+      "icon": "table",
+      "instruction": "Set the table by putting the bowl on the plate and placing the spoon next to it.",
+      "scene": "一个碗、一个盘子、一把勺子。",
+      "objects": [
+        "bowl",
+        "plate",
+        "spoon"
+      ],
+      "source_task": "set_table",
+      "turn_budget": 25,
+      "max_tokens": 2048,
+      "max_retries": 3
+    },
+    {
+      "id": "close_drawer",
+      "name": "关闭抽屉",
+      "english": "Close drawer",
+      "icon": "box",
+      "scene": "打开的抽屉，外侧留出推闭空间。",
+      "instruction": "Close the drawer.",
+      "objects": [
+        "drawer handle",
+        "cabinet"
+      ],
+      "source_task": "close_drawer",
+      "turn_budget": 15,
+      "max_tokens": 2048,
+      "max_retries": 3
+    },
+    {
+      "id": "shell_game",
+      "name": "杯子游戏",
+      "english": "Shell game",
+      "icon": "fruit",
+      "scene": "三个倒扣杯子，其中一个下面有方块。",
+      "instruction": "Find the cube under the cups, pick it up and hold it lifted.",
+      "objects": [
+        "green cup",
+        "red cube"
+      ],
+      "source_task": "shell_game",
+      "turn_budget": 25,
+      "max_tokens": 2048,
+      "max_retries": 3
+    }
+  ]
+}

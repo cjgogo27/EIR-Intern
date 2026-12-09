@@ -1,0 +1,12 @@
+\begin{table}[t]\centering\color{revisionred}
+\caption{\rev{Three evaluation levels. Only V-SR is the primary success metric. All rates retain the attempted-episode denominator.}}
+\label{tab:metricdefinitions}\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{.13\linewidth}p{.48\linewidth}p{.28\linewidth}@{}}\toprule
+Level & Pass condition & Role\\\midrule
+Native $N$ & Task-owned terminal flag; no added temporal or workspace guarantee. & Secondary compatibility diagnostic \\
+
+Verified $V$ & $N=1$ plus independent goal, workspace, event-order and 1.50-s hold checks; unknown means no pass. & Primary V-SR \\
+
+Eligible $E$ & $V=1$ plus complete decision-time inputs and attributable student emissions. & Training acceptance \\
+\bottomrule\end{tabular}
+\end{table}

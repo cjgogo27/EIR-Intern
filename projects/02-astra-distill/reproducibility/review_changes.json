@@ -1,0 +1,542 @@
+[
+  {
+    "file": "sections/method.tex",
+    "title": "有状态执行器与两种时间尺度",
+    "before": "It emits a tool name and arguments $a_t$; the harness $H$ resolves and executes that request as commands $c_t$:\n\\begin{equation}\n \\begin{aligned}\n x_t&=(\\ell,o_{\\le t},a_{<t},u_{<t}),\\\\\n a_t&\\sim\\pi_\\theta(\\cdot\\mid x_t),\\qquad c_t=H(a_t,o_t).\n \\end{aligned}\n\\end{equation}\nHere $u_t$ is the executed tool return. Thus the policy chooses what to request, while the harness determines how that request is realized.",
+    "after": "It emits a tool name and arguments $a_t$. Within that model turn, the stateful harness can execute several commands:\n\\begin{equation}\n \\begin{aligned}\n x_t&=(\\ell,o_{\\le t},a_{<t},u_{<t}),\\quad\n a_t\\sim\\pi_\\theta(\\cdot\\mid x_t),\\\\\n (c_{t,j},m_{t,j+1},b_{t,j})\n   &=H(a_t,\\tilde o_{t,j},r_{t,<j},m_{t,j}).\n \\end{aligned}\n\\end{equation}\nHere $j$ indexes internal execution events, $m$ is episode-local memory, $\\tilde o$ is a currently permitted observation, $r$ contains actual internal returns, and $b$ requests continuation or return to the policy. Every executed command produces logged feedback before a continuation uses it. The host packages the resulting observation and truthful return as $(o_{t+1},u_t)$ for the next model decision. Memory persists within the episode and resets between episodes; the separate development ledger is search history, not execution memory.",
+    "zh_before": "策略发出工具名和参数 a_t；执行器 H 将请求转为命令 c_t=H(a_t,o_t)。u_t 是执行后的工具返回。策略决定请求，执行器决定如何实现。",
+    "zh_after": "策略发出工具名和参数 a_t；在同一次模型决策内，有状态执行器可以执行多条命令。x_t 包含指令、已有观测、调用和返回；H 根据原请求、当前允许的观测、内部真实返回与记忆，产生下一命令、更新后的记忆和继续/返回标志。j 表示内部事件，m 是回合内记忆，r 是内部返回。每次继续调用前先记录真实反馈。宿主将最终观测与如实返回交给下一次模型决策。回合内记忆在回合结束时清空；开发台账是搜索历史，不是执行记忆。",
+    "issue": "R1 m: state / R3 m3"
+  },
+  {
+    "file": "sections/method.tex",
+    "title": "统一策略符号与 replay 系数",
+    "before": "The replay fraction $\\lambda$ controls this mixture.",
+    "after": "We set the replay fraction to $\\lambda=0.25$. We use $\\pi_t$ for the Astra teacher, $\\initpolicy=\\pi_{\\theta_s}$ for the SFT student, $\\pi_{\\rm orig}$ for the student updated on $H_0$ data, and $\\finalpolicy$ for the student updated on evolved-harness data. The subscript ``orig'' names the training source, not the untrained policy.",
+    "zh_before": "回放比例 λ 控制这两种数据的混合。",
+    "zh_after": "回放比例设为 λ=0.25。π_t 表示 Astra 教师，π_s=π_θs 表示 SFT 学生，π_orig 表示用 H0 数据更新的学生，π⋆ 表示用进化执行器数据更新的学生。orig 指训练来源，不是未训练策略。",
+    "issue": "R1 notation"
+  },
+  {
+    "file": "sections/method.tex",
+    "title": "将训练归属条件写成可核查规则",
+    "before": "Thus a verified episode is retained only if its inputs and student targets can be reconstructed. The accepted trajectories form $\\mathcal D^+$; a successful placement with a missing input image is excluded.",
+    "after": "For $A(\\tau)=1$, each supervised assistant span must match the generating checkpoint's recorded output, its conditioning images and returns must precede that output, and its source ancestry must be resolved. The emitted call and executor-rewritten commands are stored separately. These checks give $\\mathcal D^+$ verified episodes with complete decision-time inputs and attributable student targets.",
+    "zh_before": "通过验证的回合只有在输入和学生目标可重建时才保留。合格轨迹组成 D+；缺少输入图像的成功放置会被排除。",
+    "zh_after": "A(τ)=1 要求每段受监督助手输出与生成检查点记录一致，作为条件的图像和返回均早于该输出，且来源分支可追溯。学生调用与执行器改写命令分开保存。这些检查使 D+ 包含通过验证、决策时输入完整且学生目标归属明确的回合。",
+    "issue": "R3 M4"
+  },
+  {
+    "file": "sections/method.tex",
+    "title": "搜索接受规则的作用域",
+    "before": "The output is the selected $\\hstar$, or $\\hzero$ if no candidate qualifies.",
+    "after": "The output is the selected $\\hstar$, or $\\hzero$ if no candidate qualifies. Acceptance uses the whole development set, with gains and regressions retained by scene. Recursive search carries both incumbent code and cumulative feedback into the next round.",
+    "zh_before": "输出为选定的 H⋆；若没有候选合格，则输出 H0。",
+    "zh_after": "输出为选定的 H⋆；若没有候选合格则输出 H0。接受规则作用于整个开发集，逐场保留收益和回退。递归搜索将当前代码与累计反馈共同传入下一轮。",
+    "issue": "R2 selection / R3 M6"
+  },
+  {
+    "file": "sections/introduction.tex",
+    "title": "图 1 的证据身份",
+    "before": "\\textbf{The first move changes the target of the second.} Both routes request the same final placement. A candidate revision refreshes the support cube's pose after it moves (left); a routine that reuses its earlier pose releases the green cube beside it (right). ",
+    "after": "\\textbf{Conceptual motivation: the first move changes the next target.} Refreshing the support cube's pose after it moves lets the next placement adapt to the changed scene; reusing its earlier pose can miss the support.",
+    "zh_before": "第一次移动会改变第二次移动的目标。两条路线请求同一个最终放置。候选修订刷新被移动支撑方块的位姿；沿用旧位姿的流程将绿色方块释放在旁边。",
+    "zh_after": "概念动机：第一次移动会改变下一次目标。支撑方块移动后刷新其位姿，可以使下一次放置适应变化后的场景；沿用旧位姿可能错过支撑物。",
+    "issue": "R1 Fig1 / R3 m2"
+  },
+  {
+    "file": "sections/introduction.tex",
+    "title": "引言中的联合干预",
+    "before": "an equal-budget fresh-start search tests inheritance of edits and failure history.",
+    "after": "an equal-budget fresh-start search tests the joint value of inherited code and accumulated failure history.",
+    "zh_before": "相同预算的重新开始搜索检验编辑和失败历史的继承。",
+    "zh_after": "相同预算的重新开始搜索检验继承代码与累计失败历史的联合价值。",
+    "issue": "R3 M6"
+  },
+  {
+    "file": "sections/abstract.tex",
+    "title": "限定阶段化优化范围（摘要）",
+    "before": "a policy--tool co-optimization framework",
+    "after": "a framework for staged optimization of a policy and its execution harness",
+    "zh_before": "策略与工具协同优化框架。",
+    "zh_after": "分阶段优化策略与执行器的框架。",
+    "issue": "R1 F: closed loop / R3 F1"
+  },
+  {
+    "file": "sections/introduction.tex",
+    "title": "限定阶段化优化范围（引言）",
+    "before": "a framework that improves the manipulation policy and the code executing its requests in alternating stages",
+    "after": "a framework that first searches the execution harness with the student frozen and then updates the student with the selected harness frozen",
+    "zh_before": "通过交替阶段改进操作策略与执行其请求的代码的框架。",
+    "zh_after": "先固定学生搜索执行器，再固定选定执行器更新学生的框架。",
+    "issue": "R1 F: closed loop / R3 F1"
+  },
+  {
+    "file": "sections/method.tex",
+    "title": "图 2 流程、接口与训练筛选",
+    "before": "Overview of \\systemname{}. (a) Teacher demonstrations train the initial student $\\initpolicy$. (b) With the student fixed, trajectory evidence guides harness edits evaluated from matched initial states. \\rev{(c) The selected harness is frozen while the student learns in stages from a fixed pool of verified, attributable student trajectories.} \\rev{Evaluation uses new scenes of seven source tasks, eight tasks absent from distillation, and physical Piper layouts; test feedback is excluded from optimization.}",
+    "after": "Overview of \\systemname{}. (a) Astra demonstrations initialize $\\initpolicy$. (b) A frozen student supplies execution evidence for revising approach, release and settling branches within the fixed interface. (c) Verification $V$ and attribution $A$ select a fixed trajectory pool for student updates. Solid arrows show execution or evidence flow; dashed arrows transfer selected artifacts between stages. Bottom panels show task/layout and physical evaluation.",
+    "zh_before": "TERM 概览：(a) 教师示范训练初始学生；(b) 固定学生，用轨迹证据指导执行器编辑并从匹配初态评测；(c) 固定选定执行器，在固定的已验证、可归属学生轨迹池上分阶段学习。评测使用七个源任务新场景、八个蒸馏未见任务以及真机布局，测试反馈不进入优化。",
+    "zh_after": "TERM 概览：(a) Astra 示范初始化学生；(b) 固定学生提供执行证据，在固定接口内部修订接近、释放和等待分支；(c) 验证 V 与归属 A 选择固定轨迹池用于学生更新。实线表示执行或证据流，虚线表示阶段间移交选定产物。底部为任务／布局与真机评测。",
+    "issue": "R1 Fig2"
+  },
+  {
+    "file": "sections/experiments.tex",
+    "title": "纠正 2×2 与缺失第六格的混淆",
+    "before": "The $(\\pi_{\\rm orig},H_\\star)$ cell is absent; no independent-additivity or complete factorial claim is made.",
+    "after": "SFT/Tools and RFT-Evo/Full form a complete two-policy by two-harness cross. The negative interaction shows that execution and training gains overlap. The supplementary material specifies the corresponding contrasts.",
+    "zh_before": "缺少 (π_orig,H⋆) 这一格，因此不声称独立可加或完整因子设计。",
+    "zh_after": "SFT/Tools 与 RFT-Evo/Full 构成完整的两策略×两执行器交叉设计。负交互说明执行与训练收益重叠。附录明确对应对照。",
+    "issue": "R1/R2 factorial"
+  },
+  {
+    "file": "sections/experiments.tex",
+    "title": "数据来源收益与机制收益分开",
+    "before": "This fixes the executor while changing the training source.",
+    "after": "This contrast measures the total utility of the training source under a fixed executor, with dataset size, task quotas, initialization and update budget controlled. The tools can change trajectory difficulty, length, visited states and recovery context within those quotas.",
+    "zh_before": "这在改变训练来源的同时固定执行器。",
+    "zh_after": "该对照在固定执行器下衡量训练来源的总体效用，同时控制数据量、任务配额、初始化和更新预算。在这些配额内，工具可改变轨迹难度、长度、访问状态与恢复上下文。",
+    "issue": "R3 M4"
+  },
+  {
+    "file": "sections/experiments.tex",
+    "title": "完整成本边界",
+    "before": "\\textbf{Cost.} Table~\\ref{tab:termcost} compares execution and collection costs. The complete policy finishes episodes in fewer actions than the initial system, although an individual model decision takes slightly longer. Collection with evolved tools uses more total GPU time but less time per eligible demonstration. Search and subsequent training are additional costs (see supplementary material).",
+    "after": "\\textbf{Cost.} Table~\\ref{tab:termcost} reports deployment and collection costs. The complete system uses fewer native calls per episode, while evolved-tool collection increases eligible yield. Accounting separates model decisions, native calls, internal commands, additional images, settling steps and elapsed time. The supplementary material specifies the additional search and training budget components.",
+    "zh_before": "成本表比较执行和采集成本。完整策略每回合动作更少，但每次模型决策稍慢。进化工具采集总 GPU 时间更多，每条合格示范耗时更少。搜索和后续训练另计。",
+    "zh_after": "成本表报告部署和采集成本。完整系统每回合使用更少原生调用，进化工具采集提高合格产出。记账分别记录模型决策、原生调用、内部命令、额外图像、等待步与耗时。附录明确额外搜索和训练预算组成。",
+    "issue": "R1 cost / R3 M3"
+  },
+  {
+    "file": "sections/experiments.tex",
+    "title": "搜索对照的可识别性",
+    "before": "In the secondary native comparison, this control yields fewer task completions under the same proposal budget; binary and error-text feedback also trail trace-guided search. The supplementary material reports all search arms, frozen rounds and trigger counts. These comparisons test whether inheritance and execution evidence help beyond proposing more edits.",
+    "after": "The secondary native totals are 190/450 for restart and 204/450 for recursive search. This budget-matched contrast varies inherited code and cumulative feedback jointly. The supplementary material reports the handwritten, random-parameter and feedback controls alongside the frozen search snapshots.",
+    "zh_before": "在相同提案预算下，重启对照完成的任务更少，二值和错误文本反馈也落后于轨迹引导搜索。附录报告各搜索臂、冻结轮次和触发次数。这些比较检验继承和执行证据是否带来超出更多编辑尝试的收益。",
+    "zh_after": "次级原生计数为重启 190/450、递归 204/450。该预算匹配对照同时改变继承代码和累计反馈。附录连同冻结搜索快照一起报告手写、随机参数和反馈控制。",
+    "issue": "R3 M3/M6"
+  },
+  {
+    "file": "sections/experiments.tex",
+    "title": "消融的实际干预路径",
+    "before": "All policies are scored by the same full verifier, with native endpoint counts retained separately.",
+    "after": "All policies are scored by the same full verifier, with native endpoints retained separately. Reason/event removals follow the full search--selection--collection pathway. Filter variants hold the selected harness fixed and change training acceptance. No RFT reuses the Tools configuration.",
+    "zh_before": "所有策略用同一个完整验证器评分，原生终点计数单独保留。",
+    "zh_after": "所有策略使用同一完整验证器评分，原生终点单独保留。理由／事件移除经过完整搜索—选择—采集路径。筛选器变体固定选定执行器并改变训练接纳规则。No RFT 复用 Tools 配置。",
+    "issue": "R3 M4 / R1 ablation"
+  },
+  {
+    "file": "sections/experiments.tex",
+    "title": "图 3 的对齐与判据范围",
+    "before": "\\textbf{A shell-game execution: from proposed edit to recorded evidence.}\nThe upper row shows the student RGB observation, depth, the nearest image-bearing message before the grasp call, and the later lifted-cube observation.\nThe lower row separates the proposed edit, two executed five-step settling events, the emitted grasp and subsequent move, and the recorded outcome.\nThe episode contains 14 actions and one failed call; all 31 post-terminal native hold checks pass.",
+    "after": "\\textbf{A shell-game execution: proposed edit and recorded events.} The panels show RGB-D observations, the nearest image-bearing message before the matched grasp, and the later lifted-cube observation. The log records two five-step settling events, 14 actions, one failed call, and 31/31 post-terminal native hold checks.",
+    "zh_before": "壳游戏执行：从提议编辑到记录证据。上排为学生 RGB、深度、抓取前最近图像消息和后来举起方块的观测。下排区分提议编辑、两次五步等待、抓取与移动及记录结果。回合有 14 次动作、一次失败调用；31 次原生终态保持检查全部通过。",
+    "zh_after": "壳游戏执行：提议编辑与记录事件。图格展示 RGB-D 观测、匹配抓取之前最近的含图像消息，以及随后举起方块的观测。日志记录两次五步等待、14 次动作、一次失败调用和 31/31 终态原生保持通过。",
+    "issue": "R1 Fig3 / R3 M1/m2"
+  },
+  {
+    "file": "sections/experiments.tex",
+    "title": "图 4 移除矛盾条件",
+    "before": "\\textbf{Simulation contrasts and physical Piper task sequences.}\nLeft: failed and successful executions of cube stacking and shell game, with the\nstudent fixed across harness candidates.\nRight, top to bottom: drawer closing, can placement, cube removal from a tray, and\nshell game on a physical Piper arm. Frames progress from left to right; the insets at\nfar right show the head-camera view of each scene.",
+    "after": "\\textbf{Simulation examples and physical Piper sequences.} Left: stacking and shell-game executions, labeled by recorded native outcomes. Right, top to bottom: drawer closing, can placement, tray-cube removal and shell game on Piper. Frames progress left to right; the rightmost insets show the head-camera view.",
+    "zh_before": "仿真对照与真机 Piper 任务序列。左侧是固定学生、不同执行器候选下的堆叠与壳游戏失败／成功执行。右侧从上至下为真机关抽屉、罐入盒、托盘取方块与壳游戏，帧从左向右，右端小图为头部相机。",
+    "zh_after": "仿真案例与真机 Piper 序列。左侧为按记录原生结果标注的堆叠与壳游戏执行。右侧从上到下为 Piper 关抽屉、罐入盒、托盘取方块和壳游戏。帧从左向右排列，最右小图为头部相机视角。",
+    "issue": "R1 Fig4 / R3 m2"
+  },
+  {
+    "file": "sections/experiments.tex",
+    "title": "案例关联不等于单机制因果",
+    "before": "The image sequence and the 31 passing hold checks link the change to an observed task completion.",
+    "after": "The images and 31 native hold checks document the resulting grasp-and-lift sequence.",
+    "zh_before": "图像序列和 31 次保持通过将该变化与观察到的任务完成相联系。",
+    "zh_after": "图像与 31 次原生保持检查记录了随后发生的抓取—举起序列。",
+    "issue": "R3 M4"
+  },
+  {
+    "file": "sections/experiments.tex",
+    "title": "修正图 4 正文归因",
+    "before": "Rows within each task use a fixed student with different harness candidates; these images illustrate changes in execution, rather than a before/after RFT comparison.",
+    "after": "Each row follows a recorded execution through key manipulations to its last displayed observation.",
+    "zh_before": "每个任务内各行使用固定学生与不同执行器候选；图像展示执行变化，而非 RFT 前后比较。",
+    "zh_after": "每一行沿记录执行展示关键操作，直到最后一帧观测。",
+    "issue": "R1 Fig4"
+  },
+  {
+    "file": "sections/experiments.tex",
+    "title": "OOD 证据边界与术语",
+    "before": "Object and composition splits are defined relative to the demonstrations, search, and selection data.",
+    "after": "Object and composition splits are defined relative to project demonstrations, search and selection. The four-condition cross reports native endpoints. Long horizon denotes the sequence-length split.",
+    "zh_before": "物体与组合划分相对于示范、搜索和选择数据定义。",
+    "zh_after": "物体与组合划分相对于项目示范、搜索和选择数据定义。四条件交叉设计报告原生终点；Long horizon 指序列长度划分。",
+    "issue": "R1 OOD / R3 M5"
+  },
+  {
+    "file": "sections/related.tex",
+    "title": "相关工作中的贡献范围",
+    "before": "These tests distinguish deployment improvement from evidence that the student learned from the improved execution.",
+    "after": "TERM makes this boundary explicit through decision-time provenance, matched-state harness comparisons and equal-data tests under the original executor. The supplementary material compares the adaptation targets and controls of the closest approaches.",
+    "zh_before": "这些检验区分部署改善和学生从改善执行中学到能力的证据。",
+    "zh_after": "TERM 通过决策时来源记录、匹配初态的执行器对照，以及恢复原执行器后的等数据测试，使这条边界明确。附录比较最近工作的适应对象和控制。",
+    "issue": "R1 novelty / R3 M6"
+  },
+  {
+    "file": "sections/discussion.tex",
+    "title": "结论中的适用范围",
+    "before": "Physical evaluation provides feasibility evidence. External-system comparisons, review-cleaned student training, and repeated recollect--train cycles remain separate tests; the present study does not establish them.",
+    "after": "The physical protocol assesses feasibility on a Piper arm. Together, the fixed-policy contrast and original-harness restoration connect improvements in execution to the utility of the resulting training data.",
+    "zh_before": "真机评测提供可行性证据。外部系统比较、清理审核后的学生训练和反复重新采集—训练循环仍是单独试验；本研究未确立这些结果。",
+    "zh_after": "真机协议在 Piper 机械臂上评估可行性。固定策略对照与恢复原执行器测试共同连接了执行改善和由此产生的训练数据效用。",
+    "issue": "R1 scope / R3 F1"
+  },
+  {
+    "file": "tables/taskmean.tex",
+    "title": "主表就地标明 seed 与分母",
+    "before": "Primary verified success rate (V-SR, \\%) on 15 tasks, 30 scenes per task.",
+    "after": "Primary verified success rate (V-SR, \\%) for training seed 1 on 15 tasks, 30 scenes per task. The pooled mean uses all 450 scenes; other seeds are reported separately.",
+    "zh_before": "15 个任务、每任务 30 个场景上的完整验证成功率 V-SR。",
+    "zh_after": "训练 seed 1 在 15 个任务、每任务 30 个场景上的 V-SR。合并均值使用全部 450 场景，其他 seed 单独报告。",
+    "issue": "R1 table hygiene"
+  },
+  {
+    "file": "tables/termcost.tex",
+    "title": "成本表标题限定范围",
+    "before": "Simulation cost. Deployment means are per attempted episode (450 per condition); latency is the median per decision. Collection uses the initial policy in both arms (1,200 attempts each).",
+    "after": "Deployment and collection costs only; search, SFT and RFT are excluded. Deployment means use 450 attempted episodes per condition; latency is per model decision. Collection uses the initial policy in both arms (1,200 attempts each).",
+    "zh_before": "仿真成本。部署均值按每次尝试计算，每条件 450 次；延迟为每次决策中位数。采集两臂均用初始策略，各 1,200 次。",
+    "zh_after": "仅部署与采集成本，不含搜索、SFT 和 RFT。部署均值按每条件 450 次尝试，延迟按模型决策计算。采集两臂均用初始策略，各 1,200 次。",
+    "issue": "R1 cost"
+  },
+  {
+    "file": "main.tex",
+    "title": "明确生成图与记录图",
+    "before": "OpenAI Codex assisted with manuscript editing, LaTeX, numerical comparison design, plotting, and schematic preparation. OpenAI image-generation tools assisted with the conceptual illustration. Recorded camera observations were retained as source images. GPT-6 Astra is the demonstration teacher, and Qwen3.5-4B is the student.",
+    "after": "OpenAI Codex assisted with editing, LaTeX, comparison design and plotting. Figure~\\ref{fig:termteaser} is an AI-assisted conceptual illustration; Figure~\\ref{fig:framework} is a schematic. Camera panels in Figures~\\ref{fig:evidencechain}--\\ref{fig:ood_real} use recorded observations. GPT-6 Astra supplies demonstration responses; the SFT student and the separate, unadapted controller generator use Qwen3.5-4B.",
+    "zh_before": "Codex 辅助编辑、LaTeX、数值对比设计、绘图和示意图；图像生成工具辅助概念插图；相机观测保留为原始图像。Astra 为示范教师，Qwen3.5-4B 为学生。",
+    "zh_after": "Codex 辅助编辑、LaTeX、对比设计与绘图。图 1 为 AI 辅助概念插图，图 2 为示意图；图 3—5 的相机面板来自记录观测。Astra 提供示范回复；SFT 学生和独立、未适配的控制器生成器均使用 Qwen3.5-4B。",
+    "issue": "R1 Fig1 / R3 m2"
+  },
+  {
+    "file": "sections/review_clarifications.tex",
+    "title": "附录补齐可复现性与最近工作对照",
+    "before": "[No corresponding passage in the previous version.]",
+    "after": "\\section{Implementation and Comparison Details}\n\\subsection{Attribution and matched-data export}\nEach accepted assistant output is bound to its generating checkpoint and exact prior image/text/return sequence. Executor advice enters the subsequent context. If the student emits \\texttt{grasp(red cube)} and the executor substitutes a reference, the target remains the emitted call and the executed reference is logged separately. The export checks input completeness, target integrity and source ancestry before computing $A$.\n\nBoth collection sources use the same $V\\wedge A$ gate. Export assigns root-episode/branch IDs, splits by root ancestry, and collapses exact input--target duplicates. Seeded within-task selection fills the fixed quota vector; all stages and optimization seeds use the same selected pool. The selection manifest records each retained source and exclusion reason. This controls record count and task mixture while preserving differences in the experience induced by each harness.\n\n\\subsection{Execution and search accounting}\nFor each model turn, the ledger links the emitted call to executed native-call IDs, low-level commands, additional images, actual returns, continuation decisions, waits in steps/seconds, tokens and wall time. Each continuation consumes a native-call slot; low-level waypoints and settling consume elapsed time and are counted separately.\n\nOne search family has $6\\times4=24$ proposal slots and at most $24\\times12=288$ candidate development executions. The ledger separately counts the initial incumbent, matched reruns, 60-scene selection evaluations, generator inference and infrastructure attempts. Invalid and duplicate proposals retain their slots. Source hashes bind the selected implementation to its per-round acceptance ledger.\n\nThe main student configurations plus the one-stage snapshot reserve 3,150 executions; the teacher adds 450. Five new ablations add 2,250 main-suite attempts, with identical Full and No-RFT/Tools configurations reused. Four OOD splits across four conditions reserve 1,920 attempts; five new ablations on composition and length add 1,200. Further training seeds, collection, search, retries and physical experiments have separate budgets. These design counts organize the end-to-end compute ledger.\n\n\\subsection{Initial SFT configuration}\nThe inspected run uses \\texttt{Qwen/Qwen3.5-4B}, with the pinned snapshot specified in the generator section, and ms-swift 4.2.1. Full language-side tuning freezes the visual encoder and merger. Training uses three epochs, learning rate $10^{-5}$, AdamW (weight decay 0.01; $\\beta_1=0.9$, $\\beta_2=0.95$), cosine decay, 5\\% warm-up, effective batch 32, maximum length 32,768 and seed 42. Checkpoint 99 follows 99 optimizer updates. Logged mean training loss is 0.3149 and runtime is 9,446.11 seconds. The 1,041 source records comprise 667 base and 374 branched records. A source-hashed configuration extract accompanies the package.\n\n\\subsection{Case provenance}\nThe main-paper shell-game evidence figure uses scene 892001, historical round 2. Its matched-command record binds the exact emitted tool name and arguments to the nearest surrounding image-bearing messages. Four-slot case montages use representative observation indices. Historical \\texttt{Full\\_s2} and \\texttt{NoReason\\_s2} name fixed-student search configurations; the main Full condition uses the RFT student. Source files preserve these identities and the recorded training-eligibility field.\n\n\\subsection{Nearest methodological comparisons}\n\\begin{center}\\footnotesize\n\\begin{tabular}{@{}p{.25\\linewidth}p{.68\\linewidth}@{}}\n\\toprule Work & Adaptation target and TERM comparison\\\\\\midrule\nWHALE~\\cite{whale2026} & Alternates online rejection-sampling weight updates and harness search in reasoning domains. TERM couples manipulation traces to a fixed-pool update and original-harness restoration.\\\\\nEmbodiedRSI~\\cite{embodiedrsi2026} & Selects informative physical experiments among code/skill hypotheses with retained memory. TERM's recursive/restart control varies inherited code and history jointly.\\\\\nRoboACE~\\cite{roboace2026} & Co-evolves curriculum and execution harnesses around frozen foundation models. TERM fixes the source-task schedule and updates the student.\\\\\nSEAR~\\cite{sear2026} & Studies retained code/skills and adaptation modes with budget and exposure controls. TERM focuses on execution-to-supervision attribution and equal-data comparison.\\\\\\bottomrule\n\\end{tabular}\\end{center}",
+    "zh_before": "上一版无此段落或表格。",
+    "zh_after": "每个合格助手输出绑定生成检查点及此前准确的图像／文字／返回序列。执行器建议进入后续上下文；若学生发出 grasp(red cube) 而执行器替换引用，标签仍保留学生调用，执行引用另记。导出先检查输入完整性、标签完整性和来源分支，再计算 A。\n两采集来源使用同一 V∧A 门槛。按根回合／分支分配 ID 与划分，再合并精确重复输入—目标。各任务按固定随机数填充配额，各训练阶段与 seed 使用同一池。清单保留所选来源和排除理由；由此控制条数及任务混合，同时保留执行器引起的经验差异。\n每次模型决策的台账连接学生调用、原生调用 ID、底层命令、额外图像、真实返回、继续决策、等待步／秒、token 和墙钟时间。每次继续执行消耗原生调用槽；底层路径点和等待另计且消耗时间。\n每搜索家族 6×4=24 槽，最多 24×12=288 次候选开发执行。初始亲本、匹配重跑、60 场景选择、生成推理和基础设施尝试单列，无效和重复提案仍占槽。源码哈希将选定实现与逐轮接受台账绑定。主要学生配置加单阶段快照预留 3150 次，教师另 450；五个新消融主集另 2250，复用精确相同的 Full 和 No-RFT/Tools；四 OOD×四条件 1920 次，五新消融×组合和长度两划分另 1200。其他 seed、采集、搜索、重试和真机另列，这些设计次数组织端到端计算台账。\n核查的初始 SFT 使用 Qwen/Qwen3.5-4B，快照见生成器节，ms-swift 4.2.1。语言侧全参，视觉编码器和 merger 冻结；三轮训练，学习率 1e-5，AdamW 权重衰减 0.01、β1=0.9、β2=0.95，余弦衰减，5% 预热，有效批量 32，长度 32768，seed 42。checkpoint99 对应 99 次更新。平均训练 loss 0.3149，时间 9446.11 秒。1041 条含 667 基础和 374 分支记录，包内附带来源哈希的配置摘要。\n正文壳游戏证据图使用场景 892001 历史第 2 轮，匹配命令记录把精确工具名和参数绑定到前后最近含图像消息。四槽图册使用代表性观测索引。历史 Full_s2／NoReason_s2 指固定学生搜索配置，正文 Full 使用 RFT 学生；来源文件保留这些身份及训练资格字段。\nWHALE 在推理域交替在线拒绝采样权重更新和执行器搜索，TERM 将操作轨迹连接固定池更新及原执行器恢复。EmbodiedRSI 在代码／技能假设中选信息量大的物理试验并保留记忆，TERM 重启对照共同改变代码和历史。RoboACE 在冻结模型周围进化课程和执行器，TERM 固定源任务日程并更新学生。SEAR 用预算和暴露控制研究保留代码／技能与适应模式；TERM 聚焦执行到监督的归属和等数据比较。",
+    "issue": "R1/R2 reproducibility, R3 M2--M7"
+  },
+  {
+    "file": "tables/supplement/checker_cross.tex",
+    "title": "原生／完整判据交叉计数",
+    "before": "[No corresponding passage in the previous version.]",
+    "after": "\\begin{table}[t]\\centering\\color{revisionred}\\small\n\\caption{\\rev{Nested native/verifier counts on 450 attempts. The cross follows the specified $V=N\\wedge G\\wedge W\\wedge O\\wedge S$ definition; non-passes include unknowns. It is not a reference-label confusion matrix.}}\n\\label{tab:checkercross}\n\\begin{tabular}{@{}lrrrr@{}}\\toprule\n & $N{=}1,V{=}1$ & $N{=}1,V{\\ne}1$ & $N{=}0,V{=}1$ & Both non-pass\\\\\\midrule\nSFT &130&20&0&300\\\\\nFull &239&18&0&193\\\\\\bottomrule\n\\end{tabular}\\end{table}",
+    "zh_before": "上一版无此段落或表格。",
+    "zh_after": "450 次尝试上的原生与完整验证器嵌套计数。V 被定义为 N∧G∧W∧O∧S；未通过含未知，因此不是参考真值混淆矩阵。列依次为原生和完整均通过、原生通过但完整未过、原生未过但完整通过、两者均未过。SFT 为 130、20、0、300；Full 为 239、18、0、193。",
+    "issue": "R3 M1"
+  },
+  {
+    "file": "sections/appendix.tex",
+    "title": "旧案例标签与主实验版本",
+    "before": "The historical condition names are preserved and do not identify the main comparison.",
+    "after": "The historical names Full_s2 and NoReason_s2 refer to search configurations with a fixed student, not the main post-RFT Full condition or independent training seeds.",
+    "zh_before": "保留历史条件名，它们不标识主要比较。",
+    "zh_after": "Full_s2 和 NoReason_s2 是固定学生的历史搜索配置名，不是主要实验中 RFT 后的 Full，也不是独立训练 seed。",
+    "issue": "R3 Q5"
+  },
+  {
+    "file": "sections/result_status.tex",
+    "title": "更新文末未解决事项",
+    "before": "Those claims require separate executable evidence.",
+    "after": "Those claims require separate executable evidence. The current review reconciliation also leaves the main-study selected-code diff and per-round ledger, complete ancestry/exposure manifests, actual run-level budget counters, the missing original-data student under the evolved harness, and a matched fixed-recovery control unresolved. Added definitions, corrected figures and arithmetically consistent tests close reporting gaps; they do not complete these experiments.",
+    "zh_before": "这些主张需要单独的可执行证据。",
+    "zh_after": "这些主张需要单独的可执行证据。本轮复核仍未补齐主要研究选定代码差异及逐轮台账、完整来源／暴露清单、真实逐运行预算计数、原始数据学生在进化执行器下的缺失格，以及同能力固定恢复对照。新增定义、修正图和算术一致的检验修复了报告问题，不代表实验完成。",
+    "issue": "R3 F1"
+  },
+  {
+    "file": "sections/experiments.tex",
+    "title": "图 5 图注收紧",
+    "before": "These photographs illustrate task execution; they do not by themselves establish membership in a held-out split.",
+    "after": "The photographs show the object arrangements and successive manipulation steps.",
+    "zh_before": "这些照片展示任务执行，不能单凭照片建立留出划分身份。",
+    "zh_after": "照片展示物体布局与连续操作步骤。",
+    "issue": "本轮用户风格要求；保留具体判据与统计结论"
+  },
+  {
+    "file": "sections/experiments.tex",
+    "title": "任务暴露定义收紧",
+    "before": "This exposure definition concerns the project datasets, not unknown foundation-model pretraining or novel elementary skills.",
+    "after": "Task exposure is defined with respect to the project datasets.",
+    "zh_before": "暴露定义涉及项目数据，不是未知基础模型预训练或新基本技能。",
+    "zh_after": "任务暴露相对于项目数据定义。",
+    "issue": "本轮用户风格要求；保留具体判据与统计结论"
+  },
+  {
+    "file": "sections/experiments.tex",
+    "title": "指标分工正面表述",
+    "before": "Native flags alone do not establish physical validity.",
+    "after": "Native SR is retained as a secondary compatibility metric.",
+    "zh_before": "单靠原生标志无法确立物理有效性。",
+    "zh_after": "原生 SR 保留为次级兼容性指标。",
+    "issue": "本轮用户风格要求；保留具体判据与统计结论"
+  },
+  {
+    "file": "sections/experiments.tex",
+    "title": "样本单位与 seed 表述",
+    "before": "Three training seeds share evaluation scenes and are not additional independent layouts. Main ablations are primary-seed contrasts with paired tests; their rank ordering is not a multi-seed robustness claim.",
+    "after": "The paired unit is the scene. The three optimization seeds reuse those scenes; main ablations report primary-seed paired contrasts.",
+    "zh_before": "三个训练 seed 共享评测场景，不是额外独立布局。主要消融为主 seed 配对比较，排序不表示多 seed 稳健性。",
+    "zh_after": "配对单位是场景。三个优化 seed 复用这些场景；主要消融报告主 seed 的配对对照。",
+    "issue": "本轮用户风格要求；保留具体判据与统计结论"
+  },
+  {
+    "file": "sections/experiments.tex",
+    "title": "教师定位收紧",
+    "before": "Astra's full-verifier outcomes are unavailable, so its native score is not ranked against student V-SR. The goal is compact-student improvement, not surpassing the teacher.",
+    "after": "Astra supplies the native-endpoint teacher reference; TERM targets improvement of the compact student.",
+    "zh_before": "Astra 的完整验证结果不可用，所以原生分数不与学生 V-SR 排序。目标是紧凑学生改善，不是超越教师。",
+    "zh_after": "Astra 提供原生终点的教师参照；TERM 以紧凑学生的改善为目标。",
+    "issue": "本轮用户风格要求；保留具体判据与统计结论"
+  },
+  {
+    "file": "sections/experiments.tex",
+    "title": "外部基线说明收紧",
+    "before": "\\textbf{External comparison scope.} No complete external policy is evaluated under the identical Piper observation, controller, budget and verifier protocol. Published OpenVLA, pi-zero, RT-2, Code-as-Policies and Guava numbers are therefore not inserted into the SR table. Their action representations and execution dependencies differ; Table~\\ref{tab:comparability} identifies the adaptations needed for a matched comparison. This is a scope limitation, not a claim that such comparisons are impossible. The teacher and handwritten controls isolate internal components; neither substitutes for an external-system benchmark.",
+    "after": "\\textbf{Comparison scope.} The teacher, handwritten harness and search controls share the Piper interface and target component-level attribution. Table~\\ref{tab:comparability} specifies the action, observation and controller adaptations needed to evaluate external systems under this protocol.",
+    "zh_before": "没有在相同 Piper 协议下评测完整外部策略，因此不把 OpenVLA、pi-zero、RT-2、Code-as-Policies、Guava 公开数字并入表中。其动作表示和执行依赖不同，可比维度表给出所需适配。这是范围限制而非说不能比较；教师与手写控制不替代外部完整系统基准。",
+    "zh_after": "教师、手写执行器和搜索控制共享 Piper 接口，目标是组件归因。可比维度表明确在本协议下评测外部系统所需的动作、观测和控制器适配。",
+    "issue": "本轮用户风格要求；保留具体判据与统计结论"
+  },
+  {
+    "file": "sections/experiments.tex",
+    "title": "合并均值说明",
+    "before": "The mixed mean is not an unseen-task score.",
+    "after": "The pooled mean combines both task groups.",
+    "zh_before": "混合均值不是未见任务分数。",
+    "zh_after": "合并均值包含两个任务组。",
+    "issue": "本轮用户风格要求；保留具体判据与统计结论"
+  },
+  {
+    "file": "sections/experiments.tex",
+    "title": "保留回退事实，删去扩展辩解",
+    "before": "so distillation is not uniformly beneficial. Base success on pushing is also retained; these tasks alone cannot diagnose learned planning, and no random-policy baseline is inferred from nonzero Base success.",
+    "after": "showing a task-specific regression. Base pushing scores are retained in the per-task breakdown.",
+    "zh_before": "因此蒸馏并非一致有益；保留 Base 推动成功，单靠这些任务不能诊断学到规划，也不由非零 Base 推出随机策略基线。",
+    "zh_after": "显示了任务特定回退。Base 的推动分数保留在逐任务表中。",
+    "issue": "本轮用户风格要求；保留具体判据与统计结论"
+  },
+  {
+    "file": "sections/experiments.tex",
+    "title": "交互数字说明",
+    "before": "These are different endpoints, not conflicting counts.",
+    "after": "The two values correspond to the verified and native endpoints, respectively.",
+    "zh_before": "这些是不同终点，而不是冲突计数。",
+    "zh_after": "两个数分别对应完整验证和原生终点。",
+    "issue": "本轮用户风格要求；保留具体判据与统计结论"
+  },
+  {
+    "file": "sections/experiments.tex",
+    "title": "等数据量边界收紧",
+    "before": "This contrast controls the amount of student experience, not all possible supervision sources. An equal-budget update on 160 new Astra demonstrations is absent, so the comparison does not establish that evolved-tool records are preferable to equally many teacher demonstrations.",
+    "after": "The matched training comparison holds the student-generated record count at 160 per source.",
+    "zh_before": "该对照控制学生经验量，不控制所有可能监督来源。缺少 160 条新 Astra 示范更新，不能证明进化记录优于等量教师示范。",
+    "zh_after": "匹配训练比较固定每来源 160 条学生生成记录。",
+    "issue": "本轮用户风格要求；保留具体判据与统计结论"
+  },
+  {
+    "file": "sections/experiments.tex",
+    "title": "多 seed 描述收紧",
+    "before": "The primary seed gains 32 verified successes. The other paired seeds agree in the secondary native endpoint; their primary-verifier replications are not supplied (see supplementary material).",
+    "after": "The primary seed gains 32 verified successes. Secondary native-endpoint results for the other paired seeds are reported in the supplementary material.",
+    "zh_before": "主 seed 增加 32 次完整验证成功，其他配对 seed 在次级原生终点上同向，但其完整验证重复结果缺失。",
+    "zh_after": "主 seed 增加 32 次完整验证成功。其他配对 seed 的次级原生终点结果列于附录。",
+    "issue": "本轮用户风格要求；保留具体判据与统计结论"
+  },
+  {
+    "file": "sections/method.tex",
+    "title": "数据卫生陈述收紧",
+    "before": "We disclose this legacy data limitation rather than retrospectively describing the checkpoint as quality-cleaned.",
+    "after": "The review labels and their training inclusion are retained in the provenance record.",
+    "zh_before": "我们披露这一历史数据限制，不追溯把检查点称为质量清理后的版本。",
+    "zh_after": "来源记录保留审核标签及实际训练纳入情况。",
+    "issue": "本轮用户风格要求；保留具体判据与统计结论"
+  },
+  {
+    "file": "sections/method.tex",
+    "title": "生成粒度收紧",
+    "before": "Each proposal replaces the complete single controller function; it is neither an unrestricted file edit nor a patch to evaluator code.",
+    "after": "Each proposal replaces the single controller function within the restricted interpreter.",
+    "zh_before": "每提案替换完整单控制函数，既非任意文件编辑，也非评估器补丁。",
+    "zh_after": "每个提案替换受限解释器中的单个控制器函数。",
+    "issue": "本轮用户风格要求；保留具体判据与统计结论"
+  },
+  {
+    "file": "sections/method.tex",
+    "title": "可写入口收紧",
+    "before": "A proposal supplies one controller function, \\texttt{policy(obs)}, rather than unrestricted repository edits.",
+    "after": "The writable entry point is \\texttt{policy(obs)}.",
+    "zh_before": "提案提供 policy(obs)，而非任意仓库编辑。",
+    "zh_after": "可写入口为 policy(obs)。",
+    "issue": "本轮用户风格要求；保留具体判据与统计结论"
+  },
+  {
+    "file": "sections/method.tex",
+    "title": "验证器正面定义",
+    "before": "Repeating the legacy native flag alone is not this verifier.",
+    "after": "The verifier checks each required relation directly from state and event records.",
+    "zh_before": "重复旧原生标志不是该验证器。",
+    "zh_after": "验证器直接从状态与事件记录检查每个必要关系。",
+    "issue": "本轮用户风格要求；保留具体判据与统计结论"
+  },
+  {
+    "file": "sections/method.tex",
+    "title": "方法收束在输出学生",
+    "before": "Recollecting with this updated policy would start another collection--training cycle; that extension is not evaluated here.",
+    "after": "[Removed.]",
+    "zh_before": "用更新策略重新采集将启动另一个采集—训练循环；本文未评测这项扩展。",
+    "zh_after": "删除，方法节以得到更新后的学生结束；未完成的扩展集中列于文末。",
+    "issue": "本轮用户风格要求；保留具体判据与统计结论"
+  },
+  {
+    "file": "sections/introduction.tex",
+    "title": "引言中的固定池日程",
+    "before": "The evaluated RFT schedule partitions one fixed pool of 160 accepted records into three stages; it does not recollect with successive students.",
+    "after": "The RFT schedule partitions one fixed pool of 160 accepted records into three stages.",
+    "zh_before": "RFT 将固定 160 条池分为三阶段，不用连续更新学生重新采集。",
+    "zh_after": "RFT 将固定 160 条合格记录池分为三个阶段。",
+    "issue": "本轮用户风格要求；保留具体判据与统计结论"
+  },
+  {
+    "file": "sections/introduction.tex",
+    "title": "引言真机表述",
+    "before": "Physical experiments assess feasibility; the comparisons do not establish superiority to an external complete robot system.",
+    "after": "Physical experiments assess feasibility on a Piper arm.",
+    "zh_before": "真机实验评估可行性；比较不证明优于外部完整机器人系统。",
+    "zh_after": "真机实验在 Piper 机械臂上评估可行性。",
+    "issue": "本轮用户风格要求；保留具体判据与统计结论"
+  },
+  {
+    "file": "sections/introduction.tex",
+    "title": "贡献段收紧",
+    "before": "Teacher-to-student SFT supplies the common initialization rather than a new distillation algorithm.",
+    "after": "Teacher-to-student SFT supplies the common initialization.",
+    "zh_before": "教师到学生 SFT 提供公共初始化，而非新的蒸馏算法。",
+    "zh_after": "教师到学生 SFT 提供公共初始化。",
+    "issue": "本轮用户风格要求；保留具体判据与统计结论"
+  },
+  {
+    "file": "sections/abstract.tex",
+    "title": "摘要收紧",
+    "before": "The component gains overlap, and the three-stage fixed-pool update is not evidence of repeated recollection by improving students.",
+    "after": "The component gains overlap under the paired evaluation.",
+    "zh_before": "组件收益重叠，三阶段固定池更新不是持续改善学生重复采集的证据。",
+    "zh_after": "配对评测中组件收益重叠。",
+    "issue": "本轮用户风格要求；保留具体判据与统计结论"
+  },
+  {
+    "file": "sections/result_status.tex",
+    "title": "将必要证据边界集中至文末",
+    "before": "[Scattered caveats in the body and captions.]",
+    "after": "The case montages provide recorded sequences; source-level panel bindings are incomplete for the combined simulation/physical montage, so its unsupported policy/harness labels have been removed. The shell-game command frame is independently matched at the model-call interval, while internal subcommands can share that interval; its source eligibility remains false. The OOD RFT-H0 cell, OOD W/L, additional-seed full-verifier results, task/ancestry exposure manifests, complete teacher inference cost, and attribution-specific mechanism controls remain unavailable. Current tables therefore cannot establish data-source-specific OOD effects, a teacher--student efficiency frontier, or the isolated effect of an individual recovery hook. The fixed-pool schedule completes no repeated recollect--train cycle. Current coverage is single-arm tabletop manipulation; insertion, deformable objects, liquids and bimanual coordination remain outside that scope.",
+    "zh_before": "相关说明原先分散在正文与图注中。",
+    "zh_after": "拼图保留记录序列；仿真／真机合图的图格来源绑定不完整，已去掉不受支持的策略／执行器标签。壳游戏命令帧已独立匹配模型调用区间，同区间可包含多条内部命令；来源训练资格仍为 false。OOD 的 RFT-H0、配对 W/L、其他 seed 的完整验证、任务／分支暴露清单、完整教师推理成本与归属专项机制控制仍未提供，因此不能从当前表认定数据来源专项 OOD 效应、教师—学生效率前沿或单一恢复分支作用。固定池日程不包含反复重新采集—训练。范围限于单臂桌面操作，插入、柔性物体、液体和双臂协作在范围外。",
+    "issue": "用户要求集中说明；R3 F1/M3--M7"
+  },
+  {
+    "file": "figures/realsim2 (1)_cropped.pdf",
+    "title": "图 4 条件标签修正",
+    "before": "Failure rows: (π_s, H0). Success rows: (π*, H*).",
+    "after": "All four rows: Example. Recorded outcome labels and camera frames retained.",
+    "zh_before": "失败行标为初始学生／原工具，成功行标为 RFT 学生／进化工具。",
+    "zh_after": "四行均改为 Example（案例）；保留记录结果与相机画面，不再用未绑定的条件标签作归因。",
+    "issue": "R1 Fig4"
+  },
+  {
+    "file": "figures/result (2).pdf",
+    "title": "图 2 训练门槛与未执行循环修正",
+    "before": "Predicate filter; Keep successes; D+ = {T: V(T) = true}; + approach/release/settle; return arrow from updated student to collection; Harness H0; T1/T2/T3; OOD task generalization.",
+    "after": "Training filter; Keep eligible traces; V = pass and A = 1; edit approach/release/settling; recollection return arrow removed; Harness candidate; Trace 1/2/3; Task / layout evaluation.",
+    "zh_before": "谓词筛选；保留成功；D+ 只要求 V 通过；加号看似增加工具；更新学生返回采集的回路；执行器 H0；T1/T2/T3；OOD 任务泛化。",
+    "zh_after": "训练筛选；保留合格轨迹；同时要求 V 通过和 A=1；写明编辑实现分支；删除未执行的重新采集回路；改为候选执行器；统一为轨迹 1/2/3；任务／布局评测。所有替换标签标红。",
+    "issue": "R1 Fig2"
+  },
+  {
+    "file": "tables/ablation.tex",
+    "title": "消融表移除毫秒级延迟排名",
+    "before": "Sim ms: Full 820; binary feedback 819; no events 821; no temporal filter 818; terminal-only 820; No RFT 812; one round 819.",
+    "after": "Latency column removed. Success, transfer, physical and record-count columns retained.",
+    "zh_before": "消融表延迟列依次为 820、819、821、818、820、812、819 毫秒。",
+    "zh_after": "删除缺少波动估计的毫秒级延迟列；保留成功率、迁移、真机和记录数列。",
+    "issue": "R1/R2 latency"
+  },
+  {
+    "file": "sections/method.tex",
+    "title": "Qwen 组件引用",
+    "before": "Qwen3.5-4B student (checkpoint 99).",
+    "after": "\\rev{Qwen3.5-4B student~\\cite{qwen35modelcard} (checkpoint 99).}",
+    "zh_before": "Qwen3.5-4B 学生（checkpoint99）。",
+    "zh_after": "Qwen3.5-4B 学生（新增官方模型卡引用；checkpoint99）。",
+    "issue": "审稿报告具体遗漏"
+  },
+  {
+    "file": "sections/experiments.tex",
+    "title": "Piper 与 SAM3 组件引用",
+    "before": "Piper uses a $640\\times480$ overhead view and the same SAM3, depth, and pose interface.",
+    "after": "\\rev{Piper~\\cite{pipersdk} uses a $640\\times480$ overhead view and the same SAM3~\\cite{sam3repo}, depth, and pose interface.}",
+    "zh_before": "Piper 使用 640×480 俯视图及相同 SAM3、深度和位姿接口。",
+    "zh_after": "Piper（新增官方 SDK 引用）使用 640×480 俯视图及相同 SAM3（新增官方实现引用）、深度和位姿接口。",
+    "issue": "审稿报告具体遗漏"
+  },
+  {
+    "file": "main.bib",
+    "title": "新增三条组件文献",
+    "before": "No entries for the model card, Piper SDK or SAM3 implementation.",
+    "after": "Qwen Team. Qwen3.5-4B Model Card. Official model card.\nAgileX Robotics. Piper Robot Arm SDK User Manual. Official documentation.\nMeta Superintelligence Labs. SAM 3: Segment Anything with Concepts. Official implementation documentation. All accessed November 17, 2026.",
+    "zh_before": "没有模型卡、Piper SDK 和 SAM3 实现条目。",
+    "zh_after": "Qwen 团队：Qwen3.5-4B 官方模型卡。AgileX Robotics：Piper 机械臂 SDK 官方手册。Meta Superintelligence Labs：SAM 3: Segment Anything with Concepts 官方实现文档。均于 2026-11-17 核验；未为缺乏公共技术资料的教师捏造论文引用。",
+    "issue": "R2 component references"
+  },
+  {
+    "file": "sections/appendix.tex",
+    "title": "附录删除重复防御性句尾",
+    "before": "They must not be presented as three successes of the final full method. \nThe earlier search did not establish the complete tool-to-student improvement chain.\nThis is consistency checking of recorded native judgments, not independent geometric re-evaluation or a blinded human study. \nThese initial observations do not establish endpoint validity or blinded reference labels.\nIt is not a genuine successful ordering demonstration.\nIt is not a blinded reference label and does not contribute to the verifier-confusion counts.\nA new program file is not itself a new behavior.\nNone of these observations establishes a benefit from equal-size evolved-tool training data.\nA scene with a new task name alone is not an OOD certificate. \nNo adjudicated false-pass/unknown labels or confusion counts are manufactured from post-hoc inspection. \nNo equal-data, post-evolution RFT case or physical-robot case is inferred from these source records.\nThese selected cases illustrate intervention effects and counterexamples; they do not support the aggregate comparison or establish a reasoning-ablation advantage. \nThese are different claims.\nSuch matching is necessary but not sufficient for attributing a change to an individual hook.",
+    "after": "Repeated scope disclaimers removed; the case facts, native outcomes, eligibility fields and the central Result Status and Scope section are retained.",
+    "zh_before": "不能将它们当成最终完整方法的三个成功。\n早期搜索未确立完整工具到学生改善链。\n这是记录原生判断的一致性检查，不是独立几何重评或盲评。\n这些初始观测不能确立终点有效性或盲评标签。\n这不是合格的成功排序示范。\n这不是盲评参考标签，也不计入验证器混淆数。\n新的程序文件本身不是新的行为。\n这些观测不能确立等量进化工具数据的收益。\n仅有新任务名不能认证 OOD。\n不从事后检查制造裁决标签和混淆数。\n不从这些来源记录推断等数据进化后 RFT 或真机案例。\n这些选定案例展示干预和反例，不支持汇总比较或理由消融优势。\n这些是不同的主张。\n这种匹配是归因某个分支的必要非充分条件。",
+    "zh_after": "删除重复的防御性句尾；保留案例事实、原生结果、资格字段及文末集中说明。",
+    "issue": "用户最新写作要求"
+  },
+  {
+    "file": "sections/experiments.tex",
+    "title": "训练日程用正面表述",
+    "before": "The primary 50.44\\% versus 53.11\\% comparison (secondary native rates: 54.44\\% versus 57.11\\%) tests a schedule effect, not repeated collection by improving students; its paired difference is not significant.",
+    "after": "The primary 50.44\\% versus 53.11\\% comparison (secondary native rates: 54.44\\% versus 57.11\\%) evaluates the update schedule on the fixed pool; the paired interval includes zero.",
+    "zh_before": "主要的 50.44% 与 53.11% 比较（次要原生率 54.44% 与 57.11%）检验日程效应，而非不断改进的学生重复采集；配对差异不显著。",
+    "zh_after": "主要的 50.44% 与 53.11% 比较（次要原生率 54.44% 与 57.11%）评估固定轨迹池上的更新日程；配对区间包含零。",
+    "issue": "用户最新文风要求"
+  },
+  {
+    "file": "sections/experiments.tex",
+    "title": "案例直接描述观察",
+    "before": "The same layout fails at round 3, so the example documents a local recovery rather than a monotonic improvement.",
+    "after": "The round-3 program fails on the same layout, giving a subsequent regression alongside the round-2 recovery.",
+    "zh_before": "同一布局在第 3 轮失败，因此该案例记录的是局部恢复，而不是单调改进。",
+    "zh_after": "第 3 轮程序在同一布局失败，呈现了第 2 轮恢复之后的回退。",
+    "issue": "用户最新文风要求"
+  },
+  {
+    "file": "sections/experiments.tex",
+    "title": "真机段删除重复归因辩解",
+    "before": "We report these as feasibility evidence rather than separate causal demonstrations of data and harness effects.",
+    "after": "These paired results characterize physical feasibility.",
+    "zh_before": "这些结果报告为可行性证据，而非数据与执行器效应的独立因果证明。",
+    "zh_after": "这些配对结果描述了真机可行性。",
+    "issue": "用户最新文风要求"
+  },
+  {
+    "file": "sections/abstract.tex",
+    "title": "摘要正面定义指标",
+    "before": "The primary metric requires independent spatial, temporal, stability, and workspace checks, rather than the native endpoint flag alone.",
+    "after": "The primary metric combines the native endpoint with independent spatial, temporal, stability, and workspace checks.",
+    "zh_before": "主要指标要求独立的空间、时序、稳定性与工作空间检查，而不是只依据原生终态标志。",
+    "zh_after": "主要指标结合原生终态与独立的空间、时序、稳定性和工作空间检查。",
+    "issue": "用户最新文风要求"
+  }
+]

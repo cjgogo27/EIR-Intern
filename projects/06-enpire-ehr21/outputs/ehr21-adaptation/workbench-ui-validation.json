@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-20",
+  "robot": "ehr21g_half",
+  "mode": "simulation",
+  "unit_tests_passed": 18,
+  "browser": {
+    "desktop": [
+      1440,
+      1000
+    ],
+    "mobile": [
+      390,
+      844
+    ],
+    "page_errors": [],
+    "horizontal_overflow": false,
+    "task_edit_saved": true,
+    "tcp_saved_after_reload": true,
+    "history_navigation": true,
+    "api_namespace_isolation": true,
+    "production_readonly_check": true
+  },
+  "data_root": "outputs/ehr21-adaptation/console",
+  "api_prefix": "/api/ehr21/console",
+  "piper_session_credentials_shared": false,
+  "limitations": [
+    "No virtual RGB-D frames, no verified optical transforms or D2C output.",
+    "Intrinsics are editable ideal pinhole approximations from nominal official FOV, not device calibration.",
+    "Full robot task execution and cuRoboV2 planning adapter remain pending."
+  ],
+  "shared_ui_sources": {
+    "index.html": "07ebec136cd688bd540456effecc3333fc57615210c33a8b703fde39fd87bec7",
+    "style.css": "35b834b6a0ed2b831e28114639ba5fb2619c253631306c3014c7bd15a8a03400",
+    "branding.css": "2e4215f122ac16e41584cc6307a5573cd35a1813f5c253e13e6ad97662648ef9",
+    "tasks.js": "ac3099e4d10e778b5cd084215cb337b033b3fdc27c9581411c942c2a88efdabe",
+    "agent.js": "243ec915f128ed9baafb94c86dd9282683698ca2308f977795b5bdafccab716f"
+  }
+}

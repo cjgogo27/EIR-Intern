@@ -1,0 +1,30 @@
+\begin{revision}
+\section{Implementation and Comparison Details}
+\subsection{Attribution and matched-data export}
+Each accepted assistant output is bound to its generating checkpoint and exact prior image/text/return sequence. Executor advice enters the subsequent context. If the student emits \texttt{grasp(red cube)} and the executor substitutes a reference, the target remains the emitted call and the executed reference is logged separately. The export checks input completeness, target integrity and source ancestry before computing $A$.
+
+Both collection sources use the same $V\wedge A$ gate. Export assigns root-episode/branch IDs, splits by root ancestry, and collapses exact input--target duplicates. Seeded within-task selection fills the fixed quota vector; all stages and optimization seeds use the same selected pool. The selection manifest records each retained source and exclusion reason. This controls record count and task mixture while preserving differences in the experience induced by each harness.
+
+\subsection{Execution and search accounting}
+For each model turn, the ledger links the emitted call to executed native-call IDs, low-level commands, additional images, actual returns, continuation decisions, waits in steps/seconds, tokens and wall time. Each continuation consumes a native-call slot; low-level waypoints and settling consume elapsed time and are counted separately.
+
+One search family has $6\times4=24$ proposal slots and at most $24\times12=288$ candidate development executions. The ledger separately counts the initial incumbent, matched reruns, 60-scene selection evaluations, generator inference and infrastructure attempts. Invalid and duplicate proposals retain their slots. Source hashes bind the selected implementation to its per-round acceptance ledger.
+
+The main student configurations plus the one-stage snapshot reserve 3,150 executions; the teacher adds 450. Five new ablations add 2,250 main-suite attempts, with identical Full and No-RFT/Tools configurations reused. Four OOD splits across four conditions reserve 1,920 attempts; five new ablations on composition and length add 1,200. Further training seeds, collection, search, retries and physical experiments have separate budgets. These design counts organize the end-to-end compute ledger.
+
+\subsection{Initial SFT configuration}
+The inspected run uses \texttt{Qwen/Qwen3.5-4B}, with the pinned snapshot specified in the generator section, and ms-swift 4.2.1. Full language-side tuning freezes the visual encoder and merger. Training uses three epochs, learning rate $10^{-5}$, AdamW (weight decay 0.01; $\beta_1=0.9$, $\beta_2=0.95$), cosine decay, 5\% warm-up, effective batch 32, maximum length 32,768 and seed 42. Checkpoint 99 follows 99 optimizer updates. Logged mean training loss is 0.3149 and runtime is 9,446.11 seconds. The 1,041 source records comprise 667 base and 374 branched records. A source-hashed configuration extract accompanies the package.
+
+\subsection{Case provenance}
+The main-paper shell-game evidence figure uses scene 892001, historical round 2. Its matched-command record binds the exact emitted tool name and arguments to the nearest surrounding image-bearing messages. Four-slot case montages use representative observation indices. Historical \texttt{Full\_s2} and \texttt{NoReason\_s2} name fixed-student search configurations; the main Full condition uses the RFT student. Source files preserve these identities and the recorded training-eligibility field.
+
+\subsection{Nearest methodological comparisons}
+\begin{center}\footnotesize
+\begin{tabular}{@{}p{.25\linewidth}p{.68\linewidth}@{}}
+\toprule Work & Adaptation target and TERM comparison\\\midrule
+WHALE~\cite{whale2026} & Alternates online rejection-sampling weight updates and harness search in reasoning domains. TERM couples manipulation traces to a fixed-pool update and original-harness restoration.\\
+EmbodiedRSI~\cite{embodiedrsi2026} & Selects informative physical experiments among code/skill hypotheses with retained memory. TERM's recursive/restart control varies inherited code and history jointly.\\
+RoboACE~\cite{roboace2026} & Co-evolves curriculum and execution harnesses around frozen foundation models. TERM fixes the source-task schedule and updates the student.\\
+SEAR~\cite{sear2026} & Studies retained code/skills and adaptation modes with budget and exposure controls. TERM focuses on execution-to-supervision attribution and equal-data comparison.\\\bottomrule
+\end{tabular}\end{center}
+\end{revision}

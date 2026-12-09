@@ -1,0 +1,308 @@
+EICaP / EHR21G initial simulation adaptation
+Date: 2026-11-20 (Asia/Shanghai)
+User-facing name: 天行者二号 (EHR21G Half Gripper)
+
+IMPLEMENTED
+- Unified entry / with distinct /simulation/ and /real/ pages.
+- Both pages offer Piper and 天行者二号. Unsupported combinations are visibly
+  unavailable and have no start endpoint.
+- /real/piper/ reuses the original Piper workbench. Online observation support
+  is available, initially disconnected. Opening the page never connects devices.
+  The original station, calibration, motion authorization and emergency handling
+  remain in force. No physical robot was accessed during validation.
+- /simulation/ehr21/ presents profile resources and live 21-dimensional feedback.
+- Simulation start/stop is owned by a separate process manager. Its launch fixes
+  hardware:=false and robot_variant:=ehr_half_gripper, with ROS_LOCALHOST_ONLY=1
+  and default ROS_DOMAIN_ID=87 (override via EICAP_SIM_DOMAIN_ID).
+- The bridge is a JointState subscriber only; it publishes no control commands.
+  It uses ROS system Python separately from the Python 3.11 workbench.
+- Process ownership uses a lock, and stop signals target only the owned launch.
+  Lost/partial/stale feedback is not shown as a connected robot.
+- The workbench can stop/start the native simulation; native MuJoCo provides the
+  graphical view. Embedding that rendered view in the browser is NOT implemented.
+
+RESOURCE AUDIT
+Already present: visual and control URDFs, MuJoCo XML, 63 resolved mesh files,
+joint limits, 17 core joints plus two gripper and two neck slots, the matching
+21-slot Motion Stream layout, simulation controller config, WBC parameters,
+identity/namespace and gripper model mapping. Profile source:
+ENPIRE_ehr_21/ws_ehr_share/install/prime_collected2/share/prime_collected2/config/robots/ehr_half_gripper.yaml
+
+Current web integration is feedback-only, not trajectory/task execution. The
+robot starts in the vendor Still/damping mode; gravity settling is not an
+intentional test trajectory. URDF limit excursions in feedback, the existing
+feedback-error injection, missing joystick and realtime-permission warnings
+remain visible/unchanged. This result does not validate tracking or collision
+avoidance. The original Piper six-joint IK/planning code is not used for EHR21G.
+
+VALIDATION
+- All 63 URDF/MuJoCo mesh references exist; joint map equals Motion Stream order.
+- Five unit tests cover fresh feedback, stale/future feedback, missing joints,
+  stopped/foreign sources, invalid numeric data, missing and malformed files.
+- Default create_app root behavior is preserved; composed application has one
+  root route and separate simulation, real and robot-specific pages.
+- Browser tested both mode pages and all four robot selections.
+- Browser Start launched MuJoCo; 21 named joints arrived from the sole
+  /ehr21g_half_test/main_controller JointState publisher (BEST_EFFORT QoS).
+- Browser Stop completed, feedback marked disconnected, no owned ROS/controller
+  process remained. Earlier whole-program shutdown was also tested cleanly.
+- Unsupported robot starts return 404; cross-origin writes return 403.
+- Piper page loads disconnected with explicit online connection available.
+- verification.json records final HTTP checks. selector.jpg records the UI.
+
+START
+From the project directory, or with an absolute script path:
+  bash tools/start_workbench.sh
+Then open http://127.0.0.1:18734 and choose environment then robot.
+The script starts the selector only, not models or simulation automatically.
+To start the existing local vision stack as well:
+  bash outputs/deployment-ubuntu22/start-runtime.sh
+That script now opens the same selector with SAM3 and Qwen.
+Do not run both workbench startup commands at once (same port).
+A simulation convenience shortcut is retained:
+  bash tools/start_ehr21_adaptation.sh
+The shortcut also starts the EHR21 simulation explicitly.
+
+CURRENT DELIVERY STATE
+Workbench kept running in tmux session eicap-workbench. Simulation is stopped
+following the browser stop test; all physical devices remain disconnected.
+To stop this delivery's web server: tmux send-keys -t eicap-workbench C-c
+In an ordinary foreground launch, Ctrl+C stops the server and its owned simulator.
+
+FILES USEFUL FOR THE NEXT ADAPTATION STAGE
+1. Controller ROS integration guide or minimal working example covering state
+   transitions (Still/Ready/Stand), MotionState delivery to motion_stream,
+   streaming frequency, timestamps/masks, completion/feedback and cancellation.
+   Existing .msg definitions, planner headers and example offline CSVs are
+   present, but a complete executable upper-level command example was not found.
+   If documentation is unavailable, the matching prime_collected2 controller/
+   subscription/state-machine source would resolve the contract. A full robot
+   CAD export or another copy of meshes is not needed.
+2. Left/right grasp TCP definitions relative to l_arm_l7 and r_arm_l7, including
+   translation, rotation convention, and the intended gripper opening semantics.
+   Current profiles name arm end frames; a grasp-center TCP is not established.
+3. Later: desired virtual RGB-D camera poses/intrinsics and target task objects.
+   No named MuJoCo camera was found in the shipped robot XML. These belong to
+   the later perception/scene phase, not this initial feedback adaptation.
+
+NEXT SEQUENCE
+Verify controller state/command semantics in isolated simulation; add bounded
+single-arm/dual-arm/gripper trajectory tests and stop/reset; adapt planning and
+TCP geometry; expose virtual camera observations; only then design task scenes.
+Task records and acceptance remain separate for simulation and physical robots;
+no simulation task execution records are created in this first-stage adapter.
+
+
+FOLLOW-UP: MOTION STREAM ADAPTER FROM SUPPLIED PDF GUIDES
+Date: 2026-11-20, Asia/Shanghai.
+Sources: the user-supplied Half operation guide (version 2.0, 2026-11-13)
+and MotionStream interface PDF (last update 2026-09-17). SHA256 digests are in
+motion-validation.json. The installed EHR21G profile overrides generic AIQ11
+23/44-slot examples; no truncation, padding or SDK-order inference is used.
+No credentials from the supplied guides were copied into code or these notes.
+
+Implemented the simulation-only mode service contract (QUERY=0, STILL=1,
+READY=2, STAND_JOF=10), validating result, actual mode and fb_msg. READY must
+complete sufficiently for the controller to accept STAND_JOF; a rejected mode
+request is surfaced instead of retried blindly. Native mode 10 reports
+STAND_QP in fb_msg; protocol mode remains 10. Physical robot endpoints are not
+extended by this change. Existing separate simulation and real pages remain.
+
+Added reliable KeepLast(10) MotionState feedback/input and best-effort execution
+status subscriptions. Actual feedback must be TYPE_FEEDBACK=254, with six
+21-slot arrays. Masked-out values are omitted, not filled with zero. Named
+model JointState feedback remains distinct from stream feedback: gripper
+stream slots 17/18 are normalized opening (0 closed, 1 open), not URDF radians.
+
+Added an owner-bound local Unix socket control bridge. HTTP commands go only
+to the simulator process created by this workbench. It publishes REALTIME=1
+frames only, with timestamp_ns=0 as allowed by the supplied interface guide,
+complete arrays, exactly one position mask and no torque/velocity ownership.
+It rejects foreign publishers, stale feedback, unsupported joints, malformed
+requests, invalid dimensions and excess probe amplitudes. There is no raw-frame
+HTTP input and no feedback-to-command replay path.
+
+Commissioning probes use smooth out-and-back positions, target 50 Hz, 4..20 s
+roundtrip duration, then a 1 s hold and acknowledged STOP. Arm probes are limited
+to 1 degree; grippers to 0.05 normalized opening. START must succeed before any
+frame. Pause freezes publication and elapsed time; Resume continues the owned
+session. Stale feedback/publisher gaps stop the stream. Explicit Stop disables
+local publishing first, calls CMD_STOP, and falls back to STILL on service
+failure. Native process shutdown still terminates only the owned simulation.
+
+Validation used the real packaged controller with hardware:=false and local
+ROS Domain 87, not a controller mock. READY -> STAND_JOF worked. A left elbow
+1 degree / 6 s roundtrip sent 321 frames, STOP acknowledged. Actual angular
+range was about 0.796 degrees; final return error was about -0.365 degrees.
+These are measured controller tracking limitations, not proof of precise
+trajectory execution. No gains, collision policy or feedback error injection
+configuration was changed to conceal them.
+
+A left gripper +0.03 opening roundtrip completed (actual range approximately
+0.4981..0.5271); Pause kept frame count unchanged and Resume worked. A separate
+right elbow low-amplitude session was stopped explicitly; frame count remained
+unchanged after STOP. Repeated sessions use unique IDs. Execution status is
+recorded separately; controller status can carry an empty session_id and is
+not relabelled as proof of a matched successful task. Ten unit tests passed,
+including mask validity, ordered layout, bounded endpoints, exact command
+ownership, stale/missing feedback and normalized gripper semantics. Live
+negative HTTP checks confirmed no extra motion frames were sent.
+
+Browser automation was unavailable: both inventory and localhost navigation
+timed out. New page JavaScript passed Node syntax checks and routes returned
+HTTP 200; visual/click QA of the new controls is not claimed. Older selector
+screenshots predate these motion controls. Validation ended in STILL and then
+clean simulation shutdown. The web selector remains running; devices remain
+disconnected. No full grasp/place or task-scene test was performed.
+
+Usage: open /simulation/, select 天行者二号 and start simulation, open its
+workbench, then READY -> STAND_JOF -> select a joint -> bounded roundtrip probe.
+Pause/Resume/Stop control the motion stream; the selector's Stop Simulation
+terminates the owned simulator. The existing startup command remains:
+  bash tools/start_workbench.sh
+No additional Python/system package installation was required.
+
+Still missing from BOTH supplied documents: left/right grasp TCP offsets and
+orientations relative to l_arm_l7/r_arm_l7. Do not infer these from the flange
+names. Cartesian grasping, general trajectory planning, virtual camera setup
+and task scene design remain later phases. The docs and packaged messages are
+now enough for bounded joint/normalized-gripper simulation commissioning; no
+additional controller source is required for this implemented scope.
+
+Browser recovery and live UI validation - 2026-11-20
+--------------------------------------------------
+Recovered automation by selecting the in-app browser separately, listing tabs,
+binding the existing localhost tab, and explicitly reloading the workbench.
+Earlier inventory/create-tab attempts timed out during automation setup.
+The web service remained available. Desktop logs contain DOM.getFrameOwner
+errors (frame ID not found), including during successful current operations;
+these errors do not establish the root cause of earlier connection timeouts.
+Older executor disconnect/auth-expiry records are not time-correlated evidence
+for these browser failures. This is a verified session recovery, not a claim
+of a permanent browser-runtime fix. No browser security setting was changed,
+and no dependencies needed installation.
+
+Actual browser button checks passed: start simulation and open workbench;
+query mode; STILL -> READY -> STAND_JOF; select joint and change duration;
+start probe; pause; resume; explicit stop; automatic STOP; return STILL;
+stop simulation. The user paused concurrent manual operation before the
+controlled motion checks. One earlier Stand click encountered a disabled
+button because another operation had already changed the mode; this was a
+selector/action timeout, distinct from the earlier initialization timeout.
+
+Arm session eicap-sim-f05a4ad71181407b: paused at 185 frames, unchanged
+across observations; resumed to 381 frames; explicit STOP confirmed at 403
+frames and the count remained unchanged after reload. Gripper selector
+correctly changed units to normalized opening and default delta to 0.03.
+Final gripper session eicap-sim-fc8af9df8b3145a8: +0.03 opening / 6 s,
+321 frames, automatic STOP acknowledged; measured range 0.497079..0.526061.
+These checks establish UI/control wiring, not precise trajectory tracking.
+
+Fixed a misleading controller-mode label discovered during pause testing.
+The bridge intentionally defers mode queries while a motion job is active;
+a mode record older than 5 s no longer falsely displays disconnected when
+joint feedback is fresh. It now labels the last queried mode and explains
+that querying is deferred. Mode button freshness guards remain unchanged.
+Reloaded the page and verified the corrected text with a paused gripper job.
+Browser console returned no warnings/errors. Shell node syntax-check was not
+available (node absent from shell PATH); actual browser execution was verified.
+
+Final status: owned_process_running=false, exit_code=0, feedback disconnected,
+last controller mode STILL, hardware_accessed=false. Web workbench stays up.
+Artifacts: browser-motion-check.jpg, browser-paused-check.jpg,
+browser-stopped-check.jpg, browser-final-state.json.
+
+
+Task scene configuration and supplied description selection - 2026-11-20
+----------------------------------------------------------------------
+User confirmed: right-arm pick and place of the yellow cube into the white
+plate; table 1.20 m left/right by 0.60 m forward/back, top 0.74 m above ground.
+Base origin is 0.34 m from the near long edge, so table center is 0.64 m forward.
+Plate radius 0.10 m, interior depth 0.05 m, centered on table. Cube side 0.05 m,
+center 0.30 m to robot right of plate; robot-right is the stated configuration
+convention. Cube center world position is (0.64, -0.30, 0.765) m.
+The vendor model initial base height is 0.588729 m; world heights are not base
+frame heights. Recompute live frame transforms before any task execution.
+
+Added a scene/TCP form, centimeter inputs, overhead diagram, JSON export and
+persistent validated parameters in task-setup.json. Left and right TCP offsets
+are independently editable, initially (0, 0, +0.19) m in l_hand_l0/r_hand_l0,
+with inherited hand-frame orientation. Full parent transforms are derived from
+the URDF, preserving its right-hand offset. User-defined TCPs are not calibrated.
+Task instruction and acceptance criteria are English; acceptance is manual.
+The form is configuration only: no MuJoCo scene loading, planning or task motion
+was introduced. Existing bounded probes are unchanged.
+
+Inspected user-supplied ehr_description at clean master commit
+b58267ba718a5ae12a1fdd2e5811ce2dc274b7ad; no files inside that repository changed.
+Selected EHR21G Half Gripper only. Full and Pin URDF, default and precise XML
+have matching non-inertial structure against their installed counterparts;
+updated mass/COM/inertia must not be mistaken for identical dynamics.
+All mesh references in those four files resolve. Source hashes and selections
+are in model-resource-audit.json and source_provenance.yaml.
+The workbench now selects the supplied full URDF for TCP geometry when present.
+Its default XML is a future controller candidate, not a live replacement.
+The precise XML has zero actuators, two gripper constraints and environment-only
+contacts, and cannot replace the default XML's 21 actuators and six constraints.
+Neither XML defines a rendering camera. Camera housing geometry is available.
+
+Validation: 16 local adapter/configuration tests and 3 supplied model baseline
+tests passed. Both page scripts passed JavaScript syntax validation. Browser
+preview timed out, so visual/click verification is not claimed. An isolated
+preview server was stopped after the check. The existing workbench/simulator
+were not restarted: its backend must restart before new setup routes are live.
+The scene and editable TCP are not yet applied to the running simulator, and no
+grasp/place execution was attempted. task-setup-resolved.json is a snapshot;
+the configuration API recomputes transforms from the current saved parameters.
+
+
+Explicit cuRoboV2 selection - 2026-11-20
+--------------------------------------
+The user requested cuRoboV2 for EHR21G workbench control. The installed
+nvidia-curobo 0.8.0 is already cuRoboV2 (official v0.8.0 release), using
+curobo.motion_planner.MotionPlanner and MotionPlannerCfg. No dependency
+replacement is necessary. EHR21 task configuration now explicitly fixes
+planning_backend=curobo_v2; profile and task APIs report selected/installed
+versions, with planning_ready=false until the robot-specific adapter exists.
+The workbench displays this distinction. Bounded probes still do not use a
+planner. Existing robot planners and active simulation are unchanged.
+Seventeen EHR21 configuration/protocol tests passed.
+
+
+Piper-style EHR21 simulation workbench - 2026-11-20
+-------------------------------------------------
+Reused Piper's sidebar, layout, branding CSS, task forms and model-profile UI.
+EHR21 uses /api/ehr21/console and outputs/ehr21-adaptation/console for tasks,
+model settings, camera configuration and check archives. Scene/TCP parameters
+remain in the existing EHR21 task-setup.json. No Piper data is imported.
+The EHR21 profile store does not read Piper's session-key registry. Model keys
+remain environment-supplied; EHR21 session-key entry is visibly unavailable.
+No physical-device, camera calibration, FK or trajectory endpoints are reused.
+Unsupported virtual-camera/task execution features retain their UI locations
+with explicit unavailable status. Existing EHR21 mode/probe APIs remain wired.
+
+Registered user-confirmed model mounting frames for head Gemini336L and both
+Gemini305 wrist cameras. They are NOT optical frames. Nominal specifications:
+336L depth 90 x 65 degrees, RGB 94 x 68 degrees; 305 depth 88 x 65 degrees,
+RGB 94 x 68 degrees. Ideal 1280 x 800 simulation K matrices are derived via
+f = image_extent / (2 tan(FOV/2)), principal point at (639.5, 399.5). These
+are approximate pinhole simulations, not factory calibration; zero distortion
+is a simulation assumption. Mount-to-optical and depth-to-color transforms
+remain null. No real camera was connected.
+Sources: https://www.orbbec.com/products/stereo-vision-camera/gemini-336l/
+https://www.orbbec.com/gemini-305/
+https://orbbec.github.io/pyorbbecsdk/source/5_Application_Guide/ApplicationGuide.html
+SDK reference: StreamProfile.get_intrinsic(), get_distortion(), and
+depth_profile.get_extrinsic_to(color_profile); AlignFilter targets COLOR_STREAM.
+D2C page explains these requirements and the same-viewpoint simulation option;
+no alignment implementation or output-frame verification is claimed.
+
+18 tests passed including task revision conflicts, invalid camera inputs,
+independent data storage, credential registry isolation and unavailable task
+execution. Headless Chrome verified actual layout, task editing, TCP save/reload,
+navigation and archives. Mobile had no horizontal overflow. All observed API
+requests belonged to EHR21 namespaces; no browser page errors occurred.
+Original CUA bridge timed out; a separate headless browser performed UI checks.
+Production server was restarted only after confirming simulation stopped,
+Piper offline and no tasks running. No robot or simulation was auto-started.
+Screenshots and workbench-ui-validation.json record the delivered UI.

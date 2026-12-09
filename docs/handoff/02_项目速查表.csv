@@ -1,0 +1,7 @@
+项目,一句话状态,关键代码/文件,入口命令或页面,当前阻塞,接手第一步
+Piper GPT（Guava × PiPER）,仿真工具层跑通/任务层0成功；真机链路通/43回合0成功,03_代码与文档/01_PiperGPT_Guava/,bash tools/start_panel（服务器）或 python server.py --port 18733,顶视相机被碰13°导致标定失效,重做6步标定并验收6个ROI z偏差<5mm
+Astra 蒸馏（数据+ckpt）,1041条蒸馏数据+Qwen3.5-4B全参SFT完成99步；仿真7.33%→30.44%,03_代码与文档/02_Astra蒸馏/；服务器 /home/ehr123/models/checkpoint-99,python model_server.py（端口18900）,137 vs 150 口径冲突；权重只在真机,备份ckpt-99到NAS并做sha256
+Harness 自进化（RSI/TERM）,两条线跑完，负结果为主；论文只收执行→监督边界,03_Harness自进化/,远端 /data2/cjtest_method/rsi_loop,代码依赖远端LIBERO/OFT环境,rsi_VALIDATION.md + pair_stats.py 先量null
+灵巧手 DexH13,驱动/游戏/控制台/VR/录制/力控/触觉全部可用,03_代码与文档/04_灵巧手DexH13/code/DexFingerGuessing,python3 web/app.py（8000或8443）,串口单占用；四指无小指,跑 check_env.py 再走 l1..l6
+VR PICOFinger,PICO/Quest手部追踪经WebXR驱动DexH13，实测通过,03_代码与文档/05_VR_PICOFinger/code/PICOFinger,python3 xr_server.py（8443，需HTTPS）,WebXR必须安全上下文；wss证书,先用扳机模式验证链路
+半身人形 Enpire（EHR21G）,EICaP工作台+Piper真机栈+EHR21仿真适配完成；EHR21只到低幅探针,03_代码与文档/06_Enpire半身人形/；服务器 /home/ubuntu/ENPIRE-transfer/ENPIRE_NEW,bash tools/start_workbench.sh（18734）,CAN can0 DOWN；缺左右抓取TCP,起工作台确认四页200，再接CAN

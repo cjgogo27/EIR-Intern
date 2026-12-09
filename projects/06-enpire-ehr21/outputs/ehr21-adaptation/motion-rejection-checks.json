@@ -1,0 +1,40 @@
+[
+  {
+    "request": {
+      "action": "probe",
+      "joint": "l_arm_4",
+      "delta": 0.1
+    },
+    "status": 409
+  },
+  {
+    "request": {
+      "action": "probe",
+      "joint": "torso_1",
+      "delta": 0.01
+    },
+    "status": 409
+  },
+  {
+    "request": {
+      "action": "probe",
+      "joint": "l_arm_4",
+      "delta": 0.01,
+      "frame_type": 254
+    },
+    "status": 422
+  },
+  {
+    "request": {
+      "action": "ready",
+      "robot": "real"
+    },
+    "status": 422
+  },
+  {
+    "request": {
+      "action": "arbitrary"
+    },
+    "status": 422
+  }
+]

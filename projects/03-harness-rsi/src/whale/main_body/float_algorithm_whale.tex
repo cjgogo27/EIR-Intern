@@ -1,0 +1,25 @@
+\begin{algorithm}[!ht]
+\caption{\method{} with RSFT and MH}
+\label{alg:alternating-rsft-mh}
+\small
+\begin{algorithmic}[1]
+\REQUIRE $(\theta_0,h_0)$; datasets $\mathcal{D}_{\mathrm{weight}}$, $\mathcal{D}_{\mathrm{harness}}$; fixed binary verifier $R$; budgets $E$, $I$, $M$
+\FOR{$k=0,1,\ldots$}
+    \STATE $\theta\leftarrow\theta_k$
+    \FOR{each prompt batch $\mathcal{B}_s$ in $\mathcal{D}_{\mathrm{weight}}^{[kE:(k+1)E)}$}
+        \STATE $\theta_{\mathrm{old}}\leftarrow\theta$
+        \STATE collect $\mathcal{S}_s^+$ under $(\theta_{\mathrm{old}},h_k)$
+        \STATE ascend $\widehat{J}_{\mathrm{weight}}(\theta;\theta_{\mathrm{old}},h_k)$ over minibatches of $\mathcal{S}_s^+$ (Eq.~\ref{eq:rsft})
+    \ENDFOR
+    \STATE $\theta_{k+1}\leftarrow\theta$;\quad $h^{\mathrm{init}}\leftarrow h_k$;\quad $\mathcal{A}_0\leftarrow\{h^{\mathrm{init}}\}$;\quad $\mathcal{E}_0\leftarrow\{e_{h^{\mathrm{init}}}\}$
+    \FOR{$j=0,\ldots,I-1$}
+        \STATE $\mathcal{C}_j\leftarrow\operatorname{Propose}(\mathcal{A}_j,\mathcal{E}_j;M)$
+        \STATE evaluate $\widehat{J}_{\mathrm{harness}}(\theta_{k+1},h)$ for each $h\in\mathcal{C}_j$ (Eq.~\ref{eq:mh-score}), yielding artifacts $e_h$
+        \STATE $\mathcal{A}_{j+1}\leftarrow\mathcal{A}_j\cup\mathcal{C}_j$;\quad $\mathcal{E}_{j+1}\leftarrow\mathcal{E}_j\cup\{e_h : h\in\mathcal{C}_j\}$
+        \STATE $h^{\mathrm{accept}}\leftarrow\underset{h\in\mathcal{A}_{j+1}}{\arg\max}\ \widehat{J}_{\mathrm{harness}}(\theta_{k+1},h)$
+    \ENDFOR
+    \STATE $h_{k+1}\leftarrow h^{\mathrm{accept}}$
+\ENDFOR
+\RETURN the pair $(\theta_k,h_k)$ with the best accuracy on $\mathcal{D}_{\mathrm{test}}$
+\end{algorithmic}
+\end{algorithm}

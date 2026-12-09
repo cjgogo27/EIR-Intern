@@ -1,0 +1,71 @@
+{
+  "date": "2026-11-14",
+  "source": "User-pasted per-task results and explicit clarification to use 150/450",
+  "tasks": [
+    "Pick up carrot",
+    "Tomato near potato",
+    "Lemon in bin",
+    "Push pot",
+    "Reverse cube stack",
+    "Reverse apple/juice order",
+    "Bin and tray",
+    "Set table",
+    "Can in bin",
+    "Apple/juice order",
+    "Remove cube from tray",
+    "Push basket",
+    "Close drawer",
+    "Shell game",
+    "Red objects in basket"
+  ],
+  "base_successes": [
+    0,
+    0,
+    0,
+    4,
+    0,
+    23,
+    0,
+    0,
+    0,
+    0,
+    0,
+    5,
+    0,
+    1,
+    0
+  ],
+  "sft_successes": [
+    3,
+    6,
+    1,
+    18,
+    1,
+    19,
+    0,
+    0,
+    14,
+    17,
+    3,
+    28,
+    4,
+    14,
+    22
+  ],
+  "attempts_each": 30,
+  "base_total": 33,
+  "sft_total": 150,
+  "superseded_pasted_total": 137,
+  "differences_from_archived137": {
+    "Tomato near potato": {
+      "archived": 5,
+      "user": 6
+    },
+    "Apple/juice order": {
+      "archived": 5,
+      "user": 17
+    }
+  },
+  "teacher_approx_pct": 69,
+  "full_ideal_approx_pct": 57
+}

@@ -1,0 +1,28 @@
+\begin{table}[t]
+\centering
+\caption{Piper task success before and after distillation, using the supplied per-task counts. Each model has 30 attempts per task. All-task totals are 33/450 and 150/450.}
+\label{tab:distillationfull}
+\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrr@{}}\toprule
+Task & Qwen base (\%) & SFT (\%) \\
+\midrule
+Pick up carrot & 0.00 & 10.00 \\
+Tomato near potato & 0.00 & 20.00 \\
+Lemon in bin & 0.00 & 3.33 \\
+Push pot & 13.33 & 60.00 \\
+Reverse cube stack & 0.00 & 3.33 \\
+Reverse apple/juice order & 76.67 & 63.33 \\
+Bin and tray & 0.00 & 0.00 \\
+Set table & 0.00 & 0.00 \\
+Can in bin & 0.00 & 46.67 \\
+Apple/juice order & 0.00 & 56.67 \\
+Remove cube from tray & 0.00 & 10.00 \\
+Push basket & 16.67 & 93.33 \\
+Close drawer & 0.00 & 13.33 \\
+Shell game & 3.33 & 46.67 \\
+Red objects in basket & 0.00 & 73.33 \\
+Seven source tasks & 2.86 & 48.57 \\
+\rev{Eight additional tasks} & \rev{11.25} & \rev{20.00} \\
+All 15 tasks & 7.33 & 33.33 \\
+\bottomrule\end{tabular}
+\end{table}

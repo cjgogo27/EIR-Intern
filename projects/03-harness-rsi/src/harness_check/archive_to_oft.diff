@@ -1,0 +1,146 @@
+--- run_long_ab_ARCHIVE_recon.py	2026-10-25 01:45:02.993343980 +0000
++++ /data2/cjtest_beat/oft/code/run_long_ab_oft.py	2026-10-24 11:28:55.171523848 +0000
+@@ -40,6 +40,7 @@
+ sys.path.insert(0, ROOT + "/code")
+ 
+ import vla_tools as VT
++import oft_lib as OL
+ from experiments.robot.libero.libero_utils import (
+     get_libero_dummy_action,
+     get_libero_env,
+@@ -57,7 +58,7 @@
+     set_seed_everywhere,
+ )
+ 
+-ARMS = ("base", "vote", "reanchor", "pmd")
++ARMS = ("base", "vote", "reanchor", "pmd", "gvote", "oft")
+ 
+ 
+ @dataclass
+@@ -84,6 +85,17 @@
+     ab_ep_start: int = 0
+     ab_save_videos: bool = False
+ 
++    # ---- arm C (gvote): margin-gated vote, added after arm A died (see VALIDATION_GVOTE.md) ----
++    gv_margin: float = 0.75    # mean per-dim modal frequency below which the vote is NOT used
++
++    # ---- arm D (oft): continuous L1 action-chunk policy (LoRA r=32 + chunk head) ----
++    oft_ckpt: str = ""                       # {lora, head} checkpoint written by train_oft.py
++    oft_base: str = "/data2/cjtest_beat/ckpt/openvla-7b-finetuned-libero-10"
++    oft_k: int = 8
++    oft_lora_r: int = 32
++    oft_lora_alpha: float = 32.0
++    oft_head_width: int = 2048
++
+     # ---- arm B (reanchor) controller parameters, fixed in VALIDATION_REANCHOR.md ----
+     ra_window: int = 30        # look-back window in policy steps
+     ra_ee_eps: float = 0.010   # metres of eef travel over the window below which "arm not moving"
+@@ -204,14 +216,30 @@
+     set_seed_everywhere(cfg.seed)
+     cfg.unnorm_key = cfg.task_suite_name
+ 
+-    model = get_model(cfg)
+-    if cfg.model_family == "openvla":
+-        if cfg.unnorm_key not in model.norm_stats and f"{cfg.unnorm_key}_no_noops" in model.norm_stats:
+-            cfg.unnorm_key = f"{cfg.unnorm_key}_no_noops"
+-        assert cfg.unnorm_key in model.norm_stats, f"Action un-norm key {cfg.unnorm_key} not found in VLA `norm_stats`!"
++    if cfg.ab_arm == "oft":
++        # OFT arm: continuous L1 chunk policy. It is not an HF `norm_stats` model; the LoRA+head
++        # checkpoint is applied on top of cfg.oft_base and carries the same libero_10 normalization.
++        model = None
++        _t0 = time.time()
++        oft_policy = OL.OFTPolicy(cfg.oft_base, lora_r=cfg.oft_lora_r, lora_alpha=cfg.oft_lora_alpha,
++                                  chunk=cfg.oft_k, head_width=cfg.oft_head_width, device="cuda",
++                                  enable_grad_checkpoint=False)
++        OL.load_ckpt_into(oft_policy, cfg.oft_ckpt)
++        oft_policy.set_unnorm_key(cfg.task_suite_name)
++        oft_policy.eval()
++        cfg.unnorm_key = cfg.task_suite_name
++        processor = OL.load_processor(cfg.oft_base)
++        values = None
++        print(f"OFT policy loaded from {cfg.oft_ckpt} in {time.time() - _t0:.1f}s", flush=True)
++    else:
++        model = get_model(cfg)
++        if cfg.model_family == "openvla":
++            if cfg.unnorm_key not in model.norm_stats and f"{cfg.unnorm_key}_no_noops" in model.norm_stats:
++                cfg.unnorm_key = f"{cfg.unnorm_key}_no_noops"
++            assert cfg.unnorm_key in model.norm_stats, f"Action un-norm key {cfg.unnorm_key} not found in VLA `norm_stats`!"
+ 
+-    processor = get_processor(cfg) if cfg.model_family == "openvla" else None
+-    values = VT.action_value_vector(model) if cfg.ab_arm == "pmd" else None
++        processor = get_processor(cfg) if cfg.model_family == "openvla" else None
++        values = VT.action_value_vector(model) if cfg.ab_arm == "pmd" else None
+ 
+     run_id = f"EVAL-{cfg.task_suite_name}-{cfg.model_family}-{DATE_TIME}"
+     if cfg.run_id_note is not None:
+@@ -272,6 +300,7 @@
+                 max_steps = 400
+ 
+             ra = Reanchor(cfg) if cfg.ab_arm == "reanchor" else None
++            oft_queue = []
+             ep = {"task_id": task_id, "episode_idx": episode_idx, "arm": cfg.ab_arm,
+                   "task": task_description,
+                   "k": cfg.ab_k, "temp": cfg.ab_temp,
+@@ -304,9 +333,24 @@
+                     img = get_libero_image(obs, resize_size)
+                     if cfg.ab_save_videos:
+                         replay_images.append(img)
+-                    inputs = VT.build_inputs(processor, img, task_description, center_crop=cfg.center_crop)
++                    if (cfg.ab_arm != "oft") or (len(oft_queue) == 0):
++                        inputs = VT.build_inputs(processor, img, task_description, center_crop=cfg.center_crop)
+ 
+-                    if cfg.ab_arm == "vote":
++                    if cfg.ab_arm == "oft":
++                        # one forward pass -> K continuous actions, executed open-loop
++                        if not oft_queue:
++                            pred, _h = oft_policy.predict_chunk(inputs["input_ids"], inputs["pixel_values"])
++                            for _a in oft_policy.unnormalize_action(pred):
++                                # NOTE: no gripper post-processing here. The harness applies
++                                # normalize_gripper_action + invert_gripper_action exactly once,
++                                # to every arm, after the arm branch (below). Doing it here as well
++                                # double-maps the gripper (p=1 -> env open -> re-binarised to close),
++                                # which pins the gripper shut for the whole episode.
++                                oft_queue.append(np.asarray(_a, dtype=np.float64).copy())
++                            ep["n_queries"] = ep.get("n_queries", 0) + 1
++                        action = oft_queue.pop(0)
++                        ep["n_chunk_used"] = ep.get("n_chunk_used", 0) + 1
++                    elif cfg.ab_arm == "vote":
+                         d = VT.decode(model, inputs, cfg.unnorm_key, k=cfg.ab_k,
+                                       temperature=cfg.ab_temp, do_sample=True, mask=True)
+                         mode_tok = VT.agg_vote_mode(d["tok"], tiebreak_row=0)
+@@ -319,6 +363,25 @@
+                         ep["margins"].append(float(marg.mean()))
+                         ep["changed"].append(float(np.mean(d["tok"][:, :6] != d["tok"][0, :6])))
+                         ep["grip_flip"].append(float(np.mean(d["tok"][:, 6] != d["tok"][0, 6])))
++                    elif cfg.ab_arm == "gvote":
++                        # Margin-gated vote: deliberate only where the 4 samples agree.
++                        d = VT.decode(model, inputs, cfg.unnorm_key, k=cfg.ab_k,
++                                      temperature=cfg.ab_temp, do_sample=True, mask=True)
++                        mf = np.array([np.unique(d["tok"][:, dd], return_counts=True)[1].max() / cfg.ab_k
++                                       for dd in range(d["tok"].shape[1])])
++                        margin = float(mf.mean())
++                        probs = np.stack([np.asarray(p).mean(0) for p in d["dists"]], axis=0)
++                        ent = -np.sum(np.clip(probs, 1e-12, None) * np.log(np.clip(probs, 1e-12, None)), axis=1)
++                        ep["ents"].append(float(ent.mean()))
++                        ep["margins"].append(margin)
++                        if margin >= cfg.gv_margin:
++                            mode_tok = VT.agg_vote_mode(d["tok"], tiebreak_row=0)
++                            action = VT.action_from_tokens(model, mode_tok[None, :], cfg.unnorm_key)[0]
++                            ep["gated_in"] = ep.get("gated_in", 0) + 1
++                        else:
++                            dg = VT.decode(model, inputs, cfg.unnorm_key, k=1, do_sample=False, mask=False)
++                            action = dg["acts"][0]
++                            ep["gated_out"] = ep.get("gated_out", 0) + 1
+                     elif cfg.ab_arm == "pmd":
+                         d = VT.decode(model, inputs, cfg.unnorm_key, k=1, do_sample=False, mask=False)
+                         action = VT.agg_posterior_mean(d["dists"], values)
+@@ -372,6 +435,9 @@
+                 ep["mean_changed"] = float(np.mean(ep.pop("changed"))) if ep["changed"] else None
+                 ep["mean_grip_flip"] = float(np.mean(ep.pop("grip_flip"))) if ep["grip_flip"] else None
+                 ep.pop("margins", None); ep.pop("changed", None); ep.pop("grip_flip", None)
++                if cfg.ab_arm == "gvote":
++                    gi = ep.get("gated_in", 0); go = ep.get("gated_out", 0)
++                    ep["gate_in_frac"] = float(gi / (gi + go)) if (gi + go) else None
+                 if ra is not None:
+                     ep["n_escapes"] = int(ra.escapes)
+                     ep["n_escape_steps"] = int(ra.esc_steps_done)

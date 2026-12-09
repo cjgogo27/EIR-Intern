@@ -1,0 +1,237 @@
+{
+ "champion_ckpt": "/data2/cjtest_beat/oft/ckpt/step_25000.pt",
+ "candidates": {
+  "champ25k": {
+   "family": "champion",
+   "parent": null,
+   "desc": "delivered OFT champion: LoRA r=32 + K=8 continuous L1 head, step 25,000 (382/500 = 76.4%)",
+   "ckpt": "/data2/cjtest_beat/rsi/ckpt/champ_step25000.pt",
+   "oft_k": 8,
+   "head_width": 2048,
+   "head_depth": 2,
+   "args": {},
+   "ref_glob_pilot": "/data2/cjtest_beat/rsi/logs/diag_champ25k_arch__t*.jsonl",
+   "ref_glob_smoke": "/data2/cjtest_beat/rsi/logs/diag_champ25k_arch__t*.jsonl"
+  },
+  "ENVCHK": {
+   "family": "champion",
+   "parent": "champ25k",
+   "desc": "ENVIRONMENT FINGERPRINT: the champion with mutation-free flags, run through the substituted repo tree (/data2/cjtest_beat2/repos/openvla_oft + /data2/cjtest_method/baselines/repos/LIBERO) after the original /data2/cjtest_beat/repos was deleted by another tenant at ~03:05Z. Its per-episode outcome pattern on the witness grid must match diag_champ25k for the substitution to be admissible.",
+   "ckpt": "/data2/cjtest_beat/rsi/ckpt/champ_step25000.pt",
+   "oft_k": 8,
+   "head_width": 2048,
+   "head_depth": 2,
+   "args": {},
+   "ref_glob_witness": "/data2/cjtest_beat/rsi/logs/diag_champ25k__t*.jsonl"
+  },
+  "H00_exec1": {
+   "family": "harness",
+   "parent": "champ25k",
+   "use": "champ25k",
+   "desc": "POWER WITNESS (not a promotion candidate): re-plan every step, K=1 behaviour. The delivered K=1 ablation measured -28 pp, so this candidate proves the pilot can detect a large effect; it is the yardstick for 'the pilot is not blind, it is only under-powered for small effects'.",
+   "args": {
+    "oft_exec_k": 1
+   }
+  },
+  "H01_exec2": {
+   "family": "harness",
+   "parent": "champ25k",
+   "use": "champ25k",
+   "desc": "re-plan interval: execute 2 of the 8 predicted actions, then re-query",
+   "args": {
+    "oft_exec_k": 2
+   }
+  },
+  "H02_exec4": {
+   "family": "harness",
+   "parent": "champ25k",
+   "use": "champ25k",
+   "desc": "re-plan interval: execute 4 of 8, then re-query",
+   "args": {
+    "oft_exec_k": 4
+   }
+  },
+  "H03_exec6": {
+   "family": "harness",
+   "parent": "champ25k",
+   "use": "champ25k",
+   "desc": "re-plan interval: execute 6 of 8, then re-query",
+   "args": {
+    "oft_exec_k": 6
+   }
+  },
+  "H04_wait0": {
+   "family": "harness",
+   "parent": "champ25k",
+   "use": "champ25k",
+   "desc": "wait-steps before acting: 0 (delivered is 10)",
+   "args": {
+    "num_steps_wait": 0
+   }
+  },
+  "H05_wait5": {
+   "family": "harness",
+   "parent": "champ25k",
+   "use": "champ25k",
+   "desc": "wait-steps before acting: 5",
+   "args": {
+    "num_steps_wait": 5
+   }
+  },
+  "H06_wait20": {
+   "family": "harness",
+   "parent": "champ25k",
+   "use": "champ25k",
+   "desc": "wait-steps before acting: 20",
+   "args": {
+    "num_steps_wait": 20
+   }
+  },
+  "H07_crop100": {
+   "family": "harness",
+   "parent": "champ25k",
+   "use": "champ25k",
+   "desc": "center-crop ratio 1.00 (no crop; delivered is 0.90)",
+   "args": {
+    "oft_crop": 1.0
+   }
+  },
+  "H08_crop95": {
+   "family": "harness",
+   "parent": "champ25k",
+   "use": "champ25k",
+   "desc": "center-crop ratio 0.95",
+   "args": {
+    "oft_crop": 0.95
+   }
+  },
+  "H09_crop85": {
+   "family": "harness",
+   "parent": "champ25k",
+   "use": "champ25k",
+   "desc": "center-crop ratio 0.85",
+   "args": {
+    "oft_crop": 0.85
+   }
+  },
+  "H10_clip10": {
+   "family": "harness",
+   "parent": "champ25k",
+   "use": "champ25k",
+   "desc": "action clipping: clamp normalised dims 0-5 to +-1.0 before unnormalising",
+   "args": {
+    "oft_clip": 1.0
+   }
+  },
+  "H11_reanchor": {
+   "family": "harness",
+   "parent": "champ25k",
+   "use": "champ25k",
+   "desc": "retry/re-anchor on stuck detection: progress-gated escape maneuver (arm-B controller) inside the oft arm",
+   "args": {
+    "oft_ra": true
+   }
+  },
+  "H12_prompt2": {
+   "family": "harness",
+   "parent": "champ25k",
+   "use": "champ25k",
+   "desc": "instruction formatting: drop the In:/Out: scaffold",
+   "args": {
+    "oft_prompt": 2
+   }
+  },
+  "M00_step30k": {
+   "family": "model",
+   "parent": "champ25k",
+   "desc": "SUPPLEMENTARY: the annealed 30,000-step endpoint of the delivered run (a pre-existing checkpoint, no new training). The previous phase selected 25k over 30k on states 45-49; this measures the same decision on the pilot grid, closed-loop.",
+   "ckpt": "/data2/cjtest_beat/oft/ckpt/step_30000.pt",
+   "oft_k": 8,
+   "head_width": 2048,
+   "head_depth": 2,
+   "args": {}
+  },
+  "M01_k12": {
+   "family": "model",
+   "parent": "champ25k",
+   "desc": "chunk size K=12: fresh 12-step head trained on the champion's LoRA (chunking was worth +28 pp from K=1 to K=8)",
+   "ckpt": "TBD",
+   "oft_k": 12,
+   "head_width": 2048,
+   "head_depth": 2,
+   "args": {},
+   "train": {
+    "init_lora": "/data2/cjtest_beat/oft/ckpt/step_25000.pt",
+    "resume_lora_only": true,
+    "chunk": 12,
+    "head_width": 2048,
+    "head_depth": 2,
+    "lr_lora": 0.0001,
+    "lr_head": 0.0008,
+    "lr_head_sched": "const",
+    "warmup_frac": 0.03,
+    "start_step": 25000,
+    "end_step": 31000,
+    "total_steps": 6000,
+    "max_hours": 4.0,
+    "seed": 7,
+    "workers": 6
+   }
+  },
+  "M02_augoff": {
+   "family": "model",
+   "parent": "champ25k",
+   "desc": "augmentation off: polish the champion on the exact eval transform (no RandomResizedCrop, no colour jitter)",
+   "ckpt": "/data2/cjtest_beat/rsi/ckpt/M02_augoff_step_31000.pt",
+   "oft_k": 8,
+   "head_width": 2048,
+   "head_depth": 2,
+   "args": {},
+   "train": {
+    "init_lora": "/data2/cjtest_beat/oft/ckpt/step_25000.pt",
+    "resume_lora_only": false,
+    "no_aug": true,
+    "chunk": 8,
+    "head_width": 2048,
+    "head_depth": 2,
+    "lr_lora": 5e-05,
+    "lr_head": 0.0005,
+    "lr_head_sched": "cosine",
+    "warmup_frac": 0.03,
+    "start_step": 25000,
+    "end_step": 31000,
+    "total_steps": 6000,
+    "max_hours": 4.0,
+    "seed": 7,
+    "workers": 6
+   }
+  },
+  "M03_headlr": {
+   "family": "model",
+   "parent": "champ25k",
+   "desc": "head LR 3e-3 (3x delivered) with LoRA LR 1e-4: is the continuous head the bottleneck?",
+   "ckpt": "TBD",
+   "oft_k": 8,
+   "head_width": 2048,
+   "head_depth": 2,
+   "args": {},
+   "train": {
+    "init_lora": "/data2/cjtest_beat/oft/ckpt/step_25000.pt",
+    "resume_lora_only": false,
+    "chunk": 8,
+    "head_width": 2048,
+    "head_depth": 2,
+    "lr_lora": 0.0001,
+    "lr_head": 0.003,
+    "lr_head_sched": "const",
+    "warmup_frac": 0.03,
+    "start_step": 25000,
+    "end_step": 31000,
+    "total_steps": 6000,
+    "max_hours": 4.0,
+    "seed": 7,
+    "workers": 6
+   }
+  }
+ }
+}

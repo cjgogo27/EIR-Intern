@@ -1,0 +1,236 @@
+[
+  {
+    "type": "before",
+    "data": {
+      "joints_rad": [
+        -0.055938,
+        0.792118,
+        -0.290283,
+        -0.063949,
+        0.313967,
+        -0.105784
+      ],
+      "joints_deg": [
+        -3.205,
+        45.385,
+        -16.632,
+        -3.664,
+        17.989,
+        -6.061
+      ],
+      "gripper_m": 0.1021,
+      "ee_xyz_mm": [
+        135.095,
+        -9.364,
+        209.715
+      ],
+      "ee_rpy_deg": [
+        -168.38,
+        47.225,
+        -169.07
+      ],
+      "enabled": false,
+      "ctrl_mode": 0,
+      "arm_status": 0,
+      "motion_status": 0,
+      "err_code": 0,
+      "timestamp": 1792399118.404789,
+      "raw": {
+        "enable_vector": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "frame_ages_s": [
+          0.001,
+          0.001,
+          0.001,
+          0.001
+        ]
+      }
+    },
+    "at_unix": 1792399118.4063828
+  },
+  {
+    "type": "preloaded_current_pose",
+    "data": {
+      "target_rad": [
+        -0.055937802526418265,
+        0.7921176810176265,
+        -0.2902831611916969,
+        -0.06394886379307224,
+        0.31396727914125994,
+        -0.10578440596337632
+      ]
+    },
+    "at_unix": 1792399118.4078956
+  },
+  {
+    "type": "holding_feedback",
+    "data": {
+      "joints_rad": [
+        -0.055938,
+        0.79231,
+        -0.290283,
+        -0.063949,
+        0.311175,
+        -0.105784
+      ],
+      "joints_deg": [
+        -3.205,
+        45.396,
+        -16.632,
+        -3.664,
+        17.829,
+        -6.061
+      ],
+      "gripper_m": 0.1018,
+      "ee_xyz_mm": [
+        135.281,
+        -9.359,
+        209.879
+      ],
+      "ee_rpy_deg": [
+        -168.332,
+        47.37,
+        -169.025
+      ],
+      "enabled": false,
+      "ctrl_mode": 1,
+      "arm_status": 0,
+      "motion_status": 0,
+      "err_code": 0,
+      "timestamp": 1792399118.4247658,
+      "raw": {
+        "enable_vector": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "frame_ages_s": [
+          0.003,
+          0.004,
+          0.004,
+          0.003
+        ]
+      }
+    },
+    "at_unix": 1792399118.428975
+  },
+  {
+    "type": "holding_feedback",
+    "data": {
+      "joints_rad": [
+        -0.055938,
+        0.79231,
+        -0.290283,
+        -0.063949,
+        0.311175,
+        -0.105784
+      ],
+      "joints_deg": [
+        -3.205,
+        45.396,
+        -16.632,
+        -3.664,
+        17.829,
+        -6.061
+      ],
+      "gripper_m": 0.0968,
+      "ee_xyz_mm": [
+        135.281,
+        -9.359,
+        209.879
+      ],
+      "ee_rpy_deg": [
+        -168.332,
+        47.37,
+        -169.025
+      ],
+      "enabled": false,
+      "ctrl_mode": 1,
+      "arm_status": 0,
+      "motion_status": 0,
+      "err_code": 0,
+      "timestamp": 1792399118.4497917,
+      "raw": {
+        "enable_vector": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "frame_ages_s": [
+          0.002,
+          0.003,
+          0.003,
+          0.002
+        ]
+      }
+    },
+    "at_unix": 1792399118.4530227
+  },
+  {
+    "type": "holding_feedback",
+    "data": {
+      "joints_rad": [
+        -0.055938,
+        0.79231,
+        -0.290283,
+        -0.063949,
+        0.311175,
+        -0.105784
+      ],
+      "joints_deg": [
+        -3.205,
+        45.396,
+        -16.632,
+        -3.664,
+        17.829,
+        -6.061
+      ],
+      "gripper_m": 0.0865,
+      "ee_xyz_mm": [
+        135.281,
+        -9.359,
+        209.879
+      ],
+      "ee_rpy_deg": [
+        -168.332,
+        47.37,
+        -169.025
+      ],
+      "enabled": false,
+      "ctrl_mode": 1,
+      "arm_status": 0,
+      "motion_status": 0,
+      "err_code": 0,
+      "timestamp": 1792399118.4697676,
+      "raw": {
+        "enable_vector": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          true
+        ],
+        "frame_ages_s": [
+          0.004,
+          0.005,
+          0.005,
+          0.004
+        ]
+      }
+    },
+    "at_unix": 1792399118.4750485
+  }
+]

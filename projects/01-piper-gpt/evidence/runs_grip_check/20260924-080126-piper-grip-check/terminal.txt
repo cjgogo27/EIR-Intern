@@ -1,0 +1,12 @@
+$ quackd run piper-grip-check --robot piper:real --address 0 --llm fake
+quackd 0.13.0, started 2026-09-24T08:01:25Z, cwd E:\EIR intern
+
++- piper-grip-check ----------------------------------------------------------+
+| provider  fake (scripted:piper-grip-check)                                  |
+| robot     piper:real                                                        |
+| memory    0 notes, 0 earlier runs                                           |
+|           C:\Users\杨晨杰\.quackd\memory\piper-real.jsonl  --no-memory to   |
+|           run fresh                                                         |
++- Ctrl-C or q stops the duck. Press it twice to quit at once. ---------------+
+x error: the arm did not answer an enable request: check the CAN link and that 
+the arm is powered

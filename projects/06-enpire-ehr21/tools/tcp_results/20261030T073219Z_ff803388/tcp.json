@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "type": "tcp_position_calibration",
+  "created_at": "2026-10-30T07:32:19.707003+00:00",
+  "definition": {
+    "reference_frame": "link6",
+    "base_frame": "base_link",
+    "tcp_definition": "B: midplane between fingers, recessed from fingertip toward root",
+    "setback_from_tip_mm": 72.0,
+    "gripper_opening_mm": 0.0,
+    "operator_note": "用户重新测量：从指尖朝根部退入距离改为72 mm；指尖在link6中的位置沿用原记录。",
+    "tcp_axis_definition": "parallel_to_reference_axes_by_definition_not_orientation_calibration"
+  },
+  "result": {
+    "method": "measured_geometry",
+    "source": "operator_measurements",
+    "tcp_in_reference_m": [
+      0.0,
+      0.0,
+      0.0705
+    ],
+    "tip_center_in_reference_mm": [
+      0.0,
+      0.0,
+      142.5
+    ],
+    "rootward_unit_vector_in_reference": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "setback_applied_mm": 72.0,
+    "position_estimated": true,
+    "fit_residuals": null
+  },
+  "inputs": {
+    "operator_declared_geometry_in_reference_frame": true,
+    "setback_revision": {
+      "source": "user_remeasurement",
+      "recorded_at": "2026-10-30T07:32:19.706922+00:00",
+      "previous_setback_mm": 77.0,
+      "new_setback_mm": 72.0,
+      "previous_tcp_path": "tools/tcp_results/20261013T015918Z_bb6a7174/tcp.json",
+      "previous_tcp_sha256": "efe3721e7f683db39743cf26fc9bb8cdb8972b0bec18c19dbaedecc62fe55183",
+      "tip_geometry_source": "retained from previous model-based geometry; not remeasured in this update"
+    }
+  },
+  "T_reference_tcp": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0705
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "translation_unit": "m",
+  "transform_direction": "p_reference = T_reference_tcp @ p_tcp",
+  "T_world_base": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "world_frame_definition": "world coincides with kinematic base_link",
+  "orientation_calibrated": false,
+  "independent_accuracy_verified": false,
+  "applied_to_robot": false,
+  "controller_reference_equivalence_verified": false
+}

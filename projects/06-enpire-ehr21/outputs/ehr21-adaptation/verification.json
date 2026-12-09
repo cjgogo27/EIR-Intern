@@ -1,0 +1,366 @@
+{
+  "/": {
+    "status": 200
+  },
+  "/simulation/": {
+    "status": 200
+  },
+  "/real/": {
+    "status": 200
+  },
+  "/real/piper/": {
+    "status": 200
+  },
+  "/simulation/ehr21/": {
+    "status": 200
+  },
+  "/api/ehr21/profile": {
+    "status": 200,
+    "data": {
+      "name": "天行者二号",
+      "model_name": "EHR21G Half Gripper",
+      "variant": "ehr_half_gripper",
+      "layout": {
+        "leg_dof_per_side": 0,
+        "torso_dof": 3,
+        "arm_dof_per_side": 7,
+        "core_joint_count": 17,
+        "hand_dof_per_side": 1,
+        "neck_dof": 2
+      },
+      "frames": {
+        "foot_names": [],
+        "hand_names": [
+          "l_arm_l7",
+          "r_arm_l7"
+        ],
+        "shoulder_names": [
+          "l_arm_l1",
+          "r_arm_l1"
+        ],
+        "elbow_names": [
+          "l_arm_l4",
+          "r_arm_l4"
+        ],
+        "key_names": [],
+        "robo_name": "EHRHalf",
+        "base_name": "base_link",
+        "torso_name": "torso_l3"
+      },
+      "namespace": "/ehr21g_half_test",
+      "joint_names": [
+        "torso_1",
+        "torso_2",
+        "torso_3",
+        "l_arm_1",
+        "l_arm_2",
+        "l_arm_3",
+        "l_arm_4",
+        "l_arm_5",
+        "l_arm_6",
+        "l_arm_7",
+        "r_arm_1",
+        "r_arm_2",
+        "r_arm_3",
+        "r_arm_4",
+        "r_arm_5",
+        "r_arm_6",
+        "r_arm_7",
+        "l_fg_0",
+        "r_fg_0",
+        "neck_1",
+        "neck_2"
+      ],
+      "joint_limits_rad": {
+        "torso_1": {
+          "lower": -2.007,
+          "upper": 2.007,
+          "effort": 75.0,
+          "velocity": 20.0
+        },
+        "torso_2": {
+          "lower": -0.297,
+          "upper": 0.297,
+          "effort": 75.0,
+          "velocity": 20.0
+        },
+        "torso_3": {
+          "lower": -0.244,
+          "upper": 0.506,
+          "effort": 75.0,
+          "velocity": 20.0
+        },
+        "l_arm_1": {
+          "lower": -3.142,
+          "upper": 1.883,
+          "effort": 70.0,
+          "velocity": 20.0
+        },
+        "l_arm_2": {
+          "lower": -0.087,
+          "upper": 2.88,
+          "effort": 75.0,
+          "velocity": 20.0
+        },
+        "l_arm_3": {
+          "lower": -2.304,
+          "upper": 2.304,
+          "effort": 36.0,
+          "velocity": 20.0
+        },
+        "l_arm_4": {
+          "lower": -2.356,
+          "upper": 0.175,
+          "effort": 36.0,
+          "velocity": 20.0
+        },
+        "l_arm_5": {
+          "lower": -2.269,
+          "upper": 2.269,
+          "effort": 36.0,
+          "velocity": 20.0
+        },
+        "l_arm_6": {
+          "lower": -0.785,
+          "upper": 0.785,
+          "effort": 12.0,
+          "velocity": 20.0
+        },
+        "l_arm_7": {
+          "lower": -1.047,
+          "upper": 1.047,
+          "effort": 12.0,
+          "velocity": 20.0
+        },
+        "r_arm_1": {
+          "lower": -3.142,
+          "upper": 1.883,
+          "effort": 70.0,
+          "velocity": 20.0
+        },
+        "r_arm_2": {
+          "lower": -2.88,
+          "upper": 0.087,
+          "effort": 75.0,
+          "velocity": 20.0
+        },
+        "r_arm_3": {
+          "lower": -2.304,
+          "upper": 2.304,
+          "effort": 36.0,
+          "velocity": 20.0
+        },
+        "r_arm_4": {
+          "lower": -2.356,
+          "upper": 0.175,
+          "effort": 36.0,
+          "velocity": 20.0
+        },
+        "r_arm_5": {
+          "lower": -2.269,
+          "upper": 2.269,
+          "effort": 36.0,
+          "velocity": 20.0
+        },
+        "r_arm_6": {
+          "lower": -0.785,
+          "upper": 0.785,
+          "effort": 12.0,
+          "velocity": 20.0
+        },
+        "r_arm_7": {
+          "lower": -1.047,
+          "upper": 1.047,
+          "effort": 12.0,
+          "velocity": 20.0
+        },
+        "l_fg_0": {
+          "lower": -0.1299,
+          "upper": 0.9076,
+          "effort": 12.0,
+          "velocity": 20.0
+        },
+        "r_fg_0": {
+          "lower": -0.1299,
+          "upper": 0.9076,
+          "effort": 12.0,
+          "velocity": 20.0
+        },
+        "neck_1": {
+          "lower": -1.571,
+          "upper": 1.571,
+          "effort": 12.0,
+          "velocity": 20.0
+        },
+        "neck_2": {
+          "lower": -0.436,
+          "upper": 0.436,
+          "effort": 12.0,
+          "velocity": 20.0
+        }
+      },
+      "mesh_files_checked": 63,
+      "resources": {
+        "visual_urdf": "ehr21g_half_description/share/ehr21g_half_description/urdf/ehr21g_half.urdf",
+        "control_urdf": "ehr21g_half_description/share/ehr21g_half_description/urdf/ehr21g_half_pin.urdf",
+        "mujoco_xml": "ehr21g_half_description/share/ehr21g_half_description/urdf/ehr21g_half.xml",
+        "joint_map": "prime_collected2/share/prime_collected2/config/joint_name_ehr_half_gripper.yaml",
+        "motion_stream": "prime_collected2/share/prime_collected2/config/ehr_half_gripper_motion_stream_param.yaml",
+        "controller_sim": "prime_collected2/share/prime_collected2/config/prime_controller2_ehr_half_sim.yaml",
+        "identity": "prime_collected2/share/prime_collected2/config/robot_identity/ehr21g_half_name_space.yaml",
+        "bridge": "ehr_bridge/share/ehr_bridge/config/ehr_bridge_ehr_half_gripper.yaml",
+        "wbc": "prime_wbc/share/prime_wbc/config/ehr_half_gripper_control_param.pm"
+      },
+      "feedback_error_injection": true,
+      "capabilities": {
+        "read_joint_state": true,
+        "execute_trajectory": false,
+        "render_camera": false,
+        "scene_tasks": false
+      },
+      "stage": "simulation_feedback_adapter"
+    }
+  },
+  "/api/ehr21/state": {
+    "status": 200,
+    "data": {
+      "received_at": 1795142432.0201812,
+      "positions_rad": {
+        "torso_1": -0.036567886495561204,
+        "torso_2": 0.2981890485490369,
+        "torso_3": 0.14111379147083386,
+        "l_arm_1": -0.1249231805485573,
+        "l_arm_2": -0.08733227818208951,
+        "l_arm_3": -0.09365875746626981,
+        "l_arm_4": -0.11252070485983601,
+        "l_arm_5": -0.0028559329710454054,
+        "l_arm_6": 0.05275719829538182,
+        "l_arm_7": -0.28040193400275654,
+        "r_arm_1": -0.09998117763199456,
+        "r_arm_2": -0.26632719377588976,
+        "r_arm_3": -0.013289609624088924,
+        "r_arm_4": -0.09333113417506231,
+        "r_arm_5": -0.0025042039474815125,
+        "r_arm_6": 0.04478709224108977,
+        "r_arm_7": -0.11392977135404837,
+        "l_fg_0": -0.004000680669826978,
+        "r_fg_0": -0.004000194378960126,
+        "neck_1": -1.160859896591762,
+        "neck_2": 0.4369544107134897
+      },
+      "stamp": {
+        "sec": 1795142432,
+        "nanosec": 19823067
+      },
+      "running": false,
+      "source": "owned_simulation",
+      "topic": "/ehr21g_half_test/joint_states",
+      "ros_domain_id": 87,
+      "motion_commands_sent": 0,
+      "connected": false,
+      "age_seconds": 87.999,
+      "missing_joints": [],
+      "status": "stale_or_incomplete"
+    }
+  },
+  "/api/workspace/simulation/ehr21": {
+    "status": 200,
+    "data": {
+      "owned_process_running": false,
+      "exit_code": 0,
+      "feedback": {
+        "received_at": 1795142432.0201812,
+        "positions_rad": {
+          "torso_1": -0.036567886495561204,
+          "torso_2": 0.2981890485490369,
+          "torso_3": 0.14111379147083386,
+          "l_arm_1": -0.1249231805485573,
+          "l_arm_2": -0.08733227818208951,
+          "l_arm_3": -0.09365875746626981,
+          "l_arm_4": -0.11252070485983601,
+          "l_arm_5": -0.0028559329710454054,
+          "l_arm_6": 0.05275719829538182,
+          "l_arm_7": -0.28040193400275654,
+          "r_arm_1": -0.09998117763199456,
+          "r_arm_2": -0.26632719377588976,
+          "r_arm_3": -0.013289609624088924,
+          "r_arm_4": -0.09333113417506231,
+          "r_arm_5": -0.0025042039474815125,
+          "r_arm_6": 0.04478709224108977,
+          "r_arm_7": -0.11392977135404837,
+          "l_fg_0": -0.004000680669826978,
+          "r_fg_0": -0.004000194378960126,
+          "neck_1": -1.160859896591762,
+          "neck_2": 0.4369544107134897
+        },
+        "stamp": {
+          "sec": 1795142432,
+          "nanosec": 19823067
+        },
+        "running": false,
+        "source": "owned_simulation",
+        "topic": "/ehr21g_half_test/joint_states",
+        "ros_domain_id": 87,
+        "motion_commands_sent": 0,
+        "connected": false,
+        "age_seconds": 88.02,
+        "missing_joints": [],
+        "status": "stale_or_incomplete"
+      }
+    }
+  },
+  "/api/mode": {
+    "status": 200,
+    "data": {
+      "execution": {
+        "active": false,
+        "latched": false,
+        "job": null,
+        "recovery_available": false,
+        "recovery_reason": ""
+      },
+      "enabled": false,
+      "provider": "piper_online_observation",
+      "online_available": true,
+      "calibration_active": false,
+      "mode": "offline",
+      "revision": 0,
+      "motion_enabled": false,
+      "ownership": "not_acquired",
+      "reason": "在线连接支持反馈和双相机采集；运动仍须通过实验预检。",
+      "feedback_deadband_deg": [
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3
+      ],
+      "feedback_limit_tolerance_deg": [
+        1.5000000000000002,
+        1.8,
+        1.7000000000000002,
+        1.0,
+        0.7500000000000001,
+        1.2
+      ],
+      "gripper_feedback_limit_tolerance_mm": 1.0,
+      "connected_at": null,
+      "last_capture": null,
+      "camera_roles_open": [],
+      "error": null,
+      "actions": {
+        "connect": true,
+        "observe": false,
+        "prepare": false,
+        "start": false,
+        "stop": false
+      },
+      "can_watchdog": null,
+      "feedback": null,
+      "health": null,
+      "health_error": null,
+      "emergency_stop": null
+    }
+  }
+}

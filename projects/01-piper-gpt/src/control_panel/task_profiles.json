@@ -1,0 +1,664 @@
+{
+  "can_in_bin": {
+    "source_task": "can_in_bin",
+    "config": {
+      "task_name": "Place the can inside the box.",
+      "grasp": "anygrasp",
+      "turn_budget": 20,
+      "max_retries": 3,
+      "total_trials": 1,
+      "num_workers": 1,
+      "output_dir": "data/collect/can_in_bin",
+      "stop_on_reward": false,
+      "sim": {
+        "task": "can_in_bin",
+        "motion_speed": 1.0,
+        "visualize": true,
+        "perception": "sam3",
+        "grasp": "pca",
+        "camera_views": [
+          "frontview"
+        ],
+        "camera": {
+          "name": "frontview",
+          "width": 512,
+          "height": 512
+        },
+        "object_aliases": {
+          "can": "can",
+          "box": "bin_root"
+        },
+        "randomize": {
+          "x_range": [
+            -0.17,
+            0.17
+          ],
+          "y_range": [
+            -0.3,
+            -0.15
+          ],
+          "rotation": true,
+          "colors": false,
+          "lighting": true,
+          "seed": null
+        }
+      },
+      "bin_randomize": {
+        "bin_x_range": [
+          -0.15,
+          0.15
+        ],
+        "bin_y_range": [
+          0.08,
+          0.25
+        ]
+      },
+      "robot": {
+        "sam3_url": "http://127.0.0.1:8114",
+        "sam3_debug": false,
+        "bbox_debug": false
+      },
+      "llm": {
+        "temperature": 1.0,
+        "max_tokens": 2048
+      }
+    },
+    "source_mapping_note": "collector task reused"
+  },
+  "pick_up_orange": {
+    "source_task": "pick_up_carrot",
+    "config": {
+      "task_name": "Pick up the carrot from the table.",
+      "turn_budget": 10,
+      "max_retries": 3,
+      "total_trials": 1,
+      "num_workers": 1,
+      "output_dir": "data/collect/pick_up_carrot",
+      "stop_on_reward": false,
+      "sim": {
+        "task": "pick_up_carrot",
+        "motion_speed": 5,
+        "visualize": true,
+        "perception": "sam3",
+        "camera_views": [
+          "frontview"
+        ],
+        "camera": {
+          "name": "frontview",
+          "width": 512,
+          "height": 512
+        },
+        "object_aliases": {
+          "carrot": "carrot"
+        },
+        "randomize": {
+          "x_range": [
+            -0.1,
+            0.1
+          ],
+          "y_range": [
+            -0.15,
+            0.1
+          ],
+          "rotation": false,
+          "colors": false,
+          "lighting": true,
+          "seed": null
+        }
+      },
+      "robot": {
+        "sam3_url": "http://127.0.0.1:8114",
+        "sam3_debug": false,
+        "bbox_debug": false
+      },
+      "llm": {
+        "temperature": 1.0,
+        "max_tokens": 2048
+      }
+    },
+    "source_mapping_note": "orange replaces carrot in real scene; same pick-up protocol"
+  },
+  "arrange_by_size": {
+    "source_task": "apple_juice_order",
+    "config": {
+      "task_name": "Arrange the apple and the juice bottle from left to right by increasing size.",
+      "turn_budget": 25,
+      "max_retries": 3,
+      "total_trials": 1,
+      "num_workers": 1,
+      "output_dir": "data/collect/apple_juice_order",
+      "sim": {
+        "task": "apple_juice_order",
+        "motion_speed": 0.5,
+        "visualize": false,
+        "perception": "sam3",
+        "grasp": "pca",
+        "camera_views": [
+          "frontview"
+        ],
+        "camera": {
+          "name": "frontview",
+          "width": 512,
+          "height": 512
+        },
+        "object_aliases": {
+          "apple": "apple",
+          "juice bottle": "juice"
+        },
+        "randomize": {
+          "colors": false,
+          "lighting": true,
+          "seed": null
+        }
+      },
+      "apple_randomize": {
+        "x_range": [
+          -0.22,
+          0.05
+        ],
+        "y_range": [
+          0.0,
+          0.15
+        ]
+      },
+      "juice_randomize": {
+        "x_range": [
+          0.0,
+          0.2
+        ],
+        "y_range": [
+          -0.2,
+          0.05
+        ]
+      },
+      "robot": {
+        "sam3_url": "http://127.0.0.1:8114",
+        "sam3_debug": false,
+        "bbox_debug": false
+      },
+      "llm": {
+        "temperature": 1.0,
+        "max_tokens": 2048
+      }
+    },
+    "source_mapping_note": "collector task reused"
+  },
+  "remove_cube_from_tray": {
+    "source_task": "remove_cube_from_tray",
+    "config": {
+      "task_name": "Remove the red cube from the tray and place it on the table.",
+      "turn_budget": 10,
+      "max_retries": 3,
+      "total_trials": 1,
+      "num_workers": 1,
+      "output_dir": "data/collect/remove_cube_from_tray",
+      "stop_on_reward": false,
+      "sim": {
+        "task": "remove_cube_from_tray",
+        "motion_speed": 5,
+        "visualize": true,
+        "perception": "sam3",
+        "grasp": "pca",
+        "camera_views": [
+          "frontview"
+        ],
+        "camera": {
+          "name": "frontview",
+          "width": 512,
+          "height": 512
+        },
+        "object_aliases": {
+          "red cube": "cube",
+          "tray": "tray"
+        },
+        "randomize": {
+          "colors": false,
+          "lighting": false,
+          "seed": null
+        }
+      },
+      "tray_randomize": {
+        "x_range": [
+          -0.15,
+          0.15
+        ],
+        "y_range": [
+          0.05,
+          0.2
+        ]
+      },
+      "robot": {
+        "sam3_url": "http://127.0.0.1:8114",
+        "sam3_debug": false,
+        "bbox_debug": false
+      },
+      "llm": {
+        "temperature": 1.0,
+        "max_tokens": 2048
+      }
+    },
+    "source_mapping_note": "collector task reused"
+  },
+  "push_basket": {
+    "source_task": "push_basket",
+    "config": {
+      "task_name": "Push the basket.",
+      "turn_budget": 20,
+      "max_retries": 3,
+      "total_trials": 1,
+      "num_workers": 1,
+      "output_dir": "data/collect/push_basket",
+      "push_directions": [
+        "left"
+      ],
+      "sim": {
+        "task": "push_basket",
+        "motion_speed": 0.5,
+        "visualize": true,
+        "perception": "sam3",
+        "camera_views": [
+          "frontview"
+        ],
+        "camera": {
+          "name": "frontview",
+          "width": 512,
+          "height": 512
+        },
+        "object_aliases": {
+          "basket": "basket"
+        },
+        "randomize": {
+          "colors": false,
+          "lighting": true,
+          "seed": null
+        }
+      },
+      "basket_randomize": {
+        "x_range": [
+          -0.1,
+          0.1
+        ],
+        "y_range": [
+          -0.2,
+          0.2
+        ],
+        "rotation": true
+      },
+      "robot": {
+        "sam3_url": "http://127.0.0.1:8114",
+        "sam3_debug": false,
+        "bbox_debug": false
+      },
+      "llm": {
+        "temperature": 1.0,
+        "max_tokens": 2048
+      }
+    },
+    "source_mapping_note": "collector task reused"
+  },
+  "red_objects_in_basket": {
+    "source_task": "red_objects_in_basket",
+    "config": {
+      "task_name": "Place all red objects into the basket.",
+      "turn_budget": 25,
+      "max_retries": 3,
+      "total_trials": 1,
+      "num_workers": 1,
+      "output_dir": "data/collect/red_objects_in_basket",
+      "stop_on_reward": false,
+      "sim": {
+        "task": "red_objects_in_basket",
+        "motion_speed": 5,
+        "visualize": true,
+        "perception": "sam3",
+        "camera_views": [
+          "frontview"
+        ],
+        "camera": {
+          "name": "frontview",
+          "width": 512,
+          "height": 512
+        },
+        "object_aliases": {
+          "tomato": "tomato",
+          "can": "can",
+          "potato": "potato",
+          "pear": "pear",
+          "basket": "basket"
+        },
+        "randomize": {
+          "colors": false,
+          "lighting": true,
+          "seed": null
+        }
+      },
+      "basket_randomize": {
+        "x_range": [
+          -0.08,
+          0.08
+        ],
+        "y_range": [
+          0.1,
+          0.2
+        ]
+      },
+      "small_randomize": {
+        "x_range": [
+          -0.25,
+          0.25
+        ],
+        "y_range": [
+          -0.25,
+          -0.05
+        ]
+      },
+      "robot": {
+        "sam3_url": "http://127.0.0.1:8114",
+        "sam3_debug": false,
+        "bbox_debug": false
+      },
+      "llm": {
+        "temperature": 1.0,
+        "max_tokens": 2048
+      }
+    },
+    "source_mapping_note": "collector task reused"
+  },
+  "lemon_in_bin": {
+    "source_task": "lemon_in_bin",
+    "config": {
+      "task_name": "Place the lemon inside the box.",
+      "turn_budget": 25,
+      "max_retries": 3,
+      "total_trials": 1,
+      "num_workers": 1,
+      "output_dir": "data/collect/lemon_in_bin",
+      "stop_on_reward": false,
+      "sim": {
+        "task": "lemon_in_bin",
+        "motion_speed": 1.0,
+        "visualize": true,
+        "perception": "sam3",
+        "grasp": "pca",
+        "camera_views": [
+          "frontview"
+        ],
+        "camera": {
+          "name": "frontview",
+          "width": 512,
+          "height": 512
+        },
+        "object_aliases": {
+          "lemon": "lemon",
+          "box": "bin_root"
+        },
+        "randomize": {
+          "x_range": [
+            -0.15,
+            0.1
+          ],
+          "y_range": [
+            -0.3,
+            -0.15
+          ],
+          "rotation": true,
+          "colors": false,
+          "lighting": true,
+          "seed": null
+        }
+      },
+      "robot": {
+        "sam3_url": "http://127.0.0.1:8114",
+        "sam3_debug": false
+      },
+      "llm": {
+        "temperature": 1.0,
+        "max_tokens": 2048
+      }
+    },
+    "source_mapping_note": "collector task reused"
+  },
+  "bin_and_tray_simple": {
+    "source_task": "bin_and_tray_simple",
+    "config": {
+      "task_name": "Place the fork onto the tray and the banana into the bin.",
+      "turn_budget": 20,
+      "max_retries": 3,
+      "total_trials": 1,
+      "num_workers": 1,
+      "output_dir": "data/collect/bin_and_tray_simple",
+      "stop_on_reward": false,
+      "sim": {
+        "task": "bin_and_tray_simple",
+        "motion_speed": 5,
+        "visualize": true,
+        "perception": "sam3",
+        "grasp": "pca",
+        "camera_views": [
+          "frontview"
+        ],
+        "camera": {
+          "name": "frontview",
+          "width": 512,
+          "height": 512
+        },
+        "object_aliases": {
+          "fork": "fork",
+          "banana": "banana",
+          "tray": "tray",
+          "bin": "bin"
+        },
+        "randomize": {
+          "colors": false,
+          "lighting": false,
+          "seed": null
+        }
+      },
+      "fork_randomize": {
+        "x_range": [
+          -0.25,
+          0.25
+        ],
+        "y_range": [
+          -0.25,
+          -0.05
+        ]
+      },
+      "banana_randomize": {
+        "x_range": [
+          -0.25,
+          0.25
+        ],
+        "y_range": [
+          -0.25,
+          -0.05
+        ]
+      },
+      "robot": {
+        "sam3_url": "http://127.0.0.1:8114",
+        "sam3_debug": false,
+        "bbox_debug": false
+      },
+      "llm": {
+        "temperature": 1.0,
+        "max_tokens": 2048
+      }
+    },
+    "source_mapping_note": "collector task reused"
+  },
+  "set_table": {
+    "source_task": "set_table",
+    "config": {
+      "task_name": "Set the table by placing the bowl on the plate and the spoon next to the plate.",
+      "turn_budget": 25,
+      "max_retries": 3,
+      "total_trials": 150,
+      "num_workers": 4,
+      "output_dir": "data/collect/set_table",
+      "sim": {
+        "task": "set_table",
+        "motion_speed": 0.5,
+        "visualize": false,
+        "perception": "sam3",
+        "grasp": "pca",
+        "camera_views": [
+          "frontview"
+        ],
+        "camera": {
+          "name": "frontview",
+          "width": 512,
+          "height": 512
+        },
+        "object_aliases": {
+          "bowl": "bowl",
+          "plate": "plate",
+          "spoon": "spoon"
+        },
+        "randomize": {
+          "colors": false,
+          "lighting": true,
+          "seed": null
+        }
+      },
+      "plate_randomize": {
+        "x_range": [
+          -0.1,
+          0.1
+        ],
+        "y_range": [
+          0.05,
+          0.2
+        ]
+      },
+      "bowl_randomize": {
+        "x_range": [
+          -0.2,
+          0.2
+        ],
+        "y_range": [
+          -0.2,
+          -0.05
+        ]
+      },
+      "spoon_randomize": {
+        "x_range": [
+          -0.25,
+          0.25
+        ],
+        "y_range": [
+          -0.2,
+          -0.15
+        ]
+      },
+      "robot": {
+        "sam3_url": "http://127.0.0.1:8114",
+        "sam3_debug": false,
+        "bbox_debug": false
+      },
+      "llm": {
+        "temperature": 1.0,
+        "max_tokens": 2048
+      }
+    },
+    "source_mapping_note": "collector task reused"
+  },
+  "close_drawer": {
+    "source_task": "close_drawer",
+    "config": {
+      "task_name": "Close the opened top drawer.",
+      "turn_budget": 15,
+      "max_retries": 3,
+      "total_trials": 1,
+      "num_workers": 1,
+      "output_dir": "data/collect/close_drawer",
+      "sim": {
+        "task": "close_drawer",
+        "motion_speed": 0.5,
+        "visualize": true,
+        "perception": "sam3",
+        "grasp": "pca",
+        "camera_views": [
+          "frontview"
+        ],
+        "camera": {
+          "name": "frontview",
+          "width": 512,
+          "height": 512
+        },
+        "object_aliases": {
+          "drawer": "cabinet_top_region"
+        },
+        "randomize": {
+          "x_range": [
+            -0.1,
+            0.1
+          ],
+          "y_range": [
+            0.0,
+            0.0
+          ],
+          "colors": false,
+          "lighting": true,
+          "seed": null
+        }
+      },
+      "robot": {
+        "sam3_url": "http://127.0.0.1:8114",
+        "sam3_debug": false,
+        "bbox_debug": false
+      },
+      "llm": {
+        "temperature": 1.0,
+        "max_tokens": 2048
+      }
+    },
+    "source_mapping_note": "collector task reused"
+  },
+  "shell_game": {
+    "source_task": "shell_game",
+    "config": {
+      "task_name": "One of the three cups hides a red cube. Lift each cup to find the hidden cube, then pick it up and lift it.",
+      "turn_budget": 25,
+      "max_retries": 3,
+      "total_trials": 1,
+      "num_workers": 1,
+      "output_dir": "data/collect/shell_game",
+      "sim": {
+        "task": "shell_game",
+        "motion_speed": 5,
+        "visualize": true,
+        "perception": "sam3",
+        "grasp": "pca",
+        "camera_views": [
+          "sideview"
+        ],
+        "camera": {
+          "name": "sideview",
+          "width": 512,
+          "height": 512
+        },
+        "object_aliases": {
+          "cup a": "cup_a",
+          "cup b": "cup_b",
+          "cup c": "cup_c",
+          "red cube": "cube"
+        },
+        "randomize": {
+          "colors": false,
+          "lighting": false,
+          "seed": null
+        }
+      },
+      "robot": {
+        "sam3_url": "http://127.0.0.1:8114",
+        "sam3_debug": false,
+        "bbox_debug": false
+      },
+      "llm": {
+        "temperature": 1.0,
+        "max_tokens": 2048
+      }
+    },
+    "source_mapping_note": "collector task reused"
+  }
+}

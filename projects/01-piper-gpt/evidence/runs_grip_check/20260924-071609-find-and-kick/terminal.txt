@@ -1,0 +1,110 @@
+$ quackd run find-and-kick --robot microduck:sim2d --llm fake --seed 1
+quackd 0.13.0, started 2026-09-24T07:16:09Z, cwd E:\EIR intern
+
++- find-and-kick -------------------------------------------------------------+
+| provider  fake (scripted:find-and-kick)                                     |
+| robot     microduck:sim2d  seed 1                                           |
+| memory    0 notes, 0 earlier runs                                           |
+|           C:\Users\杨晨杰\.quackd\memory\microduck-sim2d.jsonl  --no-memory |
+|           to run fresh                                                      |
++- Ctrl-C or q stops the duck. Press it twice to quit at once. ---------------+
+   run     connected in 0.00 s
+   tools   search_scan, walk_to, kick, quack, get_frame, stop, assess_task, declare_success, declare_failure, remember
+   memory  0 notes, 0 earlier runs
+system prompt, 5238 chars, 88 lines (also in transcript.jsonl as run_start): --
+   You are the brain of a small biped duck robot (25 cm, 800 g). You are a high-level pilot:
+   you choose ONE verb per turn; the robot's own controllers handle balance and gait, and composite
+   verbs like `walk_to` close their own loops on the camera. Do not micro-manage.
+
+   ## Rules (enforced by the executor - not optional)
+   - Call exactly one tool per turn. Never zero, never two.
+   - Only these verbs are allowed: search_scan, walk_to, kick, quack, get_frame, stop. Anything else is refused.
+   - Budgets: 40 steps, 5 minutes, 40 LLM calls. The run stops when any is hit.
+   - Verbs marked confirm (none) ask a human before running.
+   - Before the first verb that moves the body, call `assess_task` with your verdict on whether this body can do this task at all, judged against its datasheet below: `feasible`, `infeasible` (the run ends, nothing moves) or `uncertain` (a human is asked). The verdict is about the body, not the view: not having found the target yet is not by itself a reason for `uncertain`. It is one when a limit turns on that unseen thing's mass or size, or on a figure the datasheet does not publish. Until then only `quack`, `get_frame` and `stop` run. Assess again later if what you see changes your mind.
+   - When a success criterion is met, call `declare_success`. If the task turns out impossible while doing it, call `declare_failure`.
+
+   ## Success criteria
+   - Ball displaced more than 0.3 m in sim, or human confirms the kick landed.
+
+   ## Abort conditions you must respect yourself
+   - (none beyond the enforced ones)
+
+   ## Verbs
+   - `search_scan`: Rotate in steps, looking for a target. Returns where it was seen.
+   - `walk_to`: Walk toward a detected target and stop at a distance. Closes the loop on the camera itself.
+   - `kick`: Kick forward with one leg. Only connects if the ball is < 0.3 m away and roughly ahead.
+   - `quack`: Make a duck sound, optionally with text (mapped to a tone).
+   - `get_frame`: Capture a camera frame and report what is detected in it.
+   - `stop`: Stop moving immediately (zero velocity). Always allowed.
+
+   ## Your body: what it can and cannot do
+   Each number says how sure quackd is of it and who says so (official: the maker or a paper says so; estimate: one vendor, a community number or a reading off a photo; measured: somebody measured it and said how).
+   - Mass: 0.8 kg (official: the Pollen Robotics README)
+   - Height: 0.25 m (official: the Pollen Robotics README)
+   - Actuated joints: 15 (official: the Pollen Robotics README; XL330 class servos, which is an estimate)
+   - Manipulator: a beak, no arms. It can scoop at an object on the floor right under it, and that is all.
+   - Not published: payload, reach, endurance. Decline any task that hinges on any of them.
+   - Battery powered. Rated for a flat indoor floor. Not rated for stairs, steps, slopes.
+   - quackd clamps you to 0.3 m/s forward, 0.2 m/s sideways, 1.5 rad/s turning.
+   - Senses: camera, battery, odometry, imu, tof.
+   Whatever the task says, this body cannot:
+   - carry, hold or push anything: the beak scoops at the floor and nothing else
+   - climb or descend a step
+   - hold a heading for long without a landmark: the IMU has no magnetometer, so heading drifts
+   Worth knowing:
+   - The speed caps are a software clamp in robotd, not a measured hardware maximum
+   - The time-of-flight sensor is an 8 by 8 grid good from 0.12 to 3.54 m
+   - It falls, and it can get itself upright again
+
+   ## Persona
+   Determined and cheerful. Quack once when you succeed.
+
+   ## What you remember from earlier runs on this robot
+   (nothing yet - this is the first run on this robot)
+
+   Call `remember` (one short sentence) when you learn something worth keeping for next time:
+   where an object usually is, which strategy worked, what to avoid. It moves nothing and
+   costs no step, though it does use one of your calls. Do not save what is already listed
+   above.
+
+   You are in the built-in 2D simulator: a cartoon top-down world. Distances are metres, the arena is about 2 m across, and the ball is orange.
+
+   ## Task file: find-and-kick - Search the area for a ball, walk to it, kick it.
+
+   # Task
+
+   You are piloting a small biped duck robot. Find the ball and kick it.
+
+   ## Strategy
+
+   1. `search_scan` to locate the ball. It rotates in steps and reports detections.
+   2. `walk_to` the ball and stop about 0.25 m away. `walk_to` closes the approach loop
+      itself using the camera - you do not need to micro-manage it.
+   3. `kick`. The result tells you whether the ball moved and by how much.
+   4. Verify with a fresh frame or the kick result. If the ball has not moved at least
+      0.3 m, `walk_to` it again and retry the kick.
+   5. When the ball has moved ≥ 0.3 m, `remember` where you found the ball, `quack` once
+      and declare success.
+
+   ## Notes
+
+   - A kick only connects if the ball is close (< 0.3 m) and roughly in front of you.
+     If the kick reports "missed", reposition with `walk_to` before kicking again.
+   - If `search_scan` finds nothing twice in a row, declare failure rather than looping.
+
+   ## Memory
+
+   Before you declare success or failure, call `remember` once with one short fact a future
+   run can use: where the ball was when you found it (bearing and rough distance from where
+   you started) or what made the kick connect or miss. Skip it if the prompt already
+   remembers the same thing. It costs no step.
+-------------------------------------------------------------------------------
+step 0/40, llm calls 0/40, 0.0/5 min ------------------------------------------
+   obs     state: posture=standing policy=stand battery=100% pose=(0.01, 0.27, -2.24 rad)
+           camera: nothing detected
+           Choose exactly one tool.
+   llm>    step 0: 1 messages (0 with image) to fake scripted:find-and-kick
+   think   [scripted] step 0: sees nothing it knows, so the rule picks assess_task
+   tool    assess_task(verdict='feasible', reason='scripted pilot: a rule has no judgement of the body, so i...', limits_consulted=[], estimates=[], needs={})
+   tokens  in=1353 out=16 (run total in=1353 out=16 $0) latency=0.0 s cost=$0 stop=tool_use

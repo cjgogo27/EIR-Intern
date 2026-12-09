@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "id": "7eb792e27ba229cfe12250ce4391747a3915706515490f472a61bd715506314b",
+  "xml_path": "/home/ubuntu/ENPIRE-transfer/ENPIRE_NEW/outputs/ehr21-adaptation/scenes/7eb792e27ba229cf/scene.xml",
+  "source_xml": "/home/ubuntu/ENPIRE-transfer/ENPIRE_NEW/ENPIRE_ehr_21/ws_ehr_share/install/ehr21g_half_description/share/ehr21g_half_description/urdf/ehr21g_half.xml",
+  "source_sha256": "895218a660e6fb81877fa61730e7753631817f46eb777e2cc8a82d52b79db66c",
+  "parameters": {
+    "planning_backend": "curobo_v2",
+    "table_length_m": 1.2,
+    "table_width_m": 0.6,
+    "table_height_m": 0.74,
+    "table_near_edge_m": 0.34,
+    "plate_radius_m": 0.1,
+    "plate_depth_m": 0.05,
+    "cube_side_m": 0.05,
+    "cube_right_offset_m": 0.3,
+    "left_tcp_z_m": 0.19,
+    "right_tcp_z_m": 0.19
+  },
+  "physics": {
+    "cube_mass_kg": 0.05,
+    "friction": [
+      1.0,
+      0.005,
+      0.0001
+    ],
+    "plate_fixed": true,
+    "plate_wall_segments": 48,
+    "plate_wall_thickness_m": 0.005,
+    "plate_base_thickness_m": 0.005,
+    "table_top_thickness_m": 0.04
+  },
+  "coordinates": {
+    "frame": "world",
+    "axes": "+X forward, +Y robot left, +Z up",
+    "height_reference": "ground",
+    "right_reference": "robot",
+    "base_initial_world_m": [
+      0.0,
+      0.0,
+      0.588729
+    ],
+    "table_center_forward_m": 0.64,
+    "table_surface_center_world_m": [
+      0.64,
+      0.0,
+      0.74
+    ],
+    "plate_bottom_reference_world_m": [
+      0.64,
+      0.0,
+      0.74
+    ],
+    "cube_center_world_m": [
+      0.64,
+      -0.3,
+      0.765
+    ],
+    "table_surface_center_initial_base_m": [
+      0.64,
+      0.0,
+      0.15127100000000004
+    ],
+    "cube_center_initial_base_m": [
+      0.64,
+      -0.3,
+      0.17627100000000007
+    ]
+  },
+  "objects": {
+    "table": "task_table",
+    "plate": "task_plate",
+    "cube": "task_cube"
+  },
+  "reset_method": "restart_owned_simulation",
+  "task_execution_ready": false
+}

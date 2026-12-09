@@ -1,0 +1,52 @@
+# credentials and local state
+.env
+*.pem
+*.key
+auth.json
+credentials.json
+secrets/
+**/secrets/
+
+# python / node
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+node_modules/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# data / weights / logs (kept on Hugging Face or server)
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.npy
+*.npz
+*.pkl
+*.onnx
+*.h5
+*.usd
+*.stl
+*.efw
+*.deb
+*.whl
+*.sqlite3
+*.db
+records/
+runs/*/video*
+*.mp4
+*.avi
+*.mov
+
+# editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

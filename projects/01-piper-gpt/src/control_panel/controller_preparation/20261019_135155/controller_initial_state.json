@@ -1,0 +1,51 @@
+{
+  "joints_rad": [
+    0.033336,
+    -0.034104,
+    -0.004573,
+    0.034121,
+    0.520702,
+    -0.0525
+  ],
+  "joints_deg": [
+    1.91,
+    -1.954,
+    -0.262,
+    1.955,
+    29.834,
+    -3.008
+  ],
+  "gripper_m": -0.0011,
+  "ee_xyz_mm": [
+    46.364,
+    3.092,
+    170.265
+  ],
+  "ee_rpy_deg": [
+    -177.82,
+    67.382,
+    -174.675
+  ],
+  "enabled": false,
+  "ctrl_mode": 0,
+  "arm_status": 0,
+  "motion_status": 0,
+  "err_code": 0,
+  "timestamp": 1792389116.3973393,
+  "raw": {
+    "enable_vector": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "frame_ages_s": [
+      0.003,
+      0.004,
+      0.004,
+      0.003
+    ]
+  }
+}

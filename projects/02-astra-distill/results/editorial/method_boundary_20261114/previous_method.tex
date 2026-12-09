@@ -1,0 +1,108 @@
+\section{Method}
+\label{sec:method}
+\subsection{Problem formulation}
+\label{sec:problem}
+A manipulation instance specifies an instruction $\ell$, an initial physical state $s_0$, and a task goal $g$. The policy receives a scene image and gripper state $o_t$, together with its earlier calls and their returns. It emits a tool name and arguments $a_t$; the harness $H$ resolves and executes that request as commands $c_t$:
+\begin{equation}
+ \begin{aligned}
+ x_t&=(\ell,o_{\le t},a_{<t},u_{<t}),\\
+ a_t&\sim\pi_\theta(\cdot\mid x_t),\qquad c_t=H(a_t,o_t).
+ \end{aligned}
+\end{equation}
+Here $u_t$ is the executed tool return. Thus the policy chooses what to request, while the harness determines how that request is realized. All candidates share the tool schema, observation permissions, and action budget; private simulator state is available only to the evaluator.
+
+A trace is recorded at call granularity: the emitted call, every command the harness issues for it, each return, and the observation that follows. Episode endpoints alone cannot show which call was executed differently. These \emph{intermediate events} link policy decisions to physical outcomes. The \emph{No intermediate events} ablation withholds their ordered records from the generator, retaining endpoints and failed-predicate summaries; the evaluator still records the full trace.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/framework_user_v3.png}
+\caption{Overview of \systemname{}. (a) Teacher demonstrations initialize $\initpolicy$. (b) With the student fixed, trajectory evidence guides harness edits evaluated from matched initial states. (c) The selected harness is frozen while the student learns from verified self-generated trajectories. The final system is evaluated on held-out tasks and a physical Piper robot; test feedback is excluded from optimization.}
+\label{fig:framework}
+\end{figure*}
+
+\subsection{Overview}
+Figure~\ref{fig:framework} follows three stages. Behavioral distillation produces an initial student $\initpolicy$ with the original harness $\hzero$. With $\initpolicy$ frozen, matched development executions select an evolved implementation $\hstar$. With $\hstar$ frozen, verified self-generated experience trains $\finalpolicy$. The tool interface is unchanged throughout, so either student can be evaluated with either harness.
+
+\subsection{Distilling a tool-using policy}
+\label{sec:distill}
+GPT-6 Astra supplies the collection teacher for a Qwen3.5-4B student (checkpoint 99). Supervised fine-tuning imitates recorded assistant responses and tool calls from 1,041 Piper simulation records, collected in 17 batches across seven tasks. The language side is updated while the vision encoder and visual aligner remain frozen. The resulting $\initpolicy$ is shared by every harness comparison.
+
+For each target, the input contains only the scene image, instruction, gripper state, and tool returns available before the assistant response. A failed grasp return can condition a retry; a later image of a dropped block cannot condition the earlier grasp. The teacher-output link identifies the response to imitate, and source ancestry groups related branches. Record count alone establishes neither independent episodes nor review approval; Supplementary Section B gives the export composition. Training uses the masked likelihood in Eq.~\ref{eq:rft}; teacher logits are not required.
+
+\subsection{Evolving the harness from execution evidence}
+\label{sec:verifier}\label{sec:evolution}
+A grasp routine can report success even when the object falls after release. We therefore evaluate spatial, temporal, stability, and process predicates on its trace. Each required check returns true, false, or unknown: a violated requirement establishes failure, and missing required evidence produces unknown when no violation is already established. A pass requires every predicate at its prescribed stage, including the post-release interval for a stability requirement.
+
+Terminal-state checking is weaker when a task imposes intermediate or interval requirements: an episode may finish in the goal region despite violating them. The \emph{No temporal filter} training variant removes event-order and timing checks but retains spatial, stability, and process checks. \emph{Terminal-only filter} retains only final-frame goal conditions. Both alter training acceptance, while the final native task checker and full process audit remain unchanged.
+
+The generator receives \emph{localized failure reasons}: the failed predicate, linked call and observation timestamps, and supporting measurements. This evidence can distinguish an early release from an incorrectly resolved destination. \emph{No reason (binary feedback)} replaces this packet with one episode pass flag while retaining the code interface, initial task information, and proposal budget. Unknowns are non-passes for search and remain separate in the ledger.
+
+With $\initpolicy$ frozen, the generator edits the incumbent using its cumulative development history. Writable operations include object binding, approach, release timing, observation requests, and recovery routines. Candidate and incumbent start from matching scene records. \textcolor{idealred}{Selection ranks verified success, eligible yield, failed calls, and action cost lexicographically; only a strict improvement replaces the incumbent. Invalid and repeated proposals consume their slots.} The output is a frozen $\hstar$, or $\hzero$ when no candidate qualifies.
+
+\paragraph{Linking a diagnosis to a change.}
+A failed hold check identifies when a placement became invalid, but does not establish whether the cause was the target, transport path, or release. A proposed repair must name an executable change, such as a wait before release under an observable condition. The next trace must show whether that branch fired, what command changed, and whether the required relation then persisted. A successful endpoint with no triggered modification supplies no evidence for that proposed mechanism.
+
+\paragraph{Retaining gains and regressions.}
+For a matched development set $D$, let $v_i(H)$ indicate full verification in scene $i$. For incumbent $P$ and candidate $C$, record
+\begin{equation}
+ \begin{aligned}
+ W&=\{i:v_i(P)=0,\ v_i(C)=1\},\\
+ L&=\{i:v_i(P)=1,\ v_i(C)=0\}.
+ \end{aligned}
+\end{equation}
+The verified rate changes by $(|W|-|L|)/|D|$. The same accounting is applied separately to native task success, which supplies the reported SR contrasts. Keeping both sets reveals an edit that recovers a placement but breaks an earlier ordering success.
+
+\begin{idealtext}
+Recursive search inherits the retained code and cumulative development evidence. A fresh-start control receives $\hzero$ and the initial diagnoses, with the same generator, writable interface, and proposal slots. Replay fingerprints detect locally redundant edits without asserting global program equivalence. A disjoint selection set precedes freezing; collection and test outcomes never return to the generator.
+\end{idealtext}
+
+\subsection{Learning from verified self-generated trajectories}
+\label{sec:rft}
+An executor may rescue an episode without creating a new policy decision. We retain the student's original emitted call as its target; an internally substituted object or pose cannot replace that label. A later autonomous observation request can supply a new target when its actual input and return are available. Let $V(\tau)$ be the full verification verdict and $A(\tau)$ indicate a reconstructable model-visible history with attributable emissions. Eligibility and collection yield are
+\begin{equation}
+ e(\tau)=\mathbf{1}\{V(\tau)=\mathrm{pass}\}A(\tau),
+ \qquad \widehat y=\frac{1}{N}\sum_{i=1}^{N}e(\tau_i).
+\end{equation}
+The denominator includes all attempted episodes. A successful placement with a missing input image contributes to task SR but not to an eligible training record. This rule yields $\mathcal D^+$, a subset of successful experience.
+
+Distillation and rejection-sampling fine-tuning (RFT) share a masked token objective:
+\begin{equation}
+ \mathcal L(\theta;q)=-\mathbb E_{(x,y)\sim q}
+ \frac{\sum_j m_j\log\pi_\theta(y_j\mid x,y_{<j})}{\sum_j m_j}.
+ \label{eq:rft}
+\end{equation}
+The mask $m_j$ selects assistant tokens. Distillation samples demonstrations; RFT samples $q=\lambda q_{\rm orig}+(1-\lambda)q_+$, mixing original records with eligible student trajectories. The replay fraction is $\lambda$. Verification selects records and never becomes a hindsight action label. Low-rank updates produce $\finalpolicy$ while $\hstar$ stays frozen.
+
+The update may be repeated with the current student collecting and accumulating further eligible trajectories; every record retains its generating checkpoint. \emph{No RFT} instead deploys $\initpolicy$ with $\hstar$. To separate update scheduling from changing data, \emph{One RFT round} uses the same precollected records and total token updates as the staged control. This ablation tests a fixed-data schedule; repeated fresh sampling is a separate method option.
+
+\paragraph{Matching data and restoring the executor.}
+The equal-data comparison collects with the same $\initpolicy$ under $\hzero$ and $\hstar$, using a common task--scene schedule. Both sources retain the same task quotas after verification and deduplication. \textcolor{idealred}{Each supplies 160 records across seven tasks. Three stages expose disjoint groups of 54/53/53 records; the one-round control shuffles their union with matched supervised-token exposure. Three paired training seeds start from the same checkpoint and optimizer settings.}
+
+Let $\pi_{\rm orig}$ be trained on original-tool data and $\finalpolicy$ on evolved-tool data. Writing $S(\pi,H)$ for native task SR, the retained data benefit is
+\begin{equation}
+ \Delta_{\rm data}=S(\finalpolicy,\hzero)-S(\pi_{\rm orig},\hzero).
+\end{equation}
+Both students use the same executor, so this contrast changes only the training source. Comparing $\initpolicy$ with both harnesses measures the immediate tool effect; comparing $\finalpolicy$ with both measures the additional deployment benefit. Full-verifier acceptance and training eligibility remain separate from task SR.
+
+\paragraph{Episode state and execution attribution.}
+Harness memory is reset at the episode boundary. Within an episode, its cached object bindings and recovery state evolve only from the observations and returns exposed by the interface. A paired reset restores the physical arrangement and the initial decision history; matching the instruction alone would not control this state. Before dispatch, we store the student's emitted request. After dispatch, we store the realized commands and their actual returns separately. Joining these records by episode, call, and event order allows a trace to expose a changed target, a repeated approach, or a delayed release without overwriting the original decision. The policy receives the executed return on its next turn, while later evaluator judgments remain outside its input. This separation supplies both an executable diagnostic record for search and an attributable prediction target for learning.
+
+\par\medskip\noindent
+\begin{minipage}{\columnwidth}
+\small\setlength{\tabcolsep}{3pt}\hrule\smallskip
+\textbf{Procedure 1: Term optimization and evaluation}\\[2pt]
+\textbf{Inputs:} teacher records, original harness $\hzero$, fixed predicates, disjoint scene splits, and search/update budgets.\\
+\begin{tabular}{@{}p{.05\linewidth}p{.91\linewidth}@{}}
+1 & Distill $\initpolicy$ using recorded assistant targets.\\
+2 & Initialize the incumbent to $\hzero$ and collect development diagnoses.\\
+3 & Propose code edits from the incumbent and accumulated evidence.\\
+4 & Execute candidate and incumbent from matched development states.\\
+5 & Retain gains, regressions, and costs; accept only an improving candidate. Repeat within the proposal budget.\\
+6 & Select and freeze $\hstar$ before collecting training data.\\
+7 & Collect with $\initpolicy$ under both harnesses; verify, attribute, and task-match the retained records.\\
+8 & Train $\pi_{\rm orig}$ and $\finalpolicy$ with matched update budgets.\\
+9 & Evaluate SFT, Tools, RFT-H0, RFT-Evo, and Full on the frozen test scenes.\\
+\end{tabular}\\[2pt]
+\textbf{Outputs:} frozen policies and harnesses, paired outcomes, and the data-source comparison under $\hzero$.
+\smallskip\hrule
+\end{minipage}\par\medskip

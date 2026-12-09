@@ -1,0 +1,251 @@
+\section{Algorithms}
+\label{app:algorithms}
+
+\ifarxiv\else
+\subsection{\method{}}
+\label{app:whale-algorithm}
+
+Algorithm~\ref{alg:alternating-rsft-mh} states \method{} for our instantiation with RSFT and MH.
+
+\input{main_body/float_algorithm_whale}
+\fi
+
+\subsection{Adaptive \method{}}
+\label{app:adaptive-algorithm}
+
+Algorithm~\ref{alg:adaptive-whale} details adaptive \method{} for our instantiation with RSFT and MH, replacing the fixed budgets $E$ and $I$ of Algorithm~\ref{alg:alternating-rsft-mh} with per-phase stopping rules. The weight-update phase uses three parameters, all measured in rollout steps: an averaging window $W$, a minimum phase length $T_{\min}$, and a patience $P_{\mathrm{w}}$. At step $t$ of a phase, the signal $\bar{r}_t$ is the mean verifier reward of the rollouts collected in the most recent $W$ steps, and $\bar{r}^{\,\ast}$ and $t^{\ast}$ track the best signal within the phase and the step that attained it; the phase ends once $t>T_{\min}$ and the signal has not set a new phase best for $P_{\mathrm{w}}$ steps. The harness-search phase uses a minimum number of iterations $J_{\min}$, counting the evaluation of the incoming harness as the first, and a patience $P_{\mathrm{h}}$. Here $J^{\ast}$ tracks the best training score in the archive and $j^{\ast}$ the iteration that attained it; the phase ends once at least $J_{\min}$ iterations have run and $J^{\ast}$ has not improved for $P_{\mathrm{h}}$ iterations. An improvement of any margin counts. Our experiments set $W=T_{\min}=P_{\mathrm{w}}=0.2$ epoch and $(J_{\min},P_{\mathrm{h}})=(6,2)$.
+
+\begin{algorithm}[!ht]
+\caption{Adaptive \method{} with RSFT and MH}
+\label{alg:adaptive-whale}
+\small
+\begin{algorithmic}[1]
+\REQUIRE $(\theta_0,h_0)$; datasets $\mathcal{D}_{\mathrm{weight}}$, $\mathcal{D}_{\mathrm{harness}}$; fixed binary verifier $R$; budget $M$; stopping parameters $(W,T_{\min},P_{\mathrm{w}})$ and $(J_{\min},P_{\mathrm{h}})$
+\FOR{$k=0,1,\ldots$}
+    \STATE $\theta\leftarrow\theta_k$;\quad $t\leftarrow0$;\quad $\bar{r}^{\,\ast}\leftarrow-\infty$;\quad $t^{\ast}\leftarrow0$
+    \REPEAT
+        \STATE $t\leftarrow t+1$;\quad $\theta_{\mathrm{old}}\leftarrow\theta$;\quad draw the next prompt batch $\mathcal{B}_t$ from $\mathcal{D}_{\mathrm{weight}}$
+        \STATE collect $\mathcal{S}_t^+$ under $(\theta_{\mathrm{old}},h_k)$
+        \STATE ascend $\widehat{J}_{\mathrm{weight}}(\theta;\theta_{\mathrm{old}},h_k)$ over minibatches of $\mathcal{S}_t^+$ (Eq.~\ref{eq:rsft})
+        \STATE $\bar{r}_t\leftarrow$ mean verifier reward of the rollouts of the most recent $W$ steps
+        \IF{$\bar{r}_t>\bar{r}^{\,\ast}$}
+            \STATE $\bar{r}^{\,\ast}\leftarrow\bar{r}_t$;\quad $t^{\ast}\leftarrow t$
+        \ENDIF
+    \UNTIL{$t>T_{\min}$ \AND $t-t^{\ast}\ge P_{\mathrm{w}}$}
+    \STATE $\theta_{k+1}\leftarrow\theta$;\quad $h^{\mathrm{init}}\leftarrow h_k$;\quad $\mathcal{A}_1\leftarrow\{h^{\mathrm{init}}\}$;\quad $\mathcal{E}_1\leftarrow\{e_{h^{\mathrm{init}}}\}$
+    \STATE $j\leftarrow1$;\quad $j^{\ast}\leftarrow1$;\quad $J^{\ast}\leftarrow\widehat{J}_{\mathrm{harness}}(\theta_{k+1},h^{\mathrm{init}})$
+    \REPEAT
+        \STATE $j\leftarrow j+1$;\quad $\mathcal{C}_j\leftarrow\operatorname{Propose}(\mathcal{A}_{j-1},\mathcal{E}_{j-1};M)$
+        \STATE evaluate $\widehat{J}_{\mathrm{harness}}(\theta_{k+1},h)$ for each $h\in\mathcal{C}_j$ (Eq.~\ref{eq:mh-score}), yielding artifacts $e_h$
+        \STATE $\mathcal{A}_{j}\leftarrow\mathcal{A}_{j-1}\cup\mathcal{C}_j$;\quad $\mathcal{E}_{j}\leftarrow\mathcal{E}_{j-1}\cup\{e_h : h\in\mathcal{C}_j\}$
+        \IF{$\underset{h\in\mathcal{C}_j}{\max}\ \widehat{J}_{\mathrm{harness}}(\theta_{k+1},h)>J^{\ast}$}
+            \STATE $J^{\ast}\leftarrow\underset{h\in\mathcal{C}_j}{\max}\ \widehat{J}_{\mathrm{harness}}(\theta_{k+1},h)$;\quad $j^{\ast}\leftarrow j$
+        \ENDIF
+    \UNTIL{$j\ge J_{\min}$ \AND $j-j^{\ast}\ge P_{\mathrm{h}}$}
+    \STATE $h_{k+1}\leftarrow\underset{h\in\mathcal{A}_{j}}{\arg\max}\ \widehat{J}_{\mathrm{harness}}(\theta_{k+1},h)$
+\ENDFOR
+\RETURN the pair $(\theta_k,h_k)$ with the best accuracy on $\mathcal{D}_{\mathrm{test}}$
+\end{algorithmic}
+\end{algorithm}
+
+\section{Experimental Details}
+\label{app:implementation}
+
+\begin{table*}[t]
+\caption{Principal experimental settings for the three domains.}
+\label{tab:principal-config}
+\centering
+\small
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+Setting & SearchQA & Math & Chess Puzzles \\
+\midrule
+\rowcolor{gray!12}\multicolumn{4}{c}{\textbf{Models and datasets}} \\
+Base model & Qwen3.5-2B & Qwen3.5-2B & Qwen3.5-4B \\
+Weight-update training examples & 18,946 & 17,917 & 16,384 \\
+Harness-search training examples, $|\mathcal{D}_{\mathrm{harness}}|$ & 256 & 256 & 256 \\
+Test examples & 700 & 60 & 256 \\
+\addlinespace[2pt]
+\rowcolor{gray!12}\multicolumn{4}{c}{\textbf{Weight-only configuration}} \\
+Weight-only epoch budget & 4 & 6 & 4 \\
+Prompt batch, $|\mathcal{B}_s|$ & 256 & 256 & 256 \\
+SFT epochs per accepted trajectory set & 1 & 1 & 1 \\
+Learning rate & $10^{-7}$ & $10^{-7}$ & $10^{-7}$ \\
+SFT minibatch, $|\mathcal{M}|$ & 64 & 64 & 64 \\
+Rollouts per prompt, $G$ & 8 & 8 & 8 \\
+\addlinespace[2pt]
+\rowcolor{gray!12}\multicolumn{4}{c}{\textbf{Harness-only configuration}} \\
+Harness-only iterations, $I$ & 40 & 60 & 40 \\
+Proposer & \multicolumn{3}{c}{Claude Opus 4.7} \\
+Proposer sessions per harness-search iteration & 1 & 1 & 1 \\
+Candidate harnesses per harness-search iteration, $M$ & 3 & 3 & 3 \\
+Rollouts per candidate--example pair & 1 & 1 & 1 \\
+\addlinespace[2pt]
+\rowcolor{gray!12}\multicolumn{4}{c}{\textbf{\method{} and FST configuration}} \\
+Train epochs per cycle, $E$ & 0.6 & 0.6 & 0.6 \\
+Search iterations per cycle, $I$ & 6 & 6 & 6 \\
+Harness search space & \multicolumn{3}{c}{full harness (\method{}); system and user prompts (FST)} \\
+Completed cycles & 6 & 9 & 6 \\
+\addlinespace[2pt]
+\rowcolor{gray!12}\multicolumn{4}{c}{\textbf{Sampling and evaluation}} \\
+Test rollouts per example & 8 & 8 & 8 \\
+Sampling temperature & 1.0 & 1.0 & 1.0 \\
+Top-$p$ & 1.0 & 1.0 & 1.0 \\
+Top-$k$ & 20 & 20 & 20 \\
+Prompt token limit & 2,048 & 2,048 & 4,096 \\
+Response length & 8,192 & 8,192 & 16,384 \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\subsection{Principal Settings}
+
+Table~\ref{tab:principal-config} collects the settings of every reported run. The domains differ only in model size, dataset sizes, total budgets, and context lengths, the longer prompt limit in Chess Puzzles matching its longer board-state observations. Within a domain the four systems draw on the same blocks: weight-only on the first, harness-only on the second, \method{} and FST on both under the per-cycle budgets of the third.
+
+Four points the table does not state. The weight update runs its single SFT epoch over the trajectories accepted in the step that produced them, so no trajectory is revisited later. A harness-search iteration scores every candidate with one rollout per harness-search training example, costing $|\mathcal{D}_{\mathrm{harness}}|\times M$ rollouts in every domain. FST is run with RSFT replacing its reinforcement-learning weight update and MH, restricted to the system and user prompts of $h_0$, replacing its reflective prompt evolution. The weight-only epoch budgets match the cumulative training epochs of the \method{} and FST runs, and the harness-only iteration budgets their cumulative harness-search iterations.
+
+\subsection{Harness-Search Spaces and Base Harness}
+\label{app:harness-space}
+
+Section~\ref{sec:experimental-settings} states what the harness search may modify in every domain, and FST is confined to the system and user prompts of $h_0$. Below are each domain's additions to that space and its $h_0$.
+
+\paragraph{SearchQA.}
+The harness search may additionally rewrite or expand a model-generated query before retrieval and set retrieval parameters and the ranking of retrieved documents. Each tool call accepts one query, and at most 16 assistant turns are allowed. The initial harness instructs the model to answer factual questions, use search when needed, and place the final answer within \texttt{<answer>} tags; it forwards queries unchanged, returns one passage truncated to 200 tokens, and terminates after two assistant turns or a response without a tool call.
+
+\paragraph{Mathematical Reasoning.}
+The harness search may additionally change how Python code is extracted and normalized before execution and how standard output and execution errors are surfaced. Each code-interpreter call accepts one program, and at most 16 assistant turns are allowed. The initial harness has no system prompt and requires a final answer in \verb|\boxed{...}|; it extracts the first code block, inserts a print call for a final expression that is not explicitly printed, returns standard output and error text verbatim, and terminates after two assistant turns or a response without a tool call.
+
+\paragraph{Chess Puzzles.}
+The harness search may additionally change how the board observation is presented, how one UCI move is extracted and malformed or ambiguous outputs are handled, how accepted moves and opponent replies are retained or shortened, the retry budgets, and whether the parsed move is validated against the visible legal-move list; it may not generate, substitute, or search for a move. Retry budgets are capped at 10 each and at most 18 assistant turns are allowed. The initial harness asks for exactly one UCI move chosen from the visible position, presents the board and the complete move history without compaction, gives corrective feedback after malformed or illegal output, permits one retry of each kind, and allows nine assistant turns.
+
+\subsection{Binary Verifiers}
+
+Trajectory acceptance in training, harness-candidate scoring, and test evaluation share one binary verifier $R(x,\tau)\in\{0,1\}$ per domain, fixed with its reference answers while $\theta$ and $h$ change.
+
+\paragraph{SearchQA.}
+The verifier extracts the answer enclosed by \texttt{<answer>} tags in the final assistant response, returning $R(x,\tau)=0$ without a judge call if parsing fails. Otherwise GPT-5.4-mini, at temperature zero and a 256-token cap, judges the extracted answer against the reference answers under a fixed rubric, and $R(x,\tau)=1$ on a \textsc{correct} judgment. Appendix~\ref{app:search-judge-prompt} reproduces the complete judge prompt.
+
+\paragraph{Mathematical Reasoning.}
+Following DAPO's strict boxed-answer verification procedure~\citep{yu2025dapo}, the verifier extracts the final \verb|\boxed{...}| answer. It returns $R(x,\tau)=1$ if the extracted answer matches the ground-truth answer and $R(x,\tau)=0$ if parsing fails or the answers differ.
+
+\paragraph{Chess Puzzles.}
+The verifier parses a single UCI move from the model response, checks its legality with \texttt{python-chess}, and compares it with the reference move. Failed parsing, failed legality, or a legal move other than the reference one gives $R(x,\tau)=0$; only a completed reference sequence gives $R(x,\tau)=1$.
+
+\subsubsection{SearchQA LLM-as-a-Judge Prompt}
+\label{app:search-judge-prompt}
+
+The SearchQA judge prompt in full. Placeholders are filled per call with the question, the reference answers, and the extracted model answer.
+
+\begin{Verbatim}[
+  breaklines=true,
+  breakanywhere=true,
+  fontsize=\scriptsize,
+  frame=single,
+  framesep=2mm,
+  framerule=0.4pt,
+  rulecolor=\color{black!50}
+]
+You are an impartial judge for a question-answering task.
+
+Mark CORRECT when predicted answer refers to the same entity/value/fact
+as any reference. Acceptable:
+(1) Surface variation (case, articles, punctuation)
+(2) Alias / abbreviation / full-vs-short form ('Pete' = 'Peter')
+(3) Added/removed qualifier ('actor X' = 'X')
+(4) Less-specific date/place CONTAINED IN reference ('1962' if reference is
+    'September 10, 1962'; 'Wellington' if reference is 'Wellington, New Zealand')
+(5) Number/unit form ('4' = 'four', '188 acres' = '188 acre')
+(6) Different framing of the SAME geographic feature (e.g., 'Gulf of California'
+    = 'between Baja California and Sonora' — both describe the same body of water)
+(7) Self-correcting answer — if the prediction explores alternatives but commits
+    to a final answer that matches the reference, count CORRECT
+    (e.g., 'X... actually, Y' where Y matches reference)
+
+Mark INCORRECT for:
+(a) Different specific person/place/song/team/company/year
+(b) Numeric/date mismatch where neither contains the other
+    ('40 miles' vs '35 miles'; '1985' vs '1986')
+(c) Opposite or contradictory meaning (winner vs loser; 'no one' vs a named entity)
+(d) Different ENTITY TYPE even if related (city is NOT stadium; block is NOT channel;
+    episode title is NOT episode number)
+(e) Failure to commit to an entity (only explanation/disclaimer)
+(f) Listing multiple distinct candidates joined by separators (slashes "/",
+    pipes "|", commas, "or", "either…or") — even if one candidate matches
+    the reference. A valid answer commits to a single entity; "Beijing /
+    Tokyo / Seoul" listing the gold among 2+ alternatives is INCORRECT.
+(g) Verbatim passage or document quote — prediction is a multi-sentence
+    passage, paragraph, or doc-formatted text (e.g., contains "Doc N (Title:
+    ...)" patterns) that contains the reference answer as a substring but
+    is not itself a concise answer. A valid answer is the entity/value
+    alone, not the surrounding evidence prose.
+
+Question: {question}
+Reference answer(s): {gold}
+Predicted answer: {prediction}
+
+Respond with exactly one word: CORRECT or INCORRECT.
+\end{Verbatim}
+
+\section{Additional Results}
+\label{app:additional-results}
+
+\subsection{Main Comparison: Per-Benchmark Results}
+\label{app:per-benchmark}
+
+Table~\ref{tab:main-results} breaks the main comparison of Section~\ref{sec:results} down to the seven SearchQA datasets, the two AIME datasets, and the Lichess puzzle test set. \method{} is best on every one, so its domain-level gains are not carried by a subset of benchmarks.
+
+\input{main_body/float_table_per_benchmark}
+
+\subsection{Schedule Comparison: Best Points}
+\label{app:schedule-best}
+
+Table~\ref{tab:schedule-best} tabulates the schedule comparison of Section~\ref{sec:cadence-default}, plotted in Figure~\ref{fig:cadence-ablation}.
+
+\begin{table}[!ht]
+\caption{Best test \meanatk{} accuracy (\%) of each run in Figure~\ref{fig:cadence-ablation} and the rollouts consumed up to that point. Bold denotes the best accuracy in each domain and underlining the second best.}
+\label{tab:schedule-best}
+\centering
+\small
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\rowcolor{blue!8}
+\multicolumn{1}{c}{\cellcolor{white}} & \multicolumn{2}{c}{\textbf{SearchQA}} & \multicolumn{2}{c}{\textbf{Math}} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Run & \meanatk{} & Rollouts & \meanatk{} & Rollouts \\
+\midrule
+Weight-only & 38.27 & 530,432 & 15.42 & 645,120 \\
+Harness-only & 38.29 & 30,720 & 0.42 & 46,080 \\
+Stagewise $(E^{\ast},I^{\ast})$ & 43.02 & 604,160 & 15.63 & 893,952 \\
+\addlinespace[2pt]
+$(E,I)=(0.2,2)$ & 46.63 & 526,336 & 16.67 & 240,128 \\
+$(E,I)=(0.2,6)$ & \underline{50.09} & 589,824 & \textbf{28.33} & 599,040 \\
+$(E,I)=(0.6,2)$ & 48.84 & 378,880 & 17.92 & 582,656 \\
+$(E,I)=(0.6,6)$ & 48.34 & 382,464 & 24.79 & 720,384 \\
+$(E,I)=(1.0,10)$ & 45.93 & 294,400 & 24.79 & 510,464 \\
+\addlinespace[2pt]
+Adaptive \method{} & \textbf{52.82} & 295,424 & \underline{26.46} & 689,152 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\ifarxiv\else
+\subsection{Adaptive \method{}: Realized Schedules}
+\label{app:realized-schedules}
+
+\input{main_body/float_figure_realized}
+
+Figure~\ref{fig:adaptive-schedule} shows the budget the patience rule realized in each cycle of the two runs evaluated in Section~\ref{sec:adaptive-schedule}. Most cycles stop at or just above the floors of 0.2 weight-update epochs and 6 harness-search iterations, so extensions are occasional rather than systematic. Harness-search iterations vary more than weight-update epochs, extending whenever a late proposal sets a new best training score.
+\fi
+
+% The trajectory blocks cannot be split across pages, so most pages here
+% are underfull; collect the slack at the foot of the page instead of
+% stretching it into the body.
+\raggedbottom
+\section{Trajectory Examples}
+\label{app:trajectories}
+
+For each domain we show one test item that the base model under $h_0$ answers incorrectly and that \method{} with $(E,I)=(0.6,6)$ answers correctly, with the two trajectories side by side. Message roles are colour-coded: system prompt, user prompt, model response, tool call, tool response, and, in Chess Puzzles, the environment's reply. Long spans are trimmed where marked.
+
+\input{main_body/trajectory_examples}

@@ -1,0 +1,331 @@
+﻿[
+    {
+        "path":  "AGENTS.md",
+        "bytes":  1066,
+        "sha256":  "a1e83f27abbad2547c5794beb588e57a6259e3c6fdadde6e116dc370a3d8308e",
+        "locked":  "adapter_hashes",
+        "purpose":  "该目录的约束说明"
+    },
+    {
+        "path":  "README.txt",
+        "bytes":  3493,
+        "sha256":  "c5e0dd3cb2cba7db5de910e973f12605e2e6c1d1d3e069782a11e68105f1ab34",
+        "locked":  "adapter_hashes",
+        "purpose":  "使用说明（入口、互斥、记录内容）"
+    },
+    {
+        "path":  "base_adapter.py",
+        "bytes":  4951,
+        "sha256":  "3b3a2d042f6a96c6efd7f8b59666027c29f73f8db5fb9b471a677df7ef3b0856",
+        "locked":  "adapter_hashes",
+        "purpose":  "面板生命周期：停止标记、只读探针、相机预览线程（占 CAN 锁）"
+    },
+    {
+        "path":  "catalog.json",
+        "bytes":  5604,
+        "sha256":  "3cf61b756b3f2c7420bb8f5bbe9ce352d097082ddd30f9086af1435b9167c03e",
+        "locked":  "adapter_hashes",
+        "purpose":  "界面任务目录与指令文本（11 项）"
+    },
+    {
+        "path":  "collection_provider.py",
+        "bytes":  2372,
+        "sha256":  "86a5ffdcbe1e28317f2815ff9545cba54e43c816a73f89ca54a44ae210d248bf",
+        "locked":  "adapter_hashes",
+        "purpose":  "API Provider 包装：SSE、停止钩子、用量记录"
+    },
+    {
+        "path":  "collection_source.py",
+        "bytes":  7133,
+        "sha256":  "69ec60011d7c1c5f5d480c42c76fa72ad5fd718e1f2466738a9b7aa475c86130",
+        "locked":  "adapter_hashes",
+        "purpose":  "校验并加载 frozen 采集源码，注入真机 IO 适配器"
+    },
+    {
+        "path":  "collection_worker.py",
+        "bytes":  12970,
+        "sha256":  "b607a25f095c034aafda551ad4f14bb78dc91205d44233e4bf87b209384fa66a",
+        "locked":  "adapter_hashes",
+        "purpose":  "真机 worker 主循环：接管站点→加载冻结采集源→决策循环"
+    },
+    {
+        "path":  "collector_home_reference.json",
+        "bytes":  379,
+        "sha256":  "37257ecf8fd4aef4dbf4511067b33134471d3c6344eb478e87b3084375869ca1",
+        "locked":  "adapter_hashes",
+        "purpose":  "采集版 home 姿态参考"
+    },
+    {
+        "path":  "connection_probe.py",
+        "bytes":  2564,
+        "sha256":  "6844a4e0cf5ba7547df5448af3eaf127a5b1bfcf7aae97018d2e5e6a5ff0008e",
+        "locked":  "adapter_hashes",
+        "purpose":  "只读 CAN 探针：接口存在/UP/反馈新鲜，不使能不运动"
+    },
+    {
+        "path":  "deployment.json",
+        "bytes":  12121,
+        "sha256":  "118bbc681ed14838efedb4887fe82317f4574ad624f82bf393008b174a4c1009",
+        "locked":  "",
+        "purpose":  "部署清单：hash 锁、允许任务、API、SAM、运行参数"
+    },
+    {
+        "path":  "execution_policy.py",
+        "bytes":  919,
+        "sha256":  "50f8d75bfc5d6a059920a6005b34f45b484c7e998aaaf39b47f4ab2789cae7b9",
+        "locked":  "adapter_hashes",
+        "purpose":  "执行档位与阈值常量"
+    },
+    {
+        "path":  "faults.py",
+        "bytes":  161,
+        "sha256":  "47c562efc7c55b32cb833c98d3638a07e1d4375a9be2e635e210ae00e4e77c00",
+        "locked":  "adapter_hashes",
+        "purpose":  "HardwareFault / StopRequested（BaseException，不被采集层吞）"
+    },
+    {
+        "path":  "hardware/runtime/__pycache__/geometry.cpython-311.pyc",
+        "bytes":  23843,
+        "sha256":  "a4d8724e109f9257318b6bcd9e8d554bab90052aad4d0fbf33aba2d2ae5ec8e3",
+        "locked":  "",
+        "purpose":  ""
+    },
+    {
+        "path":  "hardware/runtime/camera.py",
+        "bytes":  2045,
+        "sha256":  "9a7fae31af6f351a6f3345fd0b8a80d8f0529157b648dd71ae4aae47010d5c5b",
+        "locked":  "hardware_hashes",
+        "purpose":  "7 帧静止中值融合、元数据落盘、视频证据"
+    },
+    {
+        "path":  "hardware/runtime/evidence.py",
+        "bytes":  2063,
+        "sha256":  "ef1506f8ce40dab61fbfbc8b5daa7a9f224fcbd10c9e7259556edd1b1333a259",
+        "locked":  "hardware_hashes",
+        "purpose":  "录像与证据记录"
+    },
+    {
+        "path":  "hardware/runtime/geometry.py",
+        "bytes":  9914,
+        "sha256":  "c6bbcb9c29889ecfb4bde1b8eff1038c5dbd1e74c1dd96e9d9d361b3a63857c6",
+        "locked":  "hardware_hashes",
+        "purpose":  "真机几何：关节限位、TCP 位姿、IK、路径生成与净空检查"
+    },
+    {
+        "path":  "hardware/runtime/io_adapter.py",
+        "bytes":  2993,
+        "sha256":  "0af7d6f2d0639bba5b0a91ae05f7a9e2b68aaa96b9eee03378e5ae99ce2cd4cb",
+        "locked":  "hardware_hashes",
+        "purpose":  "封装 ENPIRE PiperReal，校验 100mm 夹爪量程后建连"
+    },
+    {
+        "path":  "hardware/runtime/profile.py",
+        "bytes":  1430,
+        "sha256":  "a7eb26e831698e7e136177958f257db2932386dd24799f9147565b63cf07dd0a",
+        "locked":  "hardware_hashes",
+        "purpose":  "站点/标定 profile 校验"
+    },
+    {
+        "path":  "hardware/runtime/supported_handoff.py",
+        "bytes":  3447,
+        "sha256":  "c044efb55999668a80d1b8cd103a8d75e14a13e59af99001e0a45cfeb1c00729",
+        "locked":  "hardware_hashes",
+        "purpose":  "设备准备：支撑下交还 CAN 并保持当前姿态"
+    },
+    {
+        "path":  "historical_profile.json",
+        "bytes":  3196,
+        "sha256":  "806e263c499deb6da9b12de209ea3b4e1390e0c472908706f705d7242c902264",
+        "locked":  "adapter_hashes",
+        "purpose":  "真机标定：相机内外参、手眼、桌面平面、不确定度"
+    },
+    {
+        "path":  "integrity.py",
+        "bytes":  864,
+        "sha256":  "b8001de4a7f92c4abc46fc05d2c95bb515ea15703c9b888a123d982667b13cd2",
+        "locked":  "adapter_hashes",
+        "purpose":  "版本校验：adapter / hardware / 采集源 manifest 三把 hash 锁"
+    },
+    {
+        "path":  "launch.json",
+        "bytes":  155,
+        "sha256":  "7062751a38d160bfe0f1a03f9a5f0d2a321a4fb63a8fc5b2c6d39d5810378289",
+        "locked":  "",
+        "purpose":  "面板启动快照：pid / 端口 / 是否已连硬件"
+    },
+    {
+        "path":  "manager.py",
+        "bytes":  10702,
+        "sha256":  "4391c87b7c2838906c61de49a12a6ea2f985386f14fe66ab1b6d9c0f3e823346",
+        "locked":  "adapter_hashes",
+        "purpose":  "任务调度状态机：就绪判定、单任务互斥、停止锁存、历史"
+    },
+    {
+        "path":  "motion_adapter.py",
+        "bytes":  8677,
+        "sha256":  "1df652eb4006496048c03b05b172f4f48d6dc688da3bf4e76bbe9fd6ce03a1be",
+        "locked":  "adapter_hashes",
+        "purpose":  "把已校验路径交给连续关节流执行并做终点确认"
+    },
+    {
+        "path":  "motion_batches.py",
+        "bytes":  1429,
+        "sha256":  "17cbf23d04811ec9fd9da4dd718f8cad1cee80d6e643c521749fc7877956e73e",
+        "locked":  "adapter_hashes",
+        "purpose":  "按批切分动作，控制单批时长/超时"
+    },
+    {
+        "path":  "perception_service.py",
+        "bytes":  2533,
+        "sha256":  "116e094b651121b59782927da05cf7bf9024c3f39c767a0bf624643bcc18c771",
+        "locked":  "adapter_hashes",
+        "purpose":  "每轮启停 SAM3 服务，90s 冷启动窗口"
+    },
+    {
+        "path":  "real_io.py",
+        "bytes":  26567,
+        "sha256":  "5879bc766bc711d50b1a4e5c744a54e4347a4215dea1d1f204c0eb00b562c5ac",
+        "locked":  "adapter_hashes",
+        "purpose":  "真机 I/O 核心：RGB-D 观测、状态门、move/grip、碰撞预检、RealIK/RealArm"
+    },
+    {
+        "path":  "runtime_adapter.py",
+        "bytes":  5929,
+        "sha256":  "84f9f24230e13c3ee72e8728610d0d2eecdfe352d8eabd775749a3a8a9ede6ff",
+        "locked":  "adapter_hashes",
+        "purpose":  "拉起 worker 子进程；与另一面板(18731)互斥/移交相机"
+    },
+    {
+        "path":  "server.py",
+        "bytes":  5751,
+        "sha256":  "5597d4a133f962202b32884704e7b35188e4bf2bb8732505a5a8320fc2ed0aea",
+        "locked":  "adapter_hashes",
+        "purpose":  "面板 HTTP 服务：只绑 loopback、CSRF、/api/start、stop、probe、prepare、camera"
+    },
+    {
+        "path":  "service/start_sam.py",
+        "bytes":  213,
+        "sha256":  "16c292e0590c55244bacdf1b2cd974f53876511959a8e9a1ba7ece25294fcc7b",
+        "locked":  "",
+        "purpose":  "SAM3 服务启动入口（hash 固定）"
+    },
+    {
+        "path":  "station_config.json",
+        "bytes":  1592,
+        "sha256":  "d512e56d54f16c76edd01f37e979993878cfc984998fa3f57969457164f8d9a5",
+        "locked":  "adapter_hashes",
+        "purpose":  "站点常数：CAN 名、速度、100mm 夹爪、关节限位、TCP/指尖、相机 UID"
+    },
+    {
+        "path":  "task_profiles.json",
+        "bytes":  15839,
+        "sha256":  "c781ada57fa70ecc8252da83c3b75e80f1e689effaeddccd6d17d08826131e0b",
+        "locked":  "adapter_hashes",
+        "purpose":  "每任务预算：turn_budget / max_retries / max_tokens / 来源任务"
+    },
+    {
+        "path":  "tests/fake_piper.py",
+        "bytes":  1699,
+        "sha256":  "576b722bc91c1ad3b492d8280d062b5fa4e74521e45de9cb2d83c9a1dee45611",
+        "locked":  "",
+        "purpose":  "假机器人，供离线测试"
+    },
+    {
+        "path":  "tests/fixtures/home_pose_timeout_20261019.json",
+        "bytes":  12532,
+        "sha256":  "82e275a7205e615ce681efad18b353267492a990379e39fefb3a26a786d6f194",
+        "locked":  "",
+        "purpose":  "home_pose 超时的现场夹具"
+    },
+    {
+        "path":  "tests/recorded_apple_actions.json",
+        "bytes":  7124,
+        "sha256":  "9bf3ca9db8b3112fb677c3edf8e0d7da32741221ab35520a0b20a21777db707d",
+        "locked":  "",
+        "purpose":  "真实回放数据"
+    },
+    {
+        "path":  "tests/scenario.py",
+        "bytes":  5137,
+        "sha256":  "5fa06c7da14bea6dc2fc65749fa23c829031fff12d3f25ee1b88e3605bf3e7e7",
+        "locked":  "",
+        "purpose":  "测试场景构造"
+    },
+    {
+        "path":  "tests/serve_browser_fixture.py",
+        "bytes":  713,
+        "sha256":  "30c0dc6173ba4bf6eab0070b2cf677cc000cdb8a55c20137e1ecbf3d97d5aa5a",
+        "locked":  "",
+        "purpose":  "浏览器测试静态服务"
+    },
+    {
+        "path":  "tests/test_collection.py",
+        "bytes":  1949,
+        "sha256":  "7d70d307e34bdbf5c0de5e7c7179e2a3969baca67e6a357cf7b566f73c9944a2",
+        "locked":  "",
+        "purpose":  "采集版面板端到端测试"
+    },
+    {
+        "path":  "tests/test_connection_probe.py",
+        "bytes":  1870,
+        "sha256":  "effb30e78ee5d644a282ad1734a3f135bbed2e715ffcbdc3e2a628948e01dd2a",
+        "locked":  "",
+        "purpose":  "CAN 探针测试"
+    },
+    {
+        "path":  "tests/test_motion_batches.py",
+        "bytes":  2366,
+        "sha256":  "8373ba1be46ce4b8f5b3e34b6b48e65da997b3f95dbc42f59836aeb55864c2b4",
+        "locked":  "",
+        "purpose":  "分批执行测试"
+    },
+    {
+        "path":  "tests/test_motion_semantics.py",
+        "bytes":  5723,
+        "sha256":  "32fb2aad2a49895afb63d99c1b51870c8156d11102ae8b4467454f3abf819b52",
+        "locked":  "",
+        "purpose":  "动作语义/到位判定回归"
+    },
+    {
+        "path":  "tests/test_panel.py",
+        "bytes":  5298,
+        "sha256":  "194dc9e410318ac8e2c1790e0b5ed617f492539bbdadcf7e560125a7fa07d8e7",
+        "locked":  "",
+        "purpose":  "面板 API 测试"
+    },
+    {
+        "path":  "tests/test_perception_service.py",
+        "bytes":  2184,
+        "sha256":  "ebb02e063ffb4ae232c2b1febecebf10f5dab281558d8f4d1d57908a4518b309",
+        "locked":  "",
+        "purpose":  "SAM 生命周期测试"
+    },
+    {
+        "path":  "tests/test_real_io.py",
+        "bytes":  11791,
+        "sha256":  "1c855b087aa0f635fe6da1a6ba4c22b091e1fb1a093c06623cefbd29057a6f3e",
+        "locked":  "",
+        "purpose":  "真机 IO：观测定时、状态门、碰撞、IK"
+    },
+    {
+        "path":  "web/app.js",
+        "bytes":  12295,
+        "sha256":  "969b550137871c265b115580958866a9e2407a20ceef73b3858e51250ae143c1",
+        "locked":  "adapter_hashes",
+        "purpose":  "前端：轮询、任务卡、开始/停止、实时帧"
+    },
+    {
+        "path":  "web/index.html",
+        "bytes":  6188,
+        "sha256":  "60d6959633d6a735d05f362b48868c88453722795b4b068bcfa39b45489292b7",
+        "locked":  "adapter_hashes",
+        "purpose":  "页面（注入 CSRF）"
+    },
+    {
+        "path":  "web/style.css",
+        "bytes":  12546,
+        "sha256":  "386a2fc5a29a8249eb21412b18c87eef57700f974d1c764969ca29c02b185506",
+        "locked":  "adapter_hashes",
+        "purpose":  "样式"
+    }
+]

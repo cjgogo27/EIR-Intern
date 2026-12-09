@@ -1,0 +1,41 @@
+{
+  "id": "14403b82e6184fee824425e6ea809a84",
+  "kind": "simulation_checks",
+  "mode": "simulation",
+  "title": "天行者二号仿真检查",
+  "created_at": "2026-11-20T08:15:06.402495+00:00",
+  "status": "blocked",
+  "task_id": "default",
+  "events": [
+    {
+      "at": "2026-11-20T08:15:06.402495+00:00",
+      "title": "模型资料",
+      "status": "passed",
+      "detail": "已核对 63 个网格资源与 21 维关节映射"
+    },
+    {
+      "at": "2026-11-20T08:15:06.402495+00:00",
+      "title": "场景与 TCP",
+      "status": "passed",
+      "detail": "场景配置可读取，左右 TCP 变换已计算；尚未加载任务场景"
+    },
+    {
+      "at": "2026-11-20T08:15:06.402495+00:00",
+      "title": "仿真反馈",
+      "status": "passed",
+      "detail": "完整新鲜反馈"
+    },
+    {
+      "at": "2026-11-20T08:15:06.402495+00:00",
+      "title": "cuRoboV2",
+      "status": "passed",
+      "detail": "已选择 cuRoboV2；机器人规划适配待接入"
+    },
+    {
+      "at": "2026-11-20T08:15:06.402495+00:00",
+      "title": "抓放执行",
+      "status": "blocked",
+      "detail": "尚缺轨迹执行、虚拟相机与任务场景；当前不能启动 CaP 抓放"
+    }
+  ]
+}

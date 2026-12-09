@@ -1,0 +1,323 @@
+\section{Detailed Experimental Configuration}
+\begin{bodytext}
+\begin{revision}
+The main 450-scene evaluation contains 210 new scenes from seven distillation-source tasks and 240 scenes from eight tasks absent from those demonstrations. Search and RFT collection use the seven source-task families. The main test, four OOD sets, 60-scene selection set, collection pools, and development cases are disjoint at the scene level; scene disjointness does not imply task disjointness. The separate composition and object splits exclude their specified factors from project demonstrations and optimization. Foundation-model pretraining exposure is not established. Training seed 1 supplies the primary tables; other training seeds reuse the same scenes and are reported separately.
+\end{revision}
+
+Each episode records the task contract, action limits, initial physical state, initial model input, and initial predicates. These five records must agree within a pair, and the GPU UUID and runtime version are recorded. Native goals, ordering constraints, process events, and 31 post-terminal frames are independently checked. Technical interruptions retain their original partial records and consume resources; complete scientific failures are not rerun to improve a score.
+
+The generator is fixed across search arms. Each round uses four candidate slots; repeats and invalid proposals consume slots. The recursive arm inherits its parent and the cumulative development ledger, while restart proposals begin from $H_0$ with the initial diagnostic evidence. Selection uses development/selection evidence only. A diagnostic replay fingerprint is used for local deduplication, never as proof that programs are globally equivalent.
+
+Search, collection, and training costs are separate. \rev{A six-round search permits up to 288 development executions plus selection executions per family; invalid or repeated proposals can leave execution budget unused.} \rev{The six final student configurations and the intermediate RFT-stage1 snapshot are each evaluated on 450 scenes; the native-only teacher is an additional 450-scene evaluation. Exact configuration duplicates are reused only when their complete inference settings agree.} RFT requires three paired training seeds per data source; these costs are additional to initial SFT. The three-run search diagnostic is also additional to the primary run. Physical system, ablation, and external comparisons each require their own attempts; their totals must not be hidden inside the \rev{400-attempt primary cross}.
+\end{bodytext}
+
+\begin{bodytext}
+\input{tables/supplement/procedure}
+
+\subsection{Search and Optimization Settings}
+We use six search rounds with four proposals each, twelve source-development scenes per proposal, and a disjoint 60-scene selection set. Source duplicates and programs with identical outputs on development replay consume proposal slots; replay equivalence does not imply equivalence on unseen states. Each proposal receives the incumbent implementation, a cumulative ledger of development gains/losses, and trace-localized failure evidence. Selection uses strict improvement over the incumbent in verified success, then eligible yield, then failed calls and action cost. Task-wise regressions remain visible. We report simulator contact depth descriptively; it is not treated as a calibrated physical force limit.
+
+The recursive and restart arms share the interface, generator, observation permissions, and proposal budget defined in the main text. Hidden simulator fields remain evaluator-only.
+
+After tool selection, each data source receives 1,200 sampling attempts under the same initial student. We select 160 eligible records per source, matched across seven source tasks with quotas $(24,24,24,22,22,22,22)$. Equal-data updates use LoRA rank 16, scaling 32, learning rate $2\times10^{-5}$, \rev{one pass over each stage's disjoint record subset}, effective batch 16, and 25\% original-data replay. Three paired training seeds use identical quotas and optimizer budgets. A three-round update uses record quotas 54/53/53; the one-round control receives all 160 records and the same total token-update budget. Self-training labels are the student's emitted calls; unlogged substitutions or teacher-corrected actions are excluded.
+\end{bodytext}
+
+
+\subsection{Exact Ablation Interventions}
+\label{sec:ablationprotocol}
+\begin{bodytext}
+Each ablation changes the named component while retaining the task contracts and full evaluation criteria. Reason/event ablations change search feedback. Filter ablations change training selection from a common logged pool, retain the attribution requirement $A(\tau)$, and match retained task quotas. They do not change search scoring or final evaluation. If a pool cannot fill a task quota, the comparison is incomplete; adding selected test trajectories would change the protocol.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}p{0.24\linewidth}p{0.70\linewidth}@{}}
+\toprule
+Variant & Removed component and retained control \\
+\midrule
+No reason (binary feedback) & Replace failed-predicate identities, linked evidence, and measurements with one pass/non-pass flag. Keep the generator, code interface, initial task information, and proposal slots. \\
+No intermediate events & Hide the ordered emitted-call/command/return/observation records from the generator. Retain endpoints and failed-predicate summaries; keep complete evaluator logs. \\
+No temporal filter & Remove event-order and timing checks from training acceptance only. Retain spatial, stability-window, and process checks and attributable labels. \\
+Terminal-only filter & Use final-frame goal conditions for training acceptance. Omit intermediate and interval predicates; retain logging and attribution requirements. \\
+No RFT & Perform no student weight updates. Evaluate the initial student with the same selected harness. \\
+One RFT round & Use the same fixed pool of 160 records, replay allocation, and total supervised-token updates in one stage. The multi-stage arm partitions it into 54/53/53 records. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the fixed-data schedule comparison, the three record groups are disjoint and their union is the one-round pool. Records are not cumulatively replayed as new self-generated data at every stage. The staged arm exposes three task-balanced groups in order; the one-round arm shuffles all 160 records together. Optimizer state is carried across stages, and the same learning-rate schedule is indexed by cumulative update count. Supervised-token exposure, including original-data replay, is matched and logged; three stages do not receive three passes over the full pool. \rev{No fresh trajectories are collected by updated students in this comparison. Recollection would define a different experiment; the present 12-success difference from one-stage training is a schedule contrast and is not statistically significant under the paired analysis.}
+\end{bodytext}
+
+\subsection{Matched Collection Budgets}
+\begin{bodytext}
+The two sources are the initial student with $H_0$ and the same student with the selected, frozen $H_\star$. Each source receives 1,200 attempted episodes on the same seven source-task families: apple/juice ordering, basket pushing, red-object collection, can placement, drawer closing, cube removal from a tray, and shell game. The task--scene schedule, initial states, observation interface, decoding settings, and native per-task call limits are matched. The collection scenes are excluded from search, selection, and final testing.
+
+The budget counts attempted episodes, including failures and unknown outcomes; it is not a quota of successful demonstrations or a promise of identical GPU time. We separately record total compute, process violations, and eligible records in Table~\ref{tab:data_yield}. The 65 versus 68 GPU-hours therefore do not contradict the matched attempt budget. Search and initial SFT costs are excluded from these collection totals and reported separately.
+
+An eligible record requires successful verification, complete policy-visible observations, the student's original emitted calls, and the corresponding execution feedback. Executor-internal substitutions are not relabeled as student predictions. After deduplication, both training sets retain 160 records using the same seven-task quota vector $(24,24,24,22,22,22,22)$ in the task order above. Matching these quotas controls dataset size and task mixture; the trajectories themselves differ because the tools change execution. Three paired optimization seeds use the same starting checkpoint and update budget, and all resulting students are evaluated under $H_0$.
+\end{bodytext}
+\input{tables/supplement/data_yield}
+
+
+
+\section{Record Composition and Provenance}
+The historical initial-SFT export has the following composition; these are recorded counts, not new measurements.
+\input{tables/data}
+\begin{revision}
+The ordered training manifest matches all 1,041 exported rows and the frozen training-file hash. Its labels are 200 approved, 724 unreviewed, 90 needs-review and 27 rejected; all four groups, including the 27 rejected rows, were retained in checkpoint99 training. The independent review gate was bypassed, while structural/native-success export checks were retained. This confirms training inclusion, not quality approval. Removing the rejected rows would yield 1,014 candidates but still leave 814 unreviewed or needs-review records; only 200 already carry approved labels. A review-cleaned training comparison must re-audit records, preserve shared ancestry, retrain with a controlled budget and evaluate anew. Its outcome cannot be inferred by subtracting rows from the existing SR.
+\end{revision}
+\begin{bodytext}
+A completed provenance check links each demonstration action to the source teacher output and records branch ancestry. The check does not relabel an older rejected record as approved. \rev{The evaluated Astra reference uses $H_0$, the same 30-scene-per-task schedule and native call budgets. Teacher-specific latency and an equal-160-demonstration teacher-data training arm are not supplied.} The equal-data RFT contrast excludes new teacher labels and stores the original student emissions separately from any executor-internal actions.
+\end{bodytext}
+
+\section{Training-Seed Replication and Tool Removal}
+\begin{bodytext}
+\rev{Table~\ref{tab:training_seeds} reports the secondary native-endpoint original-harness test for each paired update. Primary-verifier outcomes for the additional seeds are not supplied.} The primary simulation tables use seed 1, and the other seeds test whether the data-source contrast reverses under another optimization seed. All seeds share 450 evaluation scenes; neither the seed count nor repeated conditions multiply the number of independent scene instances. Tool removal preserves the original schema and processor. No test-time adapter tuning is performed.
+\end{bodytext}
+\input{tables/supplement/training_seeds}
+
+\section{Multi-round Search and Mechanism Checks}
+\input{tables/supplement/search}
+\input{tables/supplement/mechanism}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/supplement/search.pdf}
+\caption{\textcolor{bodyblack}{Frozen search snapshots on a separate 120-scene suite. Lines show the median of three generator seeds; shaded bands are min--max ranges, not confidence intervals. The test suite is opened after search, and no test feedback enters proposals.}}
+\label{fig:search}
+\end{figure}
+
+\input{tables/supplement/rounds}
+\begin{bodytext}
+Three independent generator seeds use the same six-round budget. Frozen snapshots from rounds 1, 3, and 6 are evaluated once after all searches terminate. The reported min--max ranges describe these three runs rather than a confidence interval. At round 6 the recursive median is 55/120, compared with 49/120 for restart. Repeated testing of a growing pool to choose the best test score is disallowed.
+
+The source-pilot comparison improves 12/30 to 18/30 with seven gains and one loss. Table~\ref{tab:mechanism} reports the four-harness mechanism comparison. Branch activation alone is not evidence of usefulness: replay must show that it changes a command and the intended predicate. The complex-task pilot tests action ordering and search under partial observability, with four paired instances per task. These small development experiments provide localized mechanism evidence alongside the larger independent comparison.
+\end{bodytext}
+\input{tables/supplement/source}
+
+\input{tables/supplement/complex}
+
+\section{Complete Simulation and Transfer Counts}
+\input{tables/supplement/main}
+\input{tables/supplement/external}
+\input{tables/supplement/astra_reference_note}
+\begin{bodytext}
+\begin{revision}
+Full has 239/450 primary verifier passes (53.11\%), compared with SFT 130/450 (28.89\%). Its secondary native result is 257/450 (57.11\%), and 217 trajectories additionally meet training-attribution requirements. The three counts answer different questions. The supplied Astra 311/450 score is a native-only reference; a primary-verifier teacher score is not available.
+\end{revision}
+\end{bodytext}
+
+\input{tables/supplement/tasks}
+\rev{The main paper reports primary verified rates for the 15-task suite; the per-task native counts above remain a secondary diagnostic.} The figure below shows the four separate distribution shifts.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/supplement/ood.pdf}
+\caption{\textcolor{bodyblack}{\rev{Secondary native-endpoint crossed evaluation. Each split contains 120 scenes}, shared by all four conditions. The crossed conditions compare tool changes with the policy fixed and policy changes with the tools fixed. Exact counts are in the main-paper OOD table.}}
+\label{fig:ood}
+\end{figure*}
+\input{tables/supplement/external_tasks}
+
+\input{sections/evaluation_contract}
+\section{Verifier Reliability and Evaluator Access}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/supplement/audit.pdf}
+\caption{\textcolor{bodyblack}{\rev{Secondary native simulation endpoints and verifier audit. Left:} bars show the component configurations on the 450-scene suite. The native full-system bar uses 257/450; the dashed black line indicates the evaluated GPT-6 Astra teacher baseline (\textcolor{black}{69.11\%}). The Base/SFT bars show supplied evaluation results. Right: internally reported and independently audited passes on 200 episodes per condition. The report--audit discrepancy is separate from task completion.}}
+\label{fig:s_audit}
+\end{figure*}
+
+Table~\ref{tab:reliability} reports the class-wise reference audit; this section details its sampling and interpretation.
+\begin{bodytext}
+The reference audit stratifies spatial, temporal, stability, and process cases. Each class contains 100 adjudicated reference-positive and 100 reference-negative cases; the same underlying episode may contribute different predicates, so these are predicate cases rather than 800 independent robot trials. False positives and false negatives use their respective reference denominators. Unknown verdicts are tabulated independently, and an unresolved human disagreement is not treated as a correct verifier decision. Evaluation order hides the candidate identity until the reference verdict is locked.
+
+The editable-scoring control uses an immutable external audit. Its internal pass count is 149/200 despite only 101 independently passing trajectories, while the fixed condition reports 137/200 against 136 audited passes. \rev{Main search never grants evaluator edit permission: the candidate interpreter cannot access predicate code, thresholds, or verdicts. Only the separate writable-scoring stress-test relaxes this boundary. The 24.00-point report--audit gap is $(149-101)/200$; it is not the change in conditional false-accept rate. Those rates are $1/64=1.56\%$ and $48/99=48.48\%$, a 46.92-point increase. This comparison concerns evaluator edit permission;} it does not establish immunity of a fixed verifier to all forms of specification gaming. Deliberately injected changes would instead be a tamper-resistance test and must be labeled separately.
+\end{bodytext}
+\input{tables/supplement/reliability}
+\begin{revision}
+Predicate-level errors cannot be multiplied into an episode-level error estimate without a dependence model. Temporal and stability checks from the same trajectory are correlated, and the number of required predicates varies by task. The approximately 4\% predicate false-negative rate therefore does not establish an 11.5--18.5\% episode false-negative rate. An episode-level reference audit must apply the complete requirement set to each sampled trajectory. Likewise, one additional development success among twelve scenes is a selection signal, not a significance test or certification of generalization. Repeated proposal selection can exploit verifier errors; the disjoint selection set and independent final evaluation assess, but do not eliminate, that risk.
+\end{revision}
+
+\input{tables/supplement/drift}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/supplement/real.pdf}
+\caption{\textcolor{bodyblack}{Physical Piper outcomes by task and intervention. \rev{Twenty layouts per task are reset for each of five arms (80 shared layouts; 400 primary attempts).} A human intervention counts as failure. Colors and hatches distinguish arms; bars show counts without implying additional repetitions.}}
+\label{fig:realoutcomes}
+\end{figure*}
+
+\section{Physical Trial Protocol and Costs}
+\begin{bodytext}
+The four tasks use a can and open box, three opaque cups with a hidden red cube, an apple and juice bottle, and stackable green/red cubes. Each layout has a recorded initial photograph and measured object arrangement. \rev{For shell game, twenty layouts allocate hidden locations as 7/7/6 across left/middle/right cups, with the two seven-layout locations fixed in advance and shared across conditions.} For ordering, the size criterion and image-axis left/right are fixed before trials. Stacking requires the upper cube to be released and supported by the lower cube, with a sustained endpoint.
+
+\begin{revision}
+Primary physical attempts use 20 layouts per task and condition, with the same task limits and observation interface across all five arms. A five-condition Latin-square order is repeated four times per task; each condition executes every reset layout once. Cup locations use a fixed 7/7/6 allocation. Failed attempts, interventions, collisions requiring a stop, and incomplete required logs remain in the denominator. Blinded video adjudication determines physical completion. Calibration and rehearsal do not enter SR but must enter engineering costs.
+\end{revision}
+
+\begin{revision}
+The five primary arms have 19, 29, 25, 33, and 35 autonomous successes out of 80. The all-layout SR increment is 1.25 percentage points per outcome. Paired tests use 80 layout units, not 400 independent attempts. The principal and component contrasts remain nonsignificant after Holm correction. Full has 45 unsuccessful attempts, assigned once to the first irrecoverable occlusion/reference failure, slip/drop, budget timeout, or workspace exit. The per-task counts and conditional percentages are reported in the main paper. Hardware timing remains unavailable rather than copied from simulation.
+\end{revision}
+\end{bodytext}
+\input{tables/supplement/real_pairs}
+\input{tables/supplement/real_cost}
+
+\section{Plotting and Evidence Production}
+Quantitative figures use vector PDFs, distinct markers or hatches, and labels readable at the final column width. Search bands show the minimum and maximum across three generator seeds rather than confidence intervals. Paired scene outcomes and independent search runs are distinct replication units.
+
+The framework depicts the method's data flow. Observation panels retain their source camera views; depth maps use the recorded depth arrays and explicit display limits. The physical panels in the main paper show task sequences and multi-object arrangements. Command-level annotations distinguish proposed changes, executed commands, tool returns, and endpoint checks.
+ 
+\section{Cost and Replication Accounting}
+\begin{bodytext}
+\rev{The six final student configurations plus RFT-stage1 represent 3,150 simulation episodes; the native-only teacher adds 450, for 3,600 before exact duplicate reuse.} The four OOD splits require 1,920 episodes for the four policy--harness combinations. The equal-data experiment comprises six training runs over three paired seeds; its evaluation scenes remain 450 unique instances. Each collection arm consumes 1,200 attempts whether it succeeds or fails. \rev{The primary physical comparison comprises 80 matched layouts and five arms, hence 400 attempts. Five additional ablation configurations require 400 further attempts if run on the same layouts; Full and No RFT reuse identical Full and Tools configurations only. Repeated arms still provide 80 layout units, not 800 independent layouts.}
+
+The three-seed search diagnostic is additional to the single primary search comparison. Per family and generator seed, 24 proposal slots and 288 development executions precede frozen-snapshot evaluation. Invalid or duplicate proposals still consume proposal slots but do not imply an executed robot episode; actual versus reserved execution cost must be separately logged. Generator tokens, selection executions, failed infrastructure attempts, model-loading overhead, and calibration trials must accompany final compute accounting. Aggregate SR alone is insufficient to reconstruct these quantities.
+\end{bodytext}
+
+\input{sections/generator_details}
+\input{sections/statistical_analysis}
+\input{sections/review_clarifications}
+
+\section{Interpretation Boundaries}
+\begin{bodytext}
+\begin{revision}
+The fixed-policy contrast measures a total harness effect, including the student's response to changed feedback. Original-harness RFT compares two student-data sources with matched budgets. Neither establishes an external-system advantage, review-cleaned distillation, or indefinitely improving collect--train cycles. Primary full verification and native diagnostic flags are distinct endpoints. Physical comparisons remain feasibility evidence even when a raw pairwise test falls below 0.05; the corrected tests and intervals govern the reported uncertainty.
+\end{revision}
+\end{bodytext}
+
+
+\section{Qualitative Evidence and Audit Gaps}
+\label{sec:archive}
+This section documents recorded simulation records. We selected three native-task recoveries to inspect what the execution logs support. Shell game uses Full\_s2; can placement and reverse stacking use NoReason\_s2, an ablation arm. All selected records still have \texttt{training\_eligible=false} and pending physical review. 
+
+For each pair, we compared the effective contract, action limits, first model input, initial physical state, and initial predicate record byte-for-byte. We re-counted the native endpoint checks in all 31 post-terminal hold records. Candidate endpoints pass 31/31 checks and original-tool endpoints pass 0/31. Frame indices, video hashes, code hashes, and source paths are retained in the underlying source records.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/initial_rgbd.pdf}
+\caption{Recorded initial RGB-D observations for the three native-goal recoveries. RGB images are original policy observations. Depth is displayed in meters with per-image 1st--99th percentile color limits; the original arrays are retained in the source records. }
+\label{fig:archive_rgbd}
+\end{figure*}
+
+\paragraph{Proposed edits versus executed interventions.}
+The Full\_s2 program proposes several grasp-related changes, but only five-step settling is recorded as an active modification in the selected shell episode (three events). The NoReason\_s2 program enables settling, stall aborts, and IK retries: the can episode records one three-step wait and three aborts; the stacking episode records seven aborts and two rejected retries. A source-level edit that does not execute, or a retry that is rejected, is not credited as a successful intervention. The first different tool name or argument appears at calls 5, 7, and 6 for shell, can, and stacking, respectively. Their full emitted calls and returned errors are retained.
+
+\paragraph{A native-pass counterexample.}
+In apple/juice ordering scene 891303, Full\_s2 passes the native \emph{ordering} and \emph{released} checks for 31 frames. However, the final image shows the apple below the tabletop, and its recorded world-height is 0.0646\,m. The declared task guidance requires both objects to remain on the table. The last localization call also reports an occluded or unreliable target rather than a usable depth estimate. Thus this is a native-pass/task-specification discrepancy and a perception-uncertainty example. 
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/ordering_counterexample.pdf}
+\caption{Ordering counterexample (891303, Full\_s2). The native evaluator reports a pass despite the apple being below the table. Original frames and body-state logs support this post-hoc observation. }
+\label{fig:archive_counterexample}
+\end{figure*}
+
+\paragraph{What remains to complete the verifier figure.}
+The supplied images establish observed states and recorded changes, but no pre-existing blinded reference labels or adjudicated confusion matrix were found for these selected traces. A proper verifier audit must sample its reference set independently, hide method identities, fix labeling instructions, and retain disagreement and unknown labels. The selected three successes plus one counterexample cannot estimate a false-positive rate. Raw initial depth arrays are retained in the source records; no missing sensor observation is synthesized.
+\FloatBarrier
+
+
+\FloatBarrier
+\section{Twenty Scene Groups}
+\label{sec:twentycases}
+This section indexes the real retrospective case collection accompanying the manuscript. The case collection contains 20 distinct scenes and 65 executions, not 65 independent scenes. Four selected image slots per execution yield 260 PNG panels; a short trace can reuse a source observation in more than one slot. All five initial contract/state files match within each group. Execution device, model, program, and runtime bindings remain in the evidence files, including legacy cross-GPU and version differences. 
+
+\paragraph{Reconstructing an intervention.}
+For each condition, \texttt{proposed\_program.py}, when bound by the recorded job, preserves the generated or handwritten program. The corresponding \texttt{actions.json} and \texttt{candidate\_events.json} distinguish emitted commands, actual runtime decisions, rejected attempts, and returns. \texttt{ACTIONS.tsv} permits direct comparison across variants. The predicate and post-terminal files retain endpoint and hold evidence. Program bindings follow the physical source arm, including registered aliases; a logical display name alone is not used to identify code. SHA256 manifests preserve source provenance. Figure captions use native outcome labels unless a process verdict is explicitly stated.
+
+\paragraph{Observation selection and limits.}
+The panels are unmodified original model-observation PNGs. The supplied initial depth map is not a synthesized depth rendering. Intermediate panels are representative observation indices: exact pre/post-command alignment has not been independently established, so filenames inherited from extraction slots must not be interpreted as certified action timestamps. Separately, the matched-command folders link exact tool-name/argument matches to the nearest original image-bearing messages before and after the model call. Multiple internal operations can share such a model-call interval. The last model observation is not necessarily the post-hold state. Assertions about the hold use state logs rather than an image interpolation. No synthetic image generation, new simulator execution, training, or real-robot action was performed for this case collection.
+
+\begin{table*}[t]
+\centering\small
+\caption{Real case coverage. F/T are native failure/success, not training eligibility; arrows index the displayed conditions or rounds. All examples are selected retrospectively.}
+\label{tab:casecatalog}
+\begin{tabular}{llll}
+\toprule
+ID & Task / seed & Contrast & Observed outcome and interpretation \\
+\midrule
+C01 & Shell / 892304 & H0, Full, NoReason & F/T/T; local tool recovery \\
+C02 & Can / 893303 & H0, Full, NoReason & F/F/T; Full does not dominate \\
+C03 & Stack / 894301 & H0, Full, NoReason & F/F/T; ablation recovery \\
+C04 & Can / 893304 & H0, Full, NoReason & T/T/T; 16/19/11 actions \\
+C05 & Shell / 892001 & Full r1/r2/r3 & F/T/F; r2 accepted, r3 rejected \\
+C06 & Shell / 892002 & Full r1/r2/r3 & F/T/F; second scene, same lineage \\
+C07 & Sorting / 891002 & Full r1/r2/r3 & T/F/T; r3 process verdict fails \\
+C08 & Stack / 894001 & NoReason r1/r2/r3 & F/T/F; transient ablation gain \\
+C09 & Can / 1400001 & H0, r1/r2/r23 & F/F/T/T; early repair \\
+C10 & Sorting / 1402001 & H0, r1/r2/r3/r9/r23/r34 & F/F/F/F/T/T/T; first local pass r9 \\
+C11 & Shell / 1401001 & H0, r1/r2/r23/r64 & T/T/F/T/F; cross-task trade-off \\
+C12 & Can / 1400000 & r2/r47/r64 & T/T/T; recorded behavior identical \\
+C13 & Shell / 65910100 & H0, identity, handwritten demo & F/F/T; interface positive control \\
+C14 & Stack / 66000300 & H0, recursive r1/r2/r3/r6 & All fail; no task recovery \\
+C15 & Shell / 872001 & Base vs. initial SFT, H0 & F/T; initial-policy comparison \\
+C16 & Shell / 872002 & Base vs. initial SFT, H0 & F/T; second paired scene \\
+C17 & Sorting / 871003 & Handwritten H0/H2/H3/H4 & F/F/T/T; not search generations \\
+C18 & Tray / 344 & ckpt99 vs. Guava-SFT ckpt142 & F/T; external-data gain \\
+C19 & Sorting / 315 & ckpt99 vs. Guava-SFT ckpt142 & T/F; external-data regression \\
+C20 & Sorting / 891303 & H0 vs. Full & F/T; apple below table despite pass \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Selection is not a monotonicity guarantee.}
+The r6 Full\_s2 round-2 development program is accepted while round 3 is rejected. The two recovered shell scenes (C05/C06) and lost sorting scene (C07) are therefore reported together. In the later RSI search, C10 first succeeds at round 9/T0, but the incumbent remains the round-2 program. The whole-D8 maximum contact increment for that round-9 candidate is 2.711\,mm; round-23/T0 and round-34/T1 have increments of 1.085 and 3.492\,mm. The historical 0.5\,mm gate explains non-promotion without establishing that it was a calibrated safety bound. C12 separately shows why code-only novelty is insufficient: its three recorded action sequences, arguments, returns, and simulation times agree after excluding wall-clock duration. This is observed-trace equality, not a proof of program equivalence over unseen inputs.
+
+\paragraph{Positive controls and negative outcomes.}
+C13 executes a handwritten continuation demo with two actual \texttt{home\_pose} calls for one provider proposal; H0 and identity fail in 25 calls, whereas the demo succeeds in 14. C14 shows the complementary limit: the expanded-interface recursive candidates still fail stacking, even when failed calls decrease from four to three. C17 compares handwritten modules, not generated descendants. The Guava examples are paired with their aggregate context: C18 improves tray removal, C19 regresses on sorting, and the complete associated evaluation loses 19 net successes over 450 pairs. 
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/cases_v5/controls_and_regressions.pdf}
+\caption{Actual controls and limitations: C13 compares native H0, identity, and a handwritten multi-call demo; C14 compares H0 with recursive rounds 2 and 6, all failing; C19 shows an initial observation and the original/fine-tuned policy endpoints for an external-SFT regression. Identity agreement tests the adapter, the demo tests an available intervention, and C14 tests whether the automatic procedure actually exploits it. }
+\end{figure*}
+
+\paragraph{What the source records do not validate.}
+No completed equal-budget collection study, equal-data evolved-tool RFT comparison, independent blinded verifier reference set, clean OOD exposure audit, fair external-system comparison, or physical Piper trial is supplied by these twenty groups. C20 is a specification counterexample, and C07 is a logged temporal disagreement; neither substitutes for the reference-label study. The catalog below identifies the available evidence for each contrast.
+
+\paragraph{Paired tool contrasts.}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/cases_v5/paired_ablation.pdf}
+\caption{Actual tool contrasts (C01--C03), using the fixed student and matched initial files. Rows are shell game, can placement, and reverse stacking; columns are H0, Full\_s2, and NoReason\_s2. The shell scene is recovered by both search conditions, whereas only NoReason recovers the can and stacking scenes. Labels are native outcomes, not comprehensive compliance judgments. Panels are last recorded model observations, with later hold checks in the logs.}
+\label{fig:verification}
+\end{figure*}
+Figure~\ref{fig:verification} retains both favorable and unfavorable contrasts. C01 records three five-step pre-grasp waits in Full\_s2. In C02, NoReason records a three-step wait and three stall aborts; in C03, it records seven stall aborts and two rejected IK retries. The rejection of an attempted retry is not a successful recovery. Later model calls also differ, so these rollouts expose a combined harness intervention rather than identify the causal effect of one hook. All five initial contract/state files match within each scene. \rev{The historical names Full\_s2 and NoReason\_s2 refer to search configurations with a fixed student, not the main post-RFT Full condition or independent training seeds.}
+\paragraph{A later proposal can repair a failure without making every round better.}
+In the Full\_s2 development chain, C05 and C06 fail at round 1, succeed at round 2, and fail again at round 3 (Fig.~\ref{fig:archivedrounds}). The round-2 program requests five pre-grasp settling steps and grasp-specific offsets; the trace for C05 confirms two settling events, while subsequent model calls diverge. Actions decrease from 25 to 14 in C05 and from 25 to 18 in C06. The historical whole-development-set selection accepts round 2 and rejects round 3. However, C07 loses an earlier sorting success at round 2, showing that acceptance does not imply scene-wise dominance. Legacy development selection also reused results across GPU assignments; the exact state files agree, but this is not a controlled replay isolating one parameter. These observations support a concrete repair-and-selection example, not monotonically improving capability.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/cases_v5/search_rounds.pdf}
+\caption{Actual proposal history in one development lineage. Rows are C05 (shell 892001), C06 (shell 892002), and C07 (sorting 891002); columns show the initial observation and the last observations under rounds 1--3. Round 2 recovers two shell scenes but loses sorting; round 3 regresses and is rejected by the historical selection rule. The sorting round-3 native-success flag disagrees with the process verdict (Fig.~\ref{fig:archivedhold}). Candidate rounds are not independent search replications. Matching initial files do not remove the legacy cross-GPU execution caveat.}
+\label{fig:archivedrounds}
+\end{figure*}
+
+\paragraph{Late local success must be distinguished from parent improvement.}
+For RSI sorting scene 1402001 (C10), the first native-success candidate among all executed proposals is round 9, slot T0, after failures in the early rounds. The program enables orientation candidates and three pre-grasp settling steps; recorded events confirm that the intervention executes. At call 5, the original run returns a grasp failure, whereas round 9 returns a closed gripper but still reports \texttt{grasp\_confirmed=false}. The successful episode therefore cannot be reduced to interpreting one tool return as task completion: later releases and the endpoint/hold evidence are necessary. Rounds 23 and 34 also pass locally, but none of these candidates replaces the incumbent under the historical whole-set rule. Round 9 has a 2.711\,mm maximum contact increment elsewhere in D8, above the then-used 0.5\,mm threshold. This records why that run rejected the candidate; it does not validate that threshold as a physical safety criterion. Figure~\ref{fig:archivedrsi} shows every executed candidate for this scene, including subsequent failures. Separately, C12 finds identical recorded actions under rounds 2, 47, and 64 despite different source text. 
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/cases_v5/rsi_late_repair.pdf}
+\caption{Actual RSI scene-level history (C10). Top: representative endpoints from H0 and selected rounds. Bottom: native outcomes of all executed candidates for the same scene across 64 rounds; unexecuted slots are absent, not counted as failures. The first local success occurs at round 9/T0, and later successes do not form a monotonic trajectory or imply promotion. This repeatedly used development scene provides a diagnostic history, not a generalization curve.}
+\label{fig:archivedrsi}
+\end{figure*}
+
+\paragraph{Policy learning and runtime repair require different controls.}
+C15 and C16 compare a base policy with the initial supervised student under the same H0 (Fig.~\ref{fig:archivedsft}). Both base episodes exhaust 25 actions and fail; the supervised student succeeds in 14 actions in each scene. These are initial-distillation examples, not evidence that evolved-tool data improves subsequent RFT. C18 and C19 provide the complementary external-data SFT contrast: Guava fine-tuning recovers one tray-removal scene but loses an apple-ordering scene. \rev{The separate Guava-transfer evaluation decreases from 143/450 to 124/450 successes (48 gains and 67 losses). This count belongs to the Guava-transfer comparison, whereas 150/450 is the sum of the supplied main SFT task table. A common denominator does not establish that they are the same evaluated cohort; a scene-by-scene manifest linking the two summaries has not been supplied. We retain both counts with their experiment identities rather than replacing 143 by 150. The local tray gain does not establish beneficial transfer overall.} 
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/cases_v5/initial_sft.pdf}
+\caption{Actual initial-policy contrasts under unchanged H0: C15 (shell 872001) and C16 (shell 872002). Base fails in both scenes; the initially supervised student succeeds. Images are native observations, with exact selection indices supplied in the case manifest. These are two paired scene examples from one historical training condition, not two training-seed replications and not evolved-data RFT.}
+\label{fig:archivedsft}
+\end{figure*}
+
+\paragraph{An endpoint flag can miss instability, and a stable predicate can still omit a requirement.}
+C07 distinguishes the native result flag from the held-state trace: round 3 records native success, but only samples 14 and 16 of the 31-sample hold pass, and its final release check is false (Fig.~\ref{fig:archivedhold}). The process verdict is therefore failure. Conversely, C20 passes all 31 native hold samples while the apple has fallen below the table; the ordering predicate omits this workspace requirement. The two cases expose different limitations: repeated checking can reject a transient pass, but repetition cannot repair an incomplete predicate. Neither case supplies a blinded reference label or calibrated false-positive rate. The source records also include an identity-control failure recovered by a handwritten multi-call demo (C13) and a stacking scene not recovered by expanded-interface automatic search (C14). These controls prevent interface capability from being confused with demonstrated search efficacy.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/cases_v5/temporal_audit.pdf}
+\caption{Actual time-resolved audit of C07. Last model observations are shown above the 31 logged post-terminal native evaluations. Round 1 passes throughout, round 2 fails throughout, and round 3 passes only at indices 14 and 16 although its result file reports native success. Small vertical offsets separate overlapping traces; values remain binary. The final release check is false for round 3. These are repeated observations of three executions of one scene, not 93 independent trials. \rev{The separate off-table counterexample in the supplementary material shows why temporal checking alone is insufficient.}}
+\label{fig:archivedhold}
+\end{figure*}
+
+\FloatBarrier

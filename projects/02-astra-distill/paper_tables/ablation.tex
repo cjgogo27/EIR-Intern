@@ -1,0 +1,20 @@
+\begin{table*}[t]\centering\color{revisionred}
+\caption{\rev{Ablations. V-SR is primary; N-SR and the composition/long-horizon counts are secondary native endpoints. All trained variants use 160 records and matched token updates. Paired inference for every ablation is given in the supplementary material; rows are not independent training-seed replicates.}}
+\label{tab:ablation}\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Variant & V-SR (\%) & N-SR (\%) & Comp./120 & Long/120 & Real/80 & Records\\\midrule
+Full & 53.11 & 57.11 & 61 & 55 & 35 & 160 \\
+
+No reason (binary feedback) & 48.22 & 52.22 & 55 & 48 & 30 & 160 \\
+
+No intermediate events & 49.11 & 53.56 & 56 & 49 & 31 & 160 \\
+
+No temporal filter & 47.56 & 53.11 & 54 & 47 & 30 & 160 \\
+
+Terminal-only filter & 44.89 & 50.67 & 51 & 44 & 26 & 160 \\
+
+No RFT & 41.11 & 45.33 & 46 & 39 & 29 & 0 \\
+
+One RFT round & 50.44 & 54.44 & 58 & 51 & 33 & 160 \\
+\bottomrule\end{tabular}
+\end{table*}

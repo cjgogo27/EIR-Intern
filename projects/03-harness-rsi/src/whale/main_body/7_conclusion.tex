@@ -1,0 +1,6 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+We presented \method{}, a modular framework that alternates weight updates with harness search over executable agent harnesses. Across SearchQA, Math, and Chess Puzzles it outperforms the weight-only and harness-only baselines by +7.67 to +24.38 percentage points, and FST, whose harness search is restricted to prompts, by +4.15 to +13.00 points. Our analysis shows that domains divide into harness-dominant and model-dominant regimes, and that a small weight update can unlock an otherwise ineffective harness search. A controlled schedule study further shows that one large pass per component is dominated by small alternating steps, and that per-cycle budgets must lie between the noisy and over-optimized extremes. Finally, a per-phase patience rule on training signals automatically identifies this interval, replacing the fixed budgets.
+
+Future work includes instantiating the two operators with other weight-update and harness-search algorithms, as permitted by the black-box interfaces in Section~\ref{sec:method}, and scaling the study to larger models and additional domains. More broadly, these results motivate treating the model and its harness not as separately engineered artifacts but as one jointly trained system.

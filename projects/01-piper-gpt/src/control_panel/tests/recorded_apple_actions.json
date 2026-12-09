@@ -1,0 +1,188 @@
+[
+  {
+    "tool": "home_pose",
+    "arguments": {},
+    "result": "{\"home\": \"success\", \"observation_views\": 2, \"motion\": \"recorded radial tilt selection\", \"grasp_center_offset_local_m\": [0.0, 0.0, 0.03205]}",
+    "ok": true,
+    "seconds": 5.730658531188965
+  },
+  {
+    "tool": "get_position_and_size",
+    "arguments": {
+      "target_name": "juice bottle"
+    },
+    "result": "{\"center\": [0.26125723296729264, 0.15628655194401594, 0.060807], \"extents\": [0.028016506224993964, 0.03766392283352488, 0.1128041129466631], \"views\": 2, \"source\": \"RGB-D visible bounds; stationary-scene estimate\", \"image_center_px\": [305.64, 262.62], \"image_coordinates\": \"u increases toward image right, v downward; estimate from currently available RGB-D; occlusion can bias center\"}",
+    "ok": true,
+    "seconds": 0.3592658042907715
+  },
+  {
+    "tool": "align",
+    "arguments": {
+      "target_name": "apple",
+      "position": "top",
+      "clearance": "small"
+    },
+    "result": "{\"center\": [0.2158190687077754, -0.02311149663282068, 0.027662], \"extents\": [0.03552128200512636, 0.04145070019953065, 0.030425382812405102], \"motion\": \"success\", \"radial_tilt_deg\": 0}",
+    "ok": true,
+    "seconds": 4.979723215103149
+  },
+  {
+    "tool": "grasp",
+    "arguments": {
+      "target_name": "apple"
+    },
+    "result": "Error: grasp-center motion failed: move_short",
+    "ok": false,
+    "seconds": 2.374102830886841
+  },
+  {
+    "tool": "move",
+    "arguments": {
+      "target_position": [
+        0.218,
+        -0.023,
+        0.14
+      ],
+      "motion_mode": "preserve_tcp"
+    },
+    "result": "{\"move\": \"success\", \"landed\": true, \"orientation_error_deg\": 0.022, \"last_segment_error_m\": 0.0001, \"error_m\": 0.0001, \"completed_segments\": 3, \"planned_segments\": 3, \"execution\": \"completed\"}",
+    "ok": true,
+    "seconds": 0.694507360458374
+  },
+  {
+    "tool": "home_pose",
+    "arguments": {},
+    "result": "{\"home\": \"success\", \"observation_views\": 2, \"motion\": \"recorded radial tilt selection\", \"grasp_center_offset_local_m\": [0.0, 0.0, 0.03205]}",
+    "ok": true,
+    "seconds": 5.753391265869141
+  },
+  {
+    "tool": "align",
+    "arguments": {
+      "target_name": "juice bottle",
+      "position": "top",
+      "clearance": "small"
+    },
+    "result": "{\"center\": [0.2611852660559228, 0.156328690098623, 0.060805], \"extents\": [0.02784595038020843, 0.03785328322908402, 0.11281690654977161], \"motion\": \"success\", \"radial_tilt_deg\": -10}",
+    "ok": true,
+    "seconds": 4.229907512664795
+  },
+  {
+    "tool": "grasp",
+    "arguments": {
+      "target_name": "juice bottle"
+    },
+    "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.04208, \"next_check\": \"Lift and inspect whether the intended object follows.\", \"grasp_center\": [0.26194005160994016, 0.15638231825119236, 0.09454145427029378], \"suggested_clearance_lift\": [0.26194005160994016, 0.15638231825119236, 0.22735836082006539], \"clearance_margin_m\": 0.02, \"contact_mode\": \"CAD fingertip\", \"tip_offset_from_middle_pad_m\": 0.03323891100000001, \"contact_tracking_error_m\": 0.00011685297913144553}",
+    "ok": true,
+    "seconds": 3.71062970161438
+  },
+  {
+    "tool": "move",
+    "arguments": {
+      "target_position": [
+        0.262,
+        0.1564,
+        0.1295
+      ],
+      "motion_mode": "grasp_center_radial"
+    },
+    "result": "{\"motion_mode\": \"grasp_center_radial\", \"motion\": \"success\", \"landed\": true, \"grasp_center\": [0.26192206878745805, 0.1563251070155983, 0.12937642550662704], \"error_m\": 0.0001641733486691498, \"declared_radial_tilt_degrees\": [0, -5], \"grasp_confirmed\": false}",
+    "ok": true,
+    "seconds": 0.7410225868225098
+  },
+  {
+    "tool": "move",
+    "arguments": {
+      "target_position": [
+        0.262,
+        0.1564,
+        0.23
+      ],
+      "motion_mode": "grasp_center_radial"
+    },
+    "result": "{\"motion_mode\": \"grasp_center_radial\", \"motion\": \"success\", \"landed\": true, \"grasp_center\": [0.2619588845090244, 0.15632695227586105, 0.22976588105796303], \"error_m\": 0.00024867274201357853, \"declared_radial_tilt_degrees\": [-5, -10, -15, -20, -20], \"grasp_confirmed\": false}",
+    "ok": true,
+    "seconds": 6.536890506744385
+  },
+  {
+    "tool": "align",
+    "arguments": {
+      "target_name": "apple",
+      "position": "right",
+      "clearance": "large"
+    },
+    "result": "Error: grasp-center motion failed: no_declared_pose_reachable",
+    "ok": false,
+    "seconds": 24.484996795654297
+  },
+  {
+    "tool": "move",
+    "arguments": {
+      "target_position": [
+        0.22,
+        -0.12,
+        0.23
+      ],
+      "motion_mode": "grasp_center_radial"
+    },
+    "result": "{\"motion_mode\": \"grasp_center_radial\", \"motion\": \"grasp-center motion failed: no_declared_pose_reachable\", \"landed\": false, \"grasp_center\": [0.21666412799672508, -0.09770323334112677, 0.2294246558269002], \"error_m\": 0.022552269650303363, \"declared_radial_tilt_degrees\": [-45], \"grasp_confirmed\": false}",
+    "ok": true,
+    "seconds": 4.4223105907440186
+  },
+  {
+    "tool": "move",
+    "arguments": {
+      "target_position": [
+        0.217,
+        -0.098,
+        0.15
+      ],
+      "motion_mode": "grasp_center_radial"
+    },
+    "result": "{\"motion_mode\": \"grasp_center_radial\", \"motion\": \"success\", \"landed\": true, \"grasp_center\": [0.21714086720676173, -0.09721759782449471, 0.149797424617001], \"error_m\": 0.0008203862017205439, \"declared_radial_tilt_degrees\": [-45, -30, -30, -30], \"grasp_confirmed\": false}",
+    "ok": true,
+    "seconds": 7.372306823730469
+  },
+  {
+    "tool": "move",
+    "arguments": {
+      "target_position": [
+        0.217,
+        -0.098,
+        0.105
+      ],
+      "motion_mode": "grasp_center_radial"
+    },
+    "result": "{\"motion_mode\": \"grasp_center_radial\", \"motion\": \"success\", \"landed\": true, \"grasp_center\": [0.21717936431221496, -0.09715589766254071, 0.10485667534165258], \"error_m\": 0.0008747698384666645, \"declared_radial_tilt_degrees\": [-20, -20], \"grasp_confirmed\": false}",
+    "ok": true,
+    "seconds": 2.9856863021850586
+  },
+  {
+    "tool": "move",
+    "arguments": {
+      "target_position": [
+        0.217,
+        -0.098,
+        0.09
+      ],
+      "motion_mode": "grasp_center_radial"
+    },
+    "result": "{\"motion_mode\": \"grasp_center_radial\", \"motion\": \"success\", \"landed\": true, \"grasp_center\": [0.2193012847812255, -0.0983292612825168, 0.09260119798179844], \"error_m\": 0.003488632336170862, \"declared_radial_tilt_degrees\": [-15], \"grasp_confirmed\": false}",
+    "ok": true,
+    "seconds": 1.207240104675293
+  },
+  {
+    "tool": "release",
+    "arguments": {},
+    "result": "released",
+    "ok": true,
+    "seconds": 2.2521321773529053
+  },
+  {
+    "tool": "home_pose",
+    "arguments": {},
+    "result": "{\"home\": \"success\", \"observation_views\": 2, \"motion\": \"recorded radial tilt selection\", \"grasp_center_offset_local_m\": [0.0, 0.0, 0.03205]}",
+    "ok": true,
+    "seconds": 7.55703330039978
+  }
+]

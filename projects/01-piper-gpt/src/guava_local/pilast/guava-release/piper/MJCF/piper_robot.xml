@@ -1,0 +1,73 @@
+<?xml version="1.0" ?>
+<mujoco model="piper_robot">
+  <compiler angle="radian" autolimits="false" boundmass="0" boundinertia="0"/>
+  <actuator>
+    <motor ctrllimited="true" ctrlrange="-80.0 80.0" joint="joint1" name="torq_j1"/>
+    <motor ctrllimited="true" ctrlrange="-80.0 80.0" joint="joint2" name="torq_j2"/>
+    <motor ctrllimited="true" ctrlrange="-60.0 60.0" joint="joint3" name="torq_j3"/>
+    <motor ctrllimited="true" ctrlrange="-30.0 30.0" joint="joint4" name="torq_j4"/>
+    <motor ctrllimited="true" ctrlrange="-30.0 30.0" joint="joint5" name="torq_j5"/>
+    <motor ctrllimited="true" ctrlrange="-20.0 20.0" joint="joint6" name="torq_j6"/>
+  </actuator>
+  <asset>
+    <mesh name="base_link_vis" file="../piper_assets/piper_description/meshes/base_link.STL"/>
+    <mesh name="link1_vis" file="../piper_assets/piper_description/meshes/link1.STL"/>
+    <mesh name="link2_vis" file="../piper_assets/piper_description/meshes/link2.STL"/>
+    <mesh name="link3_vis" file="../piper_assets/piper_description/meshes/link3.STL"/>
+    <mesh name="link4_vis" file="../piper_assets/piper_description/meshes/link4.STL"/>
+    <mesh name="link5_vis" file="../piper_assets/piper_description/meshes/link5.STL"/>
+    <mesh name="link6_vis" file="../piper_assets/piper_description/meshes/link6.STL"/>
+    <material name="piper_body" rgba="0.7921569 0.8196078 0.9333333 1" specular="0.4" shininess="0.3"/>
+    <material name="piper_pad" rgba="0.15 0.15 0.15 1" specular="0.3" shininess="0.2"/>
+  </asset>
+  <worldbody>
+    <body name="base" pos="0 0 0">
+      <inertial pos="0 0 0" mass="0" diaginertia="0 0 0"/>
+      <site name="right_center" pos="0 0 0" size="0.01" rgba="1 0.3 0.3 1" group="2"/>
+      <body name="base_link" pos="0 0 0" quat="1 0 0 0">
+        <inertial pos="-0.0047364116 2.5682913e-05 0.041451518" mass="1.02" fullinertia="0.00267433 0.00282612 0.00089624 -7.3e-07 -0.00017389 4e-07"/>
+        <geom name="base_link_visual" type="mesh" mesh="base_link_vis" material="piper_body" contype="0" conaffinity="0" group="1"/>
+        <geom name="base_link_collision" type="box" size="0.049249999 0.039999999 0.043000001" pos="-0.0092500001 0 0.043000001" contype="1" conaffinity="1" group="0" solref="0.02 1" friction="1 0.005 0.0001"/>
+        <body name="link1" pos="0 0 0.123" quat="1 0 0 0">
+          <joint name="joint1" type="hinge" pos="0 0 0" limited="true" range="-2.618 2.618" axis="0 0 1" damping="0.1" armature="0.05" frictionloss="0.1"/>
+          <inertial pos="0.00012150473 0.00010463216 -0.0043859731" mass="0.71" fullinertia="0.00048916 0.00040472 0.00043982 -3.6e-07 -2.24e-06 -2.42e-06"/>
+          <geom name="link1_visual" type="mesh" mesh="link1_vis" material="piper_body" contype="0" conaffinity="0" group="1"/>
+          <geom name="link1_collision" type="box" size="0.035931591 0.03875 0.036499995" pos="5.4515898e-05 0.0020000003 -0.0065000067" contype="1" conaffinity="1" group="0" solref="0.02 1" friction="1 0.005 0.0001"/>
+          <body name="link2" pos="0 0 0" quat="0.048008437 -0.048013443 -0.7054761 -0.70547386">
+            <joint name="joint2" type="hinge" pos="0 0 0" limited="true" range="0 3.14" axis="0 0 1" damping="0.1" armature="0.05" frictionloss="0.1"/>
+            <inertial pos="0.19866615 -0.010926924 0.0014212171" mass="1.17" fullinertia="0.00116918 0.06785384 0.06774489 -0.00180037 0.00025146 -4.55e-06"/>
+            <geom name="link2_visual" type="mesh" mesh="link2_vis" material="piper_body" contype="0" conaffinity="0" group="1"/>
+            <geom name="link2_collision" type="box" size="0.17398543 0.048265254 0.048500001" pos="0.14252224 -0.016547972 0" contype="1" conaffinity="1" group="0" solref="0.02 1" friction="1 0.005 0.0001"/>
+            <body name="link3" pos="0.28503 0 0" quat="0.62399622 0 0 -0.78142736">
+              <joint name="joint3" type="hinge" pos="0 0 0" limited="true" range="-2.967 0" axis="0 0 1" damping="0.1" armature="0.05" frictionloss="0.1"/>
+              <inertial pos="-0.020273766 -0.133915 -0.00045868265" mass="0.5" fullinertia="0.01361711 0.00045024 0.01380322 0.00165794 -4.8e-07 -4.5e-07"/>
+              <geom name="link3_visual" type="mesh" mesh="link3_vis" material="piper_body" contype="0" conaffinity="0" group="1"/>
+              <geom name="link3_collision" type="box" size="0.043025438 0.12236088 0.040375" pos="-0.013108533 -0.09239106 0.00037500076" contype="1" conaffinity="1" group="0" solref="0.02 1" friction="1 0.005 0.0001"/>
+              <body name="link4" pos="-0.021984 -0.25075 0" quat="0.70710548 0.70710808 0 0">
+                <joint name="joint4" type="hinge" pos="0 0 0" limited="true" range="-1.745 1.745" axis="0 0 1" damping="0.1" armature="0.05" frictionloss="0.1"/>
+                <inertial pos="-9.6663579e-05 0.00087606448 -0.004968809" mass="0.38" fullinertia="0.00018501 0.00018965 0.00015484 5.4e-07 1.2e-06 -8.41e-06"/>
+                <geom name="link4_visual" type="mesh" mesh="link4_vis" material="piper_body" contype="0" conaffinity="0" group="1"/>
+                <geom name="link4_collision" type="box" size="0.031355252 0.03054 0.032224095" pos="-0.0015125964 0.0020434791 -0.003775903" contype="1" conaffinity="1" group="0" solref="0.02 1" friction="1 0.005 0.0001"/>
+                <body name="link5" pos="0 0 0" quat="0.70710548 -0.70710808 0 0">
+                  <joint name="joint5" type="hinge" pos="0 0 0" limited="true" range="-1.22 1.22" axis="0 0 1" damping="0.1" armature="0.05" frictionloss="0.1"/>
+                  <inertial pos="-4.1055412e-05 -0.056648669 -0.0037205792" mass="0.383" fullinertia="0.00166169 0.0001851 0.00164321 6e-08 -7e-08 1.026e-05"/>
+                  <geom name="link5_visual" type="mesh" mesh="link5_vis" material="piper_body" contype="0" conaffinity="0" group="1"/>
+                  <geom name="link5_collision" type="box" size="0.029980917 0.056739358 0.030458261" pos="7.7299774e-08 -0.033260645 -0.0019582612" contype="1" conaffinity="1" group="0" solref="0.02 1" friction="1 0.005 0.0001"/>
+                  <body name="link6" pos="8.8259e-05 -0.091 0" quat="0.70710548 0.70710808 0 0">
+                    <joint name="joint6" type="hinge" pos="0 0 0" limited="true" range="-2.0944 2.0944" axis="0 0 1" damping="0.1" armature="0.05" frictionloss="0.1"/>
+                    <inertial pos="-8.8259076e-05 9.0598379e-06 -0.002" mass="0.007" fullinertia="5.7301554e-07 5.7301554e-07 1.0673887e-06 -1.983054e-22 -7.2791894e-23 -3.4146027e-24"/>
+                    <geom name="link6_visual" type="mesh" mesh="link6_vis" material="piper_body" contype="0" conaffinity="0" group="1"/>
+                    <geom name="link6_collision" type="box" size="0.017471626 0.017485807 0.004" pos="-5.9885904e-05 9.059906e-06 -0.0020000001" contype="1" conaffinity="1" group="0" solref="0.02 1" friction="1 0.005 0.0001"/>
+                    <body name="right_hand" pos="0 0 0" quat="1 0 0 0">
+                      <site name="right_hand_site" pos="0 0 0" size="0.005" rgba="0 1 1 0.6" type="sphere" group="2"/>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

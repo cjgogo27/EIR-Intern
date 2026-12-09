@@ -1,0 +1,21 @@
+\begin{table*}[!ht]
+\caption{Test \meanatk{} accuracy (\%) across domains and test dataset subsets. \method{} uses $(E,I)=(0.6,6)$. Bold denotes the best result in each column.}
+\label{tab:main-results}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{1.0pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrr@{\hspace{4pt}}rrr@{\hspace{4pt}}rr@{}}
+\toprule
+\rowcolor{blue!8}
+\multicolumn{1}{c}{\cellcolor{white}} & \multicolumn{8}{c}{\textbf{SearchQA}} & \multicolumn{3}{c}{\textbf{Math}} & \multicolumn{2}{c}{\textbf{Chess Puzzles}} \\
+\cmidrule(lr){2-9}\cmidrule(lr){10-12}\cmidrule(l){13-14}
+Method & 2Wiki & Bamb. & Hotpot & MuSiQue & NQ & PopQA & Trivia & \cellcolor{gray!12}Avg. & AIME24 & AIME25 & \cellcolor{gray!12}Avg. & Lichess & \cellcolor{gray!12}Avg. \\
+\midrule
+Harness-only & 26.38 & 36.75 & 38.38 & 13.88 & 46.00 & 40.13 & 66.50 & \cellcolor{gray!12}38.29 & 0.83 & 0.00 & \cellcolor{gray!12}0.42 & 19.82 & \cellcolor{gray!12}19.82 \\
+Weight-only & 28.38 & 31.50 & 34.88 & 14.50 & 51.00 & 40.88 & 66.75 & \cellcolor{gray!12}38.27 & 16.25 & 14.58 & \cellcolor{gray!12}15.42 & 22.17 & \cellcolor{gray!12}22.17 \\
+FST & 22.25 & 25.00 & 34.25 & 13.63 & 46.88 & 40.62 & 64.75 & \cellcolor{gray!12}35.34 & 15.83 & 20.00 & \cellcolor{gray!12}17.92 & 25.68 & \cellcolor{gray!12}25.68 \\
+\method{} & \textbf{35.75} & \textbf{53.00} & \textbf{50.25} & \textbf{22.13} & \textbf{55.50} & \textbf{49.25} & \textbf{72.50} & \cellcolor{gray!12}\textbf{48.34} & \textbf{27.08} & \textbf{22.50} & \cellcolor{gray!12}\textbf{24.79} & \textbf{29.83} & \cellcolor{gray!12}\textbf{29.83} \\
+\bottomrule
+\end{tabular*}
+\end{table*}

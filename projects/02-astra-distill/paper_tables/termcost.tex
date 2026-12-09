@@ -1,0 +1,12 @@
+\begin{table}[t]\centering\small\color{bodyblack}
+\caption{\textcolor{bodyblack}{\rev{Deployment and collection costs only; search, SFT and RFT are excluded. Deployment means use 450 attempted episodes per condition; latency is per model decision. Collection uses the initial policy in both arms (1,200 attempts each).}}}
+\label{tab:termcost}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Deployment & SFT & Tools & Full\\\midrule
+Actions / episode & 17.3 & 15.8 & 14.1\\
+Time / episode (s) & 160 & 149 & 134\\
+Decision latency (ms) & 810 & 812 & 820\\\midrule
+Collection & SFT & Tools & \\\midrule
+Total GPU-hours & 65 & 68 & \\
+GPU-min / eligible trajectory & 9.75 & 7.85 & \\\bottomrule
+\end{tabular}\end{table}

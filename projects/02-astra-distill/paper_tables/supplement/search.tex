@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\color{bodyblack}
+\caption{\textcolor{bodyblack}{Fixed-student task-success comparison with 24 proposal slots and a 288-episode development budget. Wins/losses use the native endpoint on the same 450 scenes. \rev{These are secondary native endpoint counts. Main-text inference now uses the full verifier; do not apply these native W/L to V-SR.}}}
+\label{tab:search}
+\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Search strategy & Success /450 & Wins & Losses \\
+\midrule
+SFT (no search) & 150 & 0 & 0 \\
+Best handwritten interface & 184 & 43 & 9 \\
+Random parameter search & 168 & 30 & 12 \\
+Binary-only feedback & 177 & 38 & 11 \\
+Error text only & 182 & 42 & 10 \\
+Restart from $H_0$ & 190 & 49 & 9 \\
+Recursive evidence-guided & 204 & 62 & 8 \\
+\bottomrule\end{tabular}
+\end{table}

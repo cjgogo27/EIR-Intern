@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering
+\color{bodyblack}
+\caption{\textcolor{bodyblack}{Seven stage configurations on the same 450 simulation scenes. \rev{Full-verifier acceptance is the primary metric. Native task SR and eligibility are separate secondary/selection quantities.} Stage 1 uses the first 54 records; One RFT round in the ablation uses all 160. RFT-H0 and RFT-Evo restore $H_0$.}}
+\label{tab:main}
+\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Metric & Base & SFT & Tools & RFT-stage1 & RFT-H0 & RFT-Evo & Full \\
+\midrule
+Native successes /450 & \textcolor{black}{33} & \textcolor{black}{150} & 204 & 231 & 195 & 227 & 257 \\
+Native SR (\%) & \textcolor{black}{7.33} & \textcolor{black}{33.33} & 45.33 & 51.33 & 43.33 & 50.44 & 57.11 \\
+Full-verifier passes /450 & 29 & 130 & 185 & 213 & 177 & 209 & 239 \\
+\rev{Primary V-SR (\%)} & \rev{6.44} & \rev{28.89} & \rev{41.11} & \rev{47.33} & \rev{39.33} & \rev{46.44} & \rev{53.11} \\
+Eligible episodes /450 & 21 & 112 & 163 & 190 & 155 & 185 & 217 \\
+Unknown outcomes /450 & 14 & 12 & 6 & 5 & 7 & 5 & 4 \\
+Process violations /450 & 37 & 31 & 15 & 12 & 20 & 16 & 10 \\
+Mean actions /episode & 19.4 & 17.3 & 15.8 & 14.9 & 16.0 & 15.5 & 14.1 \\
+Mean episode time (s) & 176 & 160 & 149 & 142 & 153 & 146 & 134 \\
+Decision latency (ms) & 790 & 810 & 812 & 818 & 820 & 820 & 820 \\
+Legacy SFT export records & 0 & 1041 & 1041 & 1041 & 1041 & 1041 & 1041 \\
+Unique RFT records & 0 & 0 & 0 & 54 & 160 & 160 & 160 \\
+Parameters (B) & 4.54 & 4.54 & 4.54 & 4.54 & 4.54 & 4.54 & 4.54 \\
+\bottomrule\end{tabular}
+\end{table*}

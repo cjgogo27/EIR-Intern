@@ -1,0 +1,14 @@
+\begin{table*}[t]\centering\color{revisionred}
+\caption{\rev{External-system comparability. No row is a matched Piper baseline in this evaluation. Observation, embodiment, action and evaluator alignment are required before comparing SR.}}
+\label{tab:comparability}\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{.17\textwidth}p{.31\textwidth}p{.45\textwidth}@{}}\toprule
+System & Interface & Required matched adaptation\\\midrule
+OpenVLA~\cite{openvla} & Predicted end-effector action deltas & Piper action normalization, camera preprocessing, control rate and adaptation budget \\
+
+pi-zero / RT-2~\cite{pi0,rt2} & Continuous action sequences / action tokens & Embodiment-specific action decoding, state inputs and equal training/inference budgets \\
+
+Code-as-Policies~\cite{codeaspolicies} & Generated programs invoking robot APIs & Same Piper primitive implementations, perception permissions and code-generation budget \\
+
+Guava & VLM agent plus manipulation harness & Full harness port, identical observation/tool contract and executable task evaluator \\
+\bottomrule\end{tabular}
+\end{table*}

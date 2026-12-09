@@ -1,0 +1,17 @@
+{
+  "filepath": "E:/CVPR/cvpr2027_comparison_v3_20261108/paper/editorial/guava_author_bibtex.bib",
+  "total_entries": 1,
+  "valid_entries": 1,
+  "errors": [],
+  "warnings": [],
+  "duplicates": [],
+  "venue_standard_checked": null,
+  "min_count_checked": null,
+  "manuscript_results": {
+    "checked": false,
+    "manuscript_filepath": null,
+    "cited_keys": [],
+    "missing_keys": [],
+    "unused_keys": []
+  }
+}

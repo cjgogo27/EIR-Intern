@@ -1,0 +1,10 @@
+<mujoco model="scene_gripper">
+  <include file="piper_gripper.xml"/>
+  <visual>
+    <headlight ambient="0.45 0.45 0.45" diffuse="0.85 0.85 0.85" specular="0.15 0.15 0.15"/>
+  </visual>
+  <worldbody>
+    <light pos="0.3 -0.3 0.6" dir="-0.3 0.3 -1" directional="true" diffuse="0.8 0.8 0.8"/>
+    <light pos="-0.3 0.3 0.5" dir="0.3 -0.3 -1" directional="true" diffuse="0.4 0.4 0.4"/>
+  </worldbody>
+</mujoco>

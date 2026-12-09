@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\caption{Piper task success before and after distillation: 30 attempts per task for each Qwen model. GPT-6 Astra is included as the evaluated teacher baseline.}
+\label{tab:distillation}
+\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrr@{}}\toprule
+Task & Qwen base (\%) & SFT (\%) \\
+\midrule
+Can in bin & 0.00 & 46.67 \\
+Apple/juice order & 0.00 & 56.67 \\
+Remove cube from tray & 0.00 & 10.00 \\
+Push basket & 16.67 & 93.33 \\
+Close drawer & 0.00 & 13.33 \\
+Shell game & 3.33 & 46.67 \\
+Red objects in basket & 0.00 & 73.33 \\
+Seven source tasks & 2.86 & 48.57 \\
+All 15 tasks & 7.33 & 33.33 \\
+GPT-6 Astra (teacher) & \multicolumn{2}{c}{69.11} \\
+\bottomrule\end{tabular}
+\end{table}

@@ -1,0 +1,607 @@
+{
+  "status": "PASS",
+  "purpose": "Arithmetic, provenance and layout consistency only; hypothetical follow-up numbers are not empirical validation.",
+  "check_count": 104,
+  "checks": [
+    {
+      "check": "User-confirmed per-task counts retained",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Integer counts for all seven 15-task conditions",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Per-task sums, totals and requested stages",
+      "passed": true,
+      "details": {
+        "Base": 33,
+        "Initial": 150,
+        "Harness": 204,
+        "H0RFT": 195,
+        "Transfer": 227,
+        "Full": 257,
+        "RFT1": 231
+      }
+    },
+    {
+      "check": "Main denominator 15 x 30 = 450",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Full allocation complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Restored-tool rate is 227/450, not rounded 50%",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Native success >= verification >= eligibility",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Plot and table data use the same scenario",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Main percentage table Base",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Main percentage table SFT",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Main percentage table Tools",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Main percentage table RFT-H0",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Main percentage table RFT-Evo",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Main percentage table Full",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Supplement count row Pick up carrot",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Supplement count row Tomato near potato",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Supplement count row Lemon in bin",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Supplement count row Push pot",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Supplement count row Reverse cube stack",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Supplement count row Reverse apple/juice order",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Supplement count row Bin and tray",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Supplement count row Set table",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Supplement count row Can in bin",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Supplement count row Apple/juice order",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Supplement count row Remove cube from tray",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Supplement count row Push basket",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Supplement count row Close drawer",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Supplement count row Shell game",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Supplement count row Red objects in basket",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Full and No-RFT ablations match the crossed comparisons",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Full OOD and physical ablations agree",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "No-RFT OOD and physical ablations agree",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Ablation populated Full",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Ablation populated No reason (binary feedback)",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Ablation populated No intermediate events",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Ablation populated No temporal filter",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Ablation populated Terminal-only filter",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Ablation populated No RFT",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Ablation populated One RFT round",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Paired training seeds agree with primary seed and deltas",
+      "passed": true,
+      "details": [
+        32,
+        31,
+        31
+      ]
+    },
+    {
+      "check": "Search paired arithmetic Best handwritten interface",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Search paired arithmetic Random parameter search",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Search paired arithmetic Binary-only feedback",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Search paired arithmetic Error text only",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Search paired arithmetic Restart from H0",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Search paired arithmetic Recursive evidence-guided",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Search range bounds recursive",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Search range bounds restart",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "OOD counts are integers with denominator 120",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Physical totals and denominator",
+      "passed": true,
+      "details": [
+        6,
+        9,
+        8,
+        10,
+        11
+      ]
+    },
+    {
+      "check": "Physical paired arithmetic Tools versus SFT",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Physical paired arithmetic RFT-Evo versus SFT",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Physical paired arithmetic Full versus SFT",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Physical paired arithmetic RFT-Evo versus RFT-H0",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Physical paired arithmetic Full versus Tools",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Physical task marginals and pair counts jointly feasible",
+      "passed": true,
+      "details": "Integer feasibility only; no empirical records generated."
+    },
+    {
+      "check": "Collection nested sets 0",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Collection nested sets 1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Collection costs per eligible trajectory",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Source-task totals",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Teacher user-confirmed 311/450 yields 69.11%",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "RFT stage1 distinguished from one-round control",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Guava cited exactly once in main body",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Reference count at least 35",
+      "passed": true,
+      "details": 39
+    },
+    {
+      "check": "No letter-coded main condition table headers",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "No empty Full result rows",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Method describes designs without ablation variant names",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Positive design definitions retained",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Harness component has three paragraphs",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Data utility is experimental design, not a method objective",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Paired gains reported concisely in metrics",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Method ends with the trained policy",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Detailed combined procedure moved to supplementary protocol",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Current SR percentages use two decimals",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Teacher label is evaluated baseline in current manuscript",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Teacher SR remains in prose after duplicate table removal",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Duplicate distillation table removed from current main",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Distillation comparison points to primary task table",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Distillation is the first contribution",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Requested task-regression commentary removed",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Seed-novelty explanation removed from body and table",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Physical deployment seed wording removed from main",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Physical paragraph uses concise results wording",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Physical attempt count retained",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "main2 no unresolved refs or overflow",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "main2 no obsolete primary percentages",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "main2 keeps hypothetical label",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Experiments follows Method naturally on page 5",
+      "passed": true,
+      "details": [
+        5
+      ]
+    },
+    {
+      "check": "Experiments starts in the second column of page 5",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Removed table caption absent from main PDF",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "No forced page break in ideal main or experiment opening",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Main table is a normal wide float",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Abstract current metric 7.33%",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Abstract current metric 33.33%",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Abstract current metric 45.33%",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Abstract current metric 43.33%",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Abstract current metric 50.44%",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Abstract current metric 57.11%",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Abstract current metric 45.83%",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Abstract current metric 25.00%",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "supplement2 no unresolved refs or overflow",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "supplement2 no obsolete primary percentages",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "supplement2 keeps hypothetical label",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Disclosed physical execution totals",
+      "passed": true,
+      "details": null
+    }
+  ],
+  "primary_denominator": 450,
+  "counts": {
+    "Base": 33,
+    "Initial": 150,
+    "Harness": 204,
+    "H0RFT": 195,
+    "Transfer": 227,
+    "Full": 257,
+    "RFT1": 231
+  },
+  "sr_percent": {
+    "Base": 7.33,
+    "Initial": 33.33,
+    "Harness": 45.33,
+    "H0RFT": 43.33,
+    "Transfer": 50.44,
+    "Full": 57.11,
+    "RFT1": 51.33
+  },
+  "teacher_reference": {
+    "name": "GPT-6 Astra",
+    "sr_pct": 69.11111111111111,
+    "n": 450,
+    "successes": 311,
+    "paired_with_students": null,
+    "status": "USER_CONFIRMED_COMPLETED_EVALUATION",
+    "role": "teacher_baseline"
+  },
+  "physical_counts": {
+    "SFT": 6,
+    "Tools": 9,
+    "RFT-H0": 8,
+    "RFT-Evo": 10,
+    "Full": 11
+  },
+  "physical_denominator": 24,
+  "ood_denominator_per_split": 120,
+  "pdfs": {
+    "main2": {
+      "pages": 10,
+      "pdf_sha256": "066ea7ed229b7bf17be3eb05f6ce09401e81b7257531c4606c2565101a23111d",
+      "no_unresolved_refs_or_overflow": true,
+      "experiments_start_page": 5,
+      "primary_table_page": 6,
+      "experiments_start_column": "right",
+      "method_ends_on_page": 5,
+      "method_subsections": 5,
+      "experiment_subsections": 4,
+      "introduction_figure_page": 1,
+      "reference_count": 39,
+      "distillation_table_removed": true,
+      "review_date": "2026-11-15"
+    },
+    "supplement2": {
+      "pages": 16,
+      "pdf_sha256": "21d20c78c238430e35731e2cc2622d49231206f918c82acb6bcd24faac2073e7",
+      "no_unresolved_refs_or_overflow": true
+    }
+  },
+  "scenario_sha256": "520b731a083f89fcd01ab00d56158409e3a1af579bf2354795f8bce567e71f1f"
+}

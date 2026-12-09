@@ -1,0 +1,35 @@
+seg records for tasks (3, 8): {3: 27, 8: 50}   contiguous records: {3: 50, 8: 50}
+paired three-way episodes: 326
+
+======================================================================================================================
+THE THREE NUMBERS  (tasks 3 and 8 run contiguously from state 0)
+======================================================================================================================
+  HARNESS  archive base -> re-run base         n=326  158 vs 158  delta   +0.00 pp  p=1         b=0   c=0   CI [+0.00, +0.00]
+  TREAT    re-run base -> OFT arm              n=326  158 vs 193  delta  +10.74 pp  p=0.00458   b=90  c=55  CI [+3.68, +17.79]
+  REPORTED archive base -> OFT arm             n=326  158 vs 193  delta  +10.74 pp  p=0.00458   b=90  c=55  CI [+3.68, +17.79]
+
+======================================================================================================================
+PER-TASK TABLE - RE-RUN BASELINE (OFT harness, --ab_arm base)
+======================================================================================================================
+  task    n  arch  rerun   oft  rerun-arch  oft-rerun  succ_flips  step_mismatch
+     0    7     5      5     5          +0         +0           0              0
+     1   50    35     35    48          +0        +13           0              0
+     2   34    20     20    31          +0        +11           0              0
+     3   50    24     24    29          +0         +5           0              0  (contiguous)
+     4   50    16     16    28          +0        +12           0              0
+     5   11    10     10     8          +0         -2           0              0
+     6   50    21     21    13          +0         -8           0              0
+     7   21    11     11    20          +0         +9           0              0
+     8   50    15     15    10          +0         -5           0              0  (contiguous)
+     9    3     1      1     1          +0         +0           0              0
+   ALL  326   158    158   193          +0        +35           0              0
+
+======================================================================================================================
+STEP-LIMIT / TERMINATION (identical semantics across arms)
+======================================================================================================================
+  ARCHIVE base   n=326 max=530 failures=168 all_at_530=True max_success=520 over_530=0
+  RERUN base     n=326 max=530 failures=168 all_at_530=True max_success=520 over_530=0
+  OFT arm        n=326 max=530 failures=133 all_at_530=True max_success=514 over_530=0
+  re-run vs archive: identical n_env_steps on 326/326 episodes
+
+wrote stats_final2.json

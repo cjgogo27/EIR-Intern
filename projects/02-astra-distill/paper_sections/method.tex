@@ -1,0 +1,75 @@
+\section{Method}
+\label{sec:method}
+\subsection{Problem formulation}
+\label{sec:problem}
+A manipulation instance specifies an instruction $\ell$, an initial physical state $s_0$, and a task goal $g$. The policy receives a scene image and gripper state $o_t$, together with its earlier calls and their returns. \begin{revision}
+It emits a tool name and arguments $a_t$. Within that model turn, the stateful harness can execute several commands:
+\begin{equation}
+ \begin{aligned}
+ x_t&=(\ell,o_{\le t},a_{<t},u_{<t}),\quad
+ a_t\sim\pi_\theta(\cdot\mid x_t),\\
+ (c_{t,j},m_{t,j+1},b_{t,j})
+   &=H(a_t,\tilde o_{t,j},r_{t,<j},m_{t,j}).
+ \end{aligned}
+\end{equation}
+Here $j$ indexes internal execution events, $m$ is episode-local memory, $\tilde o$ is a currently permitted observation, $r$ contains actual internal returns, and $b$ requests continuation or return to the policy. Every executed command produces logged feedback before a continuation uses it. The host packages the resulting observation and truthful return as $(o_{t+1},u_t)$ for the next model decision. Memory persists within the episode and resets between episodes; the separate development ledger is search history, not execution memory.
+\end{revision} All candidates share the tool schema, observation permissions, and action budget; private simulator state is available only to the evaluator.
+
+A trace is recorded at call granularity: the emitted call, every command the harness issues for it, each return, and the observation that follows. Episode endpoints alone cannot show which call was executed differently. These \emph{intermediate events} link policy decisions to physical outcomes. The original request and realized commands are stored separately, so executor-internal changes do not overwrite the student decision. Episode-local memory evolves from visible observations and returns and is reset at each episode boundary.
+
+A single request may expand into several execution events. For example, placing an object can require resolving the destination, approaching it, releasing, and obtaining a new observation. The trace preserves their order and links them to the originating request. This representation makes the policy-facing action distinct from the physical procedure that carries it out. It also connects a failure reported after release to the command that preceded it, while keeping the subsequent observation available to the policy at its next decision.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/result (2).pdf}
+\caption{\rev{Overview of \systemname{}. (a) Astra demonstrations initialize $\initpolicy$. (b) A frozen student supplies execution evidence for revising approach, release and settling branches within the fixed interface. (c) Verification $V$ and attribution $A$ select a fixed trajectory pool for student updates. Solid arrows show execution or evidence flow; dashed arrows transfer selected artifacts between stages. Bottom panels show task/layout and physical evaluation.}}
+\label{fig:framework}
+\end{figure*}
+
+\subsection{Overview}
+Figure~\ref{fig:framework} follows three stages. Behavioral distillation produces an initial student $\initpolicy$ with the original harness $\hzero$. With $\initpolicy$ frozen, matched development executions select an evolved implementation $\hstar$. With $\hstar$ frozen, verified self-generated experience trains $\finalpolicy$. The tool interface is unchanged throughout, so either student can be evaluated with either harness. Each stage produces the input to the next: demonstrations yield a policy, development traces yield an executable harness, and accepted rollouts yield policy-training examples. Freezing the complementary component gives each update a defined starting point and keeps the resulting policy and harness independently deployable.
+
+\subsection{Distilling a tool-using policy}
+\label{sec:distill}
+\begin{revision}
+GPT-6 Astra supplies the recorded demonstration source for the \rev{Qwen3.5-4B student~\cite{qwen35modelcard} (checkpoint 99).} The initial training export contains 1,041 Piper records from 17 batches and seven tasks. Language parameters are updated while the vision encoder and aligner are frozen. This fixed checkpoint is reused in all initial harness comparisons. The export includes 200 approved, 724 unreviewed, 90 needs-review and 27 rejected records; the rejected records were included in training. Initial SFT used structural and native-success selection, not the stricter verification-and-attribution gate defined below. \rev{The review labels and their training inclusion are retained in the provenance record.}
+\end{revision}
+
+For each target, the input contains only the scene image, instruction, gripper state, and tool returns available before the assistant response. A failed grasp return can condition a retry; a later image of a dropped block cannot condition the earlier grasp. The teacher-output link identifies the response to imitate, and source ancestry groups related branches. Record count alone establishes neither independent episodes nor review approval; the supplementary material gives the export composition. Training uses the masked likelihood in Eq.~\ref{eq:rft}; teacher logits are not required.
+
+The conversation is serialized in execution order. Images and tool returns enter as context, and the assistant spans supply the supervised tokens. This trains the student to emit both the requested operation and its arguments in the shared interface. When a demonstration contains a recovery, its failed return remains in the context for the following response, preserving the observation that motivated the change. The resulting student can therefore condition successive requests on execution feedback using the same interaction format as the teacher.
+
+\subsection{Evolving the harness}
+\label{sec:verifier}\label{sec:evolution}
+A successful tool return does not establish that the physical task has been completed. We evaluate spatial, temporal, stability, and process predicates along the execution trace. Each required check returns true, false, or unknown; a pass requires every check to hold at its prescribed stage, including the post-release interval when stability is required. \rev{The primary V-SR uses the independent task contracts in the supplementary material: 31 samples at 20 Hz span 1.50 seconds, with explicit geometry tolerances and a workspace condition. \rev{The verifier checks each required relation directly from state and event records.}} Event order and timing are part of this requirement set, so a trajectory that violates them is not accepted merely because it ends in the goal region. Missing required evidence produces an unknown verdict when no violation is already established. We write the requirement set as $\mathcal P_g=\{p_k\}_{k=1}^{K}$, where each $p_k$ specifies both a relation and the trace interval on which it is checked. Spatial checks establish the required object relation; temporal checks establish event order; stability checks follow that relation through a hold interval; process checks evaluate requirements on how the state was reached. The suite and its thresholds are fixed before search, so a code change is judged against the same requirements as its parent.
+
+The generator receives \emph{localized failure reasons}: the failed predicate, linked call and observation timestamps, and supporting measurements. It uses these records to propose executable changes to object binding, approach, release timing, observation requests, or recovery. A failed hold check, for example, identifies when a placement became invalid; the linked commands help distinguish an early release from an incorrectly resolved destination. The proposal links a diagnosis to a concrete edit: it identifies the condition to detect, the execution branch to change, and the later observation that will expose the consequence. For example, a stale destination estimate motivates refreshing the visible pose before placement, whereas a failed post-release hold motivates changing release behavior. Each proposal is checked against its realized commands and subsequent predicate outcomes, preserving whether the intended branch actually fired and whether the required relation then persisted.
+
+\begin{revision}
+\textbf{Generator and writable surface.} The proposal generator is the unadapted Qwen3.5-4B base checkpoint, distinct from the distilled student and the Astra teacher. \rev{Each proposal replaces the single controller function within the restricted interpreter.} Its pinned model revision, prompt, and decoding settings are specified in the supplementary material. \rev{The writable entry point is \texttt{policy(obs)}.} It may change visible object references, native tool choices and arguments, episode-local memory, observation/recovery sequences, truthful advice to the next policy turn, and supported motion controls. A restricted AST interpreter exposes only the documented observation fields and plain data operations. It provides no imports, filesystem or network operations, evaluator handles, hidden task state, or success flags. The trusted host executes every selected call, preserves its actual outcome, and charges it to the common action budget. Predicate implementations and thresholds remain outside the candidate interface; launch-time source hashes pin the trusted runtime. Malformed outputs, disallowed syntax or fields, execution errors, and repeated replay behavior are rejected without replacing the incumbent.
+\end{revision}
+
+With $\initpolicy$ frozen, search revises the incumbent using its retained code and cumulative development evidence. Candidate and incumbent execute from matched initial states. \textcolor{bodyblack}{Selection ranks verified success, eligible yield, failed calls, and action cost lexicographically; only a strict improvement replaces the incumbent. Invalid and repeated proposals consume their slots.} Cumulative evidence retains successful executions alongside failures, giving the next proposal examples of behavior to preserve as well as cases to repair. The incumbent changes only after candidate execution and comparison have finished; the following round inherits that retained implementation together with the expanded trace history. Replay fingerprints identify redundancy on observed development inputs without asserting global program equivalence. A disjoint selection set precedes freezing, and collection or test outcomes never enter proposal generation. \rev{The output is the selected $\hstar$, or $\hzero$ if no candidate qualifies. Acceptance uses the whole development set, with gains and regressions retained by scene. Recursive search carries both incumbent code and cumulative feedback into the next round.}
+
+\subsection{Learning from verified self-generated trajectories}
+\label{sec:rft}
+An executor may rescue an episode without creating a new policy decision. We retain the student's original emitted call as its target; an internally substituted object or pose cannot replace that label. A later autonomous observation request can supply a further training target when its actual input and return are available. Let $V(\tau)$ denote the full verification verdict and $A(\tau)$ indicate a reconstructable model-visible history with attributable emissions. Eligibility is
+\begin{equation}
+ e(\tau)=\mathbf{1}\{V(\tau)=\mathrm{pass}\}A(\tau).
+ \label{eq:eligibility}
+\end{equation}
+\rev{For $A(\tau)=1$, each supervised assistant span must match the generating checkpoint's recorded output, its conditioning images and returns must precede that output, and its source ancestry must be resolved. The emitted call and executor-rewritten commands are stored separately. These checks give $\mathcal D^+$ verified episodes with complete decision-time inputs and attributable student targets.}
+
+For each accepted trajectory, we reconstruct the sequence of student-visible inputs and emitted assistant responses. If the harness refreshes an object pose inside a call, that internal correction stays in the execution log; the supervised target remains the call the student actually emitted. Its subsequent response can use the observation returned by the corrected execution. In this way, improved execution changes the experience available for learning while preserving the identity and timing of each supervised decision.
+
+Distillation and rejection-sampling fine-tuning (RFT) share a masked token objective:
+\begin{equation}
+ \mathcal L(\theta;q)=-\mathbb E_{(x,y)\sim q}
+ \frac{\sum_j m_j\log\pi_\theta(y_j\mid x,y_{<j})}{\sum_j m_j}.
+ \label{eq:rft}
+\end{equation}
+The mask $m_j$ selects supervised assistant tokens. Distillation samples teacher demonstrations; RFT samples $q=\lambda q_{\rm orig}+(1-\lambda)q_+$, mixing original records with eligible student trajectories. \rev{We set the replay fraction to $\lambda=0.25$. We use $\pi_t$ for the Astra teacher, $\initpolicy=\pi_{\theta_s}$ for the SFT student, $\pi_{\rm orig}$ for the student updated on $H_0$ data, and $\finalpolicy$ for the student updated on evolved-harness data. The subscript ``orig'' names the training source, not the untrained policy.} Verification selects records and never becomes a hindsight action label.
+
+\begin{revision}
+During a policy-update stage, the selected harness remains fixed and low-rank parameter updates optimize accepted supervision. Each record retains its generating checkpoint and the observations available at its decision time. The evaluated schedule uses one fixed 160-record pool collected by the initial student, exposing disjoint groups of 54, 53, and 53 records with matched total supervised-token updates. The resulting policy is $\finalpolicy$. 
+\end{revision}

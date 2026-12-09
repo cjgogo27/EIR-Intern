@@ -1,0 +1,29 @@
+\section{Introduction}
+Language-conditioned robots must turn a task request into a sequence of actions whose physical consequences satisfy that request. Generalist policies make this interface increasingly reusable across objects, tasks, and embodiments~\cite{openx,openvla,pi0}; structured action representations expose intermediate decisions that can be inspected and executed~\cite{seam,actionsketcher}. For a robot that calls grasp, move, and place, improving the policy is only part of improving the system. The same request can succeed or fail depending on how object references are resolved, how the gripper approaches, and when the object is released. These execution choices also determine which experiences are available for subsequent learning.
+
+\begin{figure}[!t]
+\centering
+\begin{overpic}[width=\columnwidth,trim=0 34 0 0,clip]{figures/term_reverse_stack.png}
+\put(10.0,46.0){\colorbox{white}{\parbox[c][0.033\columnwidth][c]{0.113\columnwidth}{\centering\bfseries\fontsize{8.8}{10}\selectfont\textcolor[RGB]{0,61,57}{TERM}}}}
+\end{overpic}
+\caption{\rev{\textbf{Conceptual motivation: the first move changes the next target.} Refreshing the support cube's pose after it moves lets the next placement adapt to the changed scene; reusing its earlier pose can miss the support.}}
+\label{fig:termteaser}
+\end{figure}
+
+Recent work has expanded both sides of this interface. Recovery learning supplies examples from failed or perturbed executions~\cite{flare,vifailback}, while agentic robot systems revise reusable code and skills from interaction~\cite{urai2026,sear2026,embodiedrsi2026}. Harness search can be paired with weight updates or with an evolving curriculum~\cite{whale2026,roboace2026}. These advances make the attribution of improvement increasingly important: a system-level success does not identify whether the policy chose a better action, the executor repaired the same request, or training transferred that repair into the policy. Consider reversing a stack of two cubes (Fig.~\ref{fig:termteaser}). Moving the red cube changes where the next placement must land. The request to place green on red remains correct, but a routine that uses the earlier support pose can still fail. Refreshing that pose inside the routine may repair the episode without teaching the policy a new choice. Treating every repaired command as a student target would obscure this distinction.
+
+To address this coupled problem, we propose \systemname{} (Tool Evolution for Robotic Manipulation), \rev{a framework that first searches the execution harness with the student frozen and then updates the student with the selected harness frozen}. We call this code the \emph{execution harness}. Its implementation may change while the policy-facing tool names, arguments, and observation permissions remain fixed. Freezing one component while updating the other produces comparisons with a clear intervention: a new harness must improve execution for the same student, and a newly trained student must be tested with the original harness to establish what its weights retain. This decomposition connects tool evolution to policy learning through evidence about the actions actually taken.
+
+\begin{revision}
+TERM begins with a Qwen3.5-4B student initialized by supervised distillation from GPT-6 Astra on 1,041 Piper simulation records across seven tasks. With this student frozen, a separate, unadapted Qwen3.5-4B generator proposes controller-code revisions from the incumbent and development evidence. Candidate and incumbent share initial states and fixed evaluation requirements; the ledger retains both recovered failures and lost successes. After search, the selected harness is frozen for collection and training. \rev{The RFT schedule partitions one fixed pool of 160 accepted records into three stages.} Eligibility requires verification and a reconstructable student-visible history, so an internal executor substitution cannot become a decision attributed to the student. Equal-data students are compared under the original harness, while \rev{an equal-budget fresh-start search tests the joint value of inherited code and accumulated failure history.}
+\end{revision}
+
+\begin{bodytext}
+\begin{revision}
+The main suite separates new scenes of seven distillation-source tasks from eight tasks without distillation demonstrations. Our primary full-verifier success rate (V-SR) requires the task relation, workspace validity, event order and a post-action hold interval. SFT and Full attain 42.86\% and 66.67\% on source tasks, versus 16.67\% and 41.25\% on the additional group. Their mixed-suite V-SRs are 28.89\% and 53.11\%. The corresponding native endpoint rates, 33.33\% and 57.11\%, are retained as secondary diagnostics. The harness adds 55 verified successes before RFT and 30 afterward, so the effects overlap. \rev{Physical experiments assess feasibility on a Piper arm.}
+\end{revision}
+\end{bodytext}
+
+\begin{revision}
+Our contributions concern two components. First, we define execution-guided harness search with a frozen student, a named generator, a function-level writable surface, and evaluator code excluded by the interpreter. Second, we connect verified, attributable student trajectories to fixed-pool policy updates and evaluate execution and learning through matched-state contrasts, original-harness restoration, task-exposure strata, and paired uncertainty. \rev{Teacher-to-student SFT supplies the common initialization.}
+\end{revision}

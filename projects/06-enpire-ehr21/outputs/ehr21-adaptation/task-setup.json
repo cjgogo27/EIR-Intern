@@ -1,0 +1,13 @@
+{
+  "planning_backend": "curobo_v2",
+  "table_length_m": 1.2,
+  "table_width_m": 0.6,
+  "table_height_m": 0.74,
+  "table_near_edge_m": 0.34,
+  "plate_radius_m": 0.1,
+  "plate_depth_m": 0.05,
+  "cube_side_m": 0.05,
+  "cube_right_offset_m": 0.3,
+  "left_tcp_z_m": 0.19,
+  "right_tcp_z_m": 0.19
+}

@@ -1,0 +1,8 @@
+{
+  "backend": "bridge:openai_codex",
+  "model": "gpt-6-astra",
+  "base_url": "",
+  "api_key_env": "",
+  "revision": 1,
+  "reasoning": null
+}

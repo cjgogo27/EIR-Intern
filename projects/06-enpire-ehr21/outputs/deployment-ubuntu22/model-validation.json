@@ -1,0 +1,20 @@
+{
+  "model-planning": {
+    "sphere_count": 267,
+    "source_sphere_count": 267,
+    "source_hashes_match": true,
+    "collision_pairs_match": true,
+    "geometry_consistent_with_station": true,
+    "convex_hull_volume_covered": true,
+    "motion_ready": false
+  },
+  "model-planning-open": {
+    "sphere_count": 267,
+    "source_sphere_count": 267,
+    "source_hashes_match": true,
+    "collision_pairs_match": true,
+    "geometry_consistent_with_station": true,
+    "convex_hull_volume_covered": true,
+    "motion_ready": false
+  }
+}

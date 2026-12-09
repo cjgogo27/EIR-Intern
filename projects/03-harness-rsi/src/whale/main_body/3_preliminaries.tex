@@ -1,0 +1,52 @@
+\section{Preliminaries}
+\label{sec:preliminaries}
+
+Let $\theta\in\Theta$ be the model parameters and $h\in\mathcal{H}$ an executable harness program. The harness includes the system instructions, tool schemas, context management, parser and execution logic, and termination policy. Together, $\theta$ and $h$ induce a conditional distribution $\pi_{\theta,h}(\cdot\mid x)$ over trajectories $\tau \in \mathcal{T}$
+comprising model messages, tool calls and results, and environment transitions. Given a task distribution $\mathcal{P}$ and verifier $R: \mathcal{T}\to[0,1]$, we can define the expected reward of the system as:
+\begin{equation}
+    J(\theta,h) \triangleq
+    \mathbb{E}_{x\sim\mathcal{P}}
+    \mathbb{E}_{\tau\sim\pi_{\theta,h}(\cdot\mid x)}
+    [R(x,\tau)].
+    \label{eq:joint-objective}
+\end{equation}
+We seek a model--harness pair $(\theta^\star,h^\star)$ that maximizes Equation~\ref{eq:joint-objective}.
+Rather than optimizing this objective directly over $\Theta\times\mathcal{H}$, we separate adaptation into a weight-update phase that updates $\theta$ with $h$ fixed and a harness-search phase that updates $h$ with $\theta$ fixed.
+The two remain coupled through $\pi_{\theta,h}$, since each update changes the policy on which the other operates.
+Many algorithms can instantiate either update; in this work, we use online RSFT and Meta-Harness, respectively, as described below.
+
+\subsection{Weight Updates: Online Rejection-Sampling Fine-Tuning}
+\label{sec:rsft}
+
+We use online rejection-sampling fine-tuning (RSFT) for weight updates: an online variant of rejection-sampling fine-tuning~\citep{shao2024deepseekmath} that trains the model with supervised learning only on its own verifier-accepted rollouts. Given a fixed harness $h$, let $\theta$ denote the parameters being updated and $\theta_{\mathrm{old}}$ the frozen copy that generates the rollouts at rollout step $s$. For a batch $\mathcal{B}_s\subseteq\mathcal{D}_{\mathrm{weight}}$, RSFT samples $G$ trajectories per prompt and keeps only the verifier-accepted pairs: $\mathcal{S}_{s}^{+}$ collects every $(x,\tau)$ with $x\in\mathcal{B}_{s}$, $\tau\sim\pi_{\theta_{\mathrm{old}},h}(\cdot\mid x)$, and $R(x,\tau)=1$. For a trajectory $\tau$, let $\mathcal{I}(\tau)$ denote the positions of model-generated tokens, excluding user prompts and tool results. RSFT maximizes the token-normalized supervised log-likelihood
+\begin{equation}
+    \widehat{J}_{\mathrm{weight}}(\theta;\theta_{\mathrm{old}},h)
+    =
+    \frac{1}{
+        \displaystyle
+        \sum_{(x,\tau)\in\mathcal{S}_{s}^{+}}
+        |\mathcal{I}(\tau)|
+    }
+    \sum_{(x,\tau)\in\mathcal{S}_{s}^{+}}
+    \sum_{t\in\mathcal{I}(\tau)}
+    \log p_{\theta}\left(\tau_t\mid x,h,\tau_{<t}\right).
+    \label{eq:rsft}
+\end{equation}
+In implementation, RSFT ascends $\widehat{J}_{\mathrm{weight}}$ with minibatch stochastic gradient steps: at rollout step $s$, it draws SFT minibatches $\mathcal{M}\subseteq\mathcal{S}_s^+$, applies gradient updates, and synchronizes the updated weights to the rollout workers before collecting the next group.
+
+\subsection{Harness Search: Meta-Harness}
+\label{sec:mh}
+
+We use Meta-Harness (MH)~\citep{lee2026metaharness} for harness search: an iterative proposal--evaluation--selection search over executable harness programs. Given fixed model parameters $\theta$, MH searches for a better harness over $I$ iterations, starting from an initial harness $h^{\mathrm{init}}\in\mathcal{H}$. Let $\mathcal{A}_j$ denote the accumulated harness archive at iteration $j$, seeded with $h^{\mathrm{init}}$. Evaluating a harness $h$ yields an artifact $e_h$, comprising its aggregate score, per-example outcomes from the fixed binary verifier $R$, and saved trajectory logs; $\mathcal{E}_j=\{e_h : h\in\mathcal{A}_j\}$ collects the artifacts of the archived harnesses. The proposer selectively inspects these artifacts and the archived source files through filesystem tools, and one proposer session writes $M$ candidate harnesses $\mathcal{C}_j=\operatorname{Propose}(\mathcal{A}_j,\mathcal{E}_j;M)\subseteq\mathcal{H}$; the archive and its artifacts then grow to $\mathcal{A}_{j+1}=\mathcal{A}_j\cup\mathcal{C}_j$ and $\mathcal{E}_{j+1}=\mathcal{E}_j\cup\{e_h : h\in\mathcal{C}_j\}$. Each candidate $h\in\mathcal{C}_j$ is evaluated on $\mathcal{D}_{\mathrm{harness}}$ with the rollout-based empirical score
+\begin{equation}
+    \widehat{J}_{\mathrm{harness}}(\theta,h)
+    =
+    \frac{1}{|\mathcal{D}_{\mathrm{harness}}|}
+    \sum_{x\in\mathcal{D}_{\mathrm{harness}}}
+    \widehat{\mathbb{E}}_{\tau\sim\pi_{\theta,h}(\cdot\mid x)}
+    [R(x,\tau)].
+    \label{eq:mh-score}
+\end{equation}
+Here, $\widehat{\mathbb{E}}$ denotes the empirical mean over the trajectories sampled for each example; our experiments use one trajectory per example during harness search.
+MH then selects the accepted harness: $h^{\mathrm{accept}} \in \arg\max \ \widehat{J}_{\mathrm{harness}}(\theta,h)$, where the maximization is over the archive $\mathcal{A}_{j+1}$.
+After each iteration, MH marks the highest-scoring harness in the expanded archive as accepted. Subsequent proposals can inspect the full archive and its artifacts, allowing them to refine any prior candidate or revert to an earlier design. After $I$ iterations, MH returns the highest-scoring archived harness.

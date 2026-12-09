@@ -1,0 +1,48 @@
+{
+  "arithmetic_checks_passed": true,
+  "status": "Constructed comparison scenarios; verification is arithmetic only, not measurement validation.",
+  "input_sha256": "6d7e97edb7d9aed233ab3ed80b8fa0641bc0905e9518bd5644d412c76c9d479f",
+  "native_totals": [
+    33,
+    150,
+    204,
+    195,
+    227,
+    257
+  ],
+  "verified_totals": [
+    29,
+    130,
+    185,
+    177,
+    209,
+    239
+  ],
+  "verified_source_tasks_n210": [
+    5,
+    90,
+    118,
+    116,
+    129,
+    140
+  ],
+  "verified_additional_tasks_n240": [
+    24,
+    40,
+    67,
+    61,
+    80,
+    99
+  ],
+  "physical_totals_n80": [
+    19,
+    29,
+    25,
+    33,
+    35
+  ],
+  "primary_attempts": 400,
+  "joint_contingency_families_checked": 2,
+  "paired_tests_checked": 13,
+  "data_provenance_warning": "Paired counts cannot be inferred from success margins. Synthetic joint cells are not episode logs."
+}

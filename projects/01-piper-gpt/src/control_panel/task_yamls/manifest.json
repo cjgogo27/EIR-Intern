@@ -1,0 +1,17 @@
+{
+  "close_drawer.yaml": "a2532c5167991995114d6173cbca849ff431f111cc2e347263510ee43014fe7f",
+  "pick_up_carrot.yaml": "8fb527bab29205c1b679246b9a9333e94606ce3d52ec08b6cce7da9dbba81d62",
+  "tomato_near_potato.yaml": "1c879dac65b5ab113f7457d909fa3c671533178614f2d0eb3e78d8d16c1b9866",
+  "push_pot.yaml": "5beac31e0bf881a84eba605bb71be6c3dc5867065f266173914996186bf3e09b",
+  "red_objects_in_basket.yaml": "ecb3b75b211159f8cf0a8794711268bbd0978556d6922ce13f20387eea323b5d",
+  "apple_juice_reverse_order.yaml": "b69ba5ede75d237e734fa4c0f47a4adaf26d75994b08ca36c29d21c6bb4e148b",
+  "shell_game.yaml": "e030cb03f1203fe76c6b78ebe1d01ca003ecb1124f22e614c092e57bf37ef71d",
+  "cube_stack_reverse.yaml": "c18778638c3366868e77e999cf1779b2c7b47ff930cd39f5a96c6d9a8539c56d",
+  "set_table.yaml": "9332a9ef5870c823801ae0e15d587259f4577a712ccfb66522cc883f3c7d70c7",
+  "remove_cube_from_tray.yaml": "cb0eaffc84320bf85116baeec58cd9660d2882966d061184f0412ea8b1f9dd1d",
+  "can_in_bin.yaml": "6a68ac862c112c7985be3ef937dc967ff1eb146ec488886de30edc2c6fb790e4",
+  "bin_and_tray_simple.yaml": "27fc031ca5115f97126a1cd185c6be54221b0ab6acd0c321213665ff46777c64",
+  "push_basket.yaml": "1452a725608139acb3ea71053323e2ca8886c069f3a32a8c792b96d98f3038f3",
+  "apple_juice_order.yaml": "b073a9a1379b99c5708826f594ddef9aef4785ab39f4fea5f427e23b0839ba38",
+  "lemon_in_bin.yaml": "91e8555abd682f75c728e81e549b8a2989683ea4097ab71a567b795a7c9c5925"
+}

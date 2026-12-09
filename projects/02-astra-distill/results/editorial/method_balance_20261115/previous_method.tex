@@ -1,0 +1,57 @@
+\section{Method}
+\label{sec:method}
+\subsection{Problem formulation}
+\label{sec:problem}
+A manipulation instance specifies an instruction $\ell$, an initial physical state $s_0$, and a task goal $g$. The policy receives a scene image and gripper state $o_t$, together with its earlier calls and their returns. It emits a tool name and arguments $a_t$; the harness $H$ resolves and executes that request as commands $c_t$:
+\begin{equation}
+ \begin{aligned}
+ x_t&=(\ell,o_{\le t},a_{<t},u_{<t}),\\
+ a_t&\sim\pi_\theta(\cdot\mid x_t),\qquad c_t=H(a_t,o_t).
+ \end{aligned}
+\end{equation}
+Here $u_t$ is the executed tool return. Thus the policy chooses what to request, while the harness determines how that request is realized. All candidates share the tool schema, observation permissions, and action budget; private simulator state is available only to the evaluator.
+
+A trace is recorded at call granularity: the emitted call, every command the harness issues for it, each return, and the observation that follows. Episode endpoints alone cannot show which call was executed differently. These \emph{intermediate events} link policy decisions to physical outcomes. The original request and realized commands are stored separately, so executor-internal changes do not overwrite the student decision. Episode-local memory evolves from visible observations and returns and is reset at each episode boundary.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/framework_user_v3.png}
+\caption{Overview of \systemname{}. (a) Teacher demonstrations initialize $\initpolicy$. (b) With the student fixed, trajectory evidence guides harness edits evaluated from matched initial states. (c) The selected harness is frozen while the student learns from verified self-generated trajectories. The final system is evaluated on held-out tasks and a physical Piper robot; test feedback is excluded from optimization.}
+\label{fig:framework}
+\end{figure*}
+
+\subsection{Overview}
+Figure~\ref{fig:framework} follows three stages. Behavioral distillation produces an initial student $\initpolicy$ with the original harness $\hzero$. With $\initpolicy$ frozen, matched development executions select an evolved implementation $\hstar$. With $\hstar$ frozen, verified self-generated experience trains $\finalpolicy$. The tool interface is unchanged throughout, so either student can be evaluated with either harness.
+
+\subsection{Distilling a tool-using policy}
+\label{sec:distill}
+GPT-6 Astra supplies the collection teacher for a Qwen3.5-4B student (checkpoint 99). Supervised fine-tuning imitates recorded assistant responses and tool calls from 1,041 Piper simulation records, collected in 17 batches across seven tasks. The language side is updated while the vision encoder and visual aligner remain frozen. The resulting $\initpolicy$ is shared by every harness comparison.
+
+For each target, the input contains only the scene image, instruction, gripper state, and tool returns available before the assistant response. A failed grasp return can condition a retry; a later image of a dropped block cannot condition the earlier grasp. The teacher-output link identifies the response to imitate, and source ancestry groups related branches. Record count alone establishes neither independent episodes nor review approval; Supplementary Section B gives the export composition. Training uses the masked likelihood in Eq.~\ref{eq:rft}; teacher logits are not required.
+
+\subsection{Evolving the harness}
+\label{sec:verifier}\label{sec:evolution}
+A successful tool return does not establish that the physical task has been completed. We evaluate spatial, temporal, stability, and process predicates along the execution trace. Each required check returns true, false, or unknown; a pass requires every check to hold at its prescribed stage, including the post-release interval when stability is required. Event order and timing are part of this requirement set, so a trajectory that violates them is not accepted merely because it ends in the goal region. Missing required evidence produces an unknown verdict when no violation is already established.
+
+The generator receives \emph{localized failure reasons}: the failed predicate, linked call and observation timestamps, and supporting measurements. It uses these records to propose executable changes to object binding, approach, release timing, observation requests, or recovery. A failed hold check, for example, identifies when a placement became invalid; the linked commands help distinguish an early release from an incorrectly resolved destination. Each proposal is checked against its realized commands and subsequent predicate outcomes, preserving whether the intended branch actually fired and whether the required relation then persisted.
+
+With $\initpolicy$ frozen, search revises the incumbent using its retained code and cumulative development evidence. Candidate and incumbent execute from matched initial states. \textcolor{idealred}{Selection ranks verified success, eligible yield, failed calls, and action cost lexicographically; only a strict improvement replaces the incumbent. Invalid and repeated proposals consume their slots.} Replay fingerprints identify redundancy on observed development inputs without asserting global program equivalence. A disjoint selection set precedes freezing, and collection or test outcomes never enter proposal generation. The output is the selected $\hstar$, or $\hzero$ if no candidate qualifies.
+
+\subsection{Learning from verified self-generated trajectories}
+\label{sec:rft}
+An executor may rescue an episode without creating a new policy decision. We retain the student's original emitted call as its target; an internally substituted object or pose cannot replace that label. A later autonomous observation request can supply a further training target when its actual input and return are available. Let $V(\tau)$ denote the full verification verdict and $A(\tau)$ indicate a reconstructable model-visible history with attributable emissions. Eligibility is
+\begin{equation}
+ e(\tau)=\mathbf{1}\{V(\tau)=\mathrm{pass}\}A(\tau).
+ \label{eq:eligibility}
+\end{equation}
+Thus a verified episode is retained only if its inputs and student targets can be reconstructed. The accepted trajectories form $\mathcal D^+$; a successful placement with a missing input image is excluded.
+
+Distillation and rejection-sampling fine-tuning (RFT) share a masked token objective:
+\begin{equation}
+ \mathcal L(\theta;q)=-\mathbb E_{(x,y)\sim q}
+ \frac{\sum_j m_j\log\pi_\theta(y_j\mid x,y_{<j})}{\sum_j m_j}.
+ \label{eq:rft}
+\end{equation}
+The mask $m_j$ selects supervised assistant tokens. Distillation samples teacher demonstrations; RFT samples $q=\lambda q_{\rm orig}+(1-\lambda)q_+$, mixing original records with eligible student trajectories. The replay fraction $\lambda$ controls this mixture. Verification selects records and never becomes a hindsight action label.
+
+The update can be repeated after collecting further eligible trajectories with the current student. Each record retains its generating checkpoint and the observations available at its decision time. During a policy-update stage the selected harness remains fixed, while low-rank parameter updates train the student on the accepted supervision. This stage produces the trained policy $\finalpolicy$.

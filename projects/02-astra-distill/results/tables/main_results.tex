@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering
+\caption{Stage-wise results (Main sheet). Only Base and Initial SFT have completed historical measurements. Their raw SR uses the original SAM3/depth runtime and original success rule; it is not a result under the new verifier. Harness denotes $\initpolicy+H_\star$; RFT-1 is the first RFT student; Full is $\pi_\star+H_\star$; Transfer is $\pi_\star+H_0$. Empty cells are unmeasured.}
+\label{tab:main}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccc}
+\toprule
+Metric & Base & \shortstack{Initial\\SFT} & Harness & RFT-1 & Full & Transfer \\
+\midrule
+Historical raw successes & 33/450 & 137/450 & \blank & \blank & \blank & \blank \\
+Historical raw SR (\%) $\uparrow$ & 7.33 & 30.44 & \blank & \blank & \blank & \blank \\
+Verified simulation SR (\%) $\uparrow$ & \blank & \blank & \blank & \blank & \blank & \blank \\
+Real-robot SR (\%) $\uparrow$ & \blank & \blank & \blank & \blank & \blank & \blank \\
+Unseen-object SR (\%) $\uparrow$ & \blank & \blank & \blank & \blank & \blank & \blank \\
+OOD-composition SR (\%) $\uparrow$ & \blank & \blank & \blank & \blank & \blank & \blank \\
+Long-horizon SR (\%) $\uparrow$ & \blank & \blank & \blank & \blank & \blank & \blank \\
+Initial adaptation records & 0 & 1,041 & \blank & \blank & \blank & \blank \\
+Parameters (B) & 4.54 & 4.54 & \blank & \blank & \blank & \blank \\
+Decision latency (ms) $\downarrow$ & \blank & \blank & \blank & \blank & \blank & \blank \\
+\bottomrule
+\end{tabular}
+\end{table*}

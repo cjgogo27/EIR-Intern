@@ -1,0 +1,731 @@
+\subsection{SearchQA}
+\label{app:traj-search}
+
+The question is \emph{Where was the husband of Octavie Coudreau born?}, whose reference answers are \texttt{Sonnac} and \texttt{Sonnac, Charente-Maritime}. The base pair scores 0/8, \method{} 8/8.
+
+\paragraph{Base model with the base harness $h_0$ (incorrect).}
+The harness allows two assistant turns and returns one passage. The first retrieval names the husband but not his birthplace; the model searches again, and the rollout ends with no \texttt{<answer>} tag.
+
+\begin{trajsys}
+\begin{Verbatim}[breaklines=true,fontsize=\scriptsize]
+# Tools
+
+You have access to the following functions:
+
+<tools>
+{"type": "function", "function": {"name": "search", "description": "Searches the web for relevant information based on a single query. Returns the top-k passages for that one query.\n\nMirrors `verl/tools/search_tool.py:SearchTool.execute
+
+[... trimmed ...]
+
+- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls
+</IMPORTANT>
+
+Answer factual questions using search when needed.
+\end{Verbatim}
+\end{trajsys}
+
+\begin{trajusr}
+\begin{Verbatim}[breaklines=true,fontsize=\scriptsize]
+Question: Where was the husband of Octavie Coudreau born?
+Use the search tool if needed. Put the final answer only inside <answer>...</answer>.
+\end{Verbatim}
+\end{trajusr}
+
+\begin{trajasst}
+\begin{Verbatim}[breaklines=true,fontsize=\scriptsize]
+I need to find information about Octavie Coudreau, specifically her husband's birthplace. Let me search for this information.
+</think>
+\end{Verbatim}
+\end{trajasst}
+
+\begin{trajcall}
+\begin{Verbatim}[breaklines=true,fontsize=\scriptsize]
+<tool_call>
+<function=search>
+<parameter=query_list>
+["Octavie Coudreau husband birthplace"]
+</parameter>
+<parameter=topk>
+5
+</parameter>
+<parameter=max_doc_tokens>
+200
+</parameter>
+</function>
+</tool_call>
+\end{Verbatim}
+\end{trajcall}
+
+\begin{trajresp}
+\begin{Verbatim}[breaklines=true,fontsize=\scriptsize]
+<tool_response>
+{"result": "Doc 1 (Title: \"Octavie Coudreau\")\nOctavie Coudreau Marie Octavie Coudreau (\"\"née\"\" Renard; 1867–1938) was a French explorer from Anais, Charente, and author of several books on French Guiana and northern Brazil. In 1899, the Brazilian states of Pará and Amazonas hired Coudreau to explore and chart the Amazon region. Her husband was the French explorer and geographer Henri Coudreau.
+
+[... trimmed ...]
+\end{Verbatim}
+\end{trajresp}
+
+\begin{trajasst}
+\begin{Verbatim}[breaklines=true,fontsize=\scriptsize]
+<think>
+The search result mentions that Octavie Coudreau's husband was Henri Coudreau, but it doesn't state where Henri Coudreau was born. Let me try a more specific search to find information about Henri Coudreau's birthplace.
+</think>
+\end{Verbatim}
+\end{trajasst}
+
+\begin{trajcall}
+\begin{Verbatim}[breaklines=true,fontsize=\scriptsize]
+<tool_call>
+<function=search>
+<parameter=query_list>
+["Henri Coudreau birthplace"]
+</parameter>
+<parameter=topk>
+3
+</parameter>
+<parameter=max_doc_tokens>
+200
+</parameter>
+</function>
+</tool_call>
+\end{Verbatim}
+\end{trajcall}
+
+\paragraph{\method{} with $(E,I)=(0.6,6)$ (correct).}
+Everything that differs on the prompt side is written by the searched harness. Its system prompt grants three search calls and four assistant turns, against the two turns of $h_0$, and requires at least one retrieval. Its user prompt appends a checklist: the passage must state the answer verbatim, and the answer must be one specific value. Between turns the harness inserts a state line listing the titles retrieved so far. The model searches again when the first passage misses the birthplace, then commits.
+
+\begin{trajsys}
+\begin{Verbatim}[breaklines=true,fontsize=\scriptsize]
+[... trimmed ...]
+
+s using search when needed. You have a budget of up to three search calls and up to four assistant turns total. You MUST consult the retriever at least once before your final answer; do not rely on parametric memory alone. If your first search does not fully answer the question, use a follow-up search that targets a MORE SPECIFIC missing fact (a different entity, a linked concept, or a narrower time/place) — do not repeat the same query. On or before the fourth turn, commit to your final answer inside <answer>...</answer> (a single name, date, number, or short noun phrase).
+\end{Verbatim}
+\end{trajsys}
+
+\begin{trajusr}
+\begin{Verbatim}[breaklines=true,fontsize=\scriptsize]
+Question: Where was the husband of Octavie Coudreau born?
+
+Use the search tool if needed. After each retrieval, before producing <answer>, verify:
+  (1) Does a retrieved passage state the specific answer verbatim (a name, date, or number that directly answers the question)? If not, search again with a DIFFERENT phrasing or clue.
+  (2) If the question has multiple constraints (e.g. "X who did A and B"), does your candidate answer satisfy EVERY constraint, not just one?
+  (3) Your answer must be a single specific value (name, date, number, or short noun phrase) — not a category, list, or explanation.
+Put the final answer only inside <answer>...</answer>.
+\end{Verbatim}
+\end{trajusr}
+
+\begin{trajasst}
+\begin{Verbatim}[breaklines=true,fontsize=\scriptsize]
+The user is asking a question: "Where was the husband of Octavie Coudreau born?"
+
+I need to find information about Octavie Coudreau and then find out where her husband was born.
+
+First, I need to find information about Octavie Coudreau. I should search for information about her to find out who her husband is, and then find out where that husband was born.
+</think>
+\end{Verbatim}
+\end{trajasst}
+
+\begin{trajcall}
+\begin{Verbatim}[breaklines=true,fontsize=\scriptsize]
+<tool_call>
+<function=search>
+<parameter=query_list>
+["Octavie Coudreau", "Octavie Coudreau husband", "Octavie Coudreau"]
+</parameter>
+<parameter=topk>
+3
+</parameter>
+<parameter=max_doc_tokens>
+200
+</parameter>
+</function>
+</tool_call>
+\end{Verbatim}
+\end{trajcall}
+
+\begin{trajresp}
+\begin{Verbatim}[breaklines=true,fontsize=\scriptsize]
+<tool_response>
+{"result": "Doc 1 (Title: \"Octavie Coudreau\")\nOctavie Coudreau Marie Octavie Coudreau (\"\"née\"\" Renard; 1867–1938) was a French explorer from Anais, Charente, and author of several books on French Guiana and northern Brazil. In 1899, the Brazilian states of Pará and Amazonas hi
+
+[... trimmed ...]
+\end{Verbatim}
+\end{trajresp}
+
+\begin{trajusr}
+\begin{Verbatim}[breaklines=true,fontsize=\scriptsize]
+Titles retrieved so far: Octavie Coudreau. You have used 1 of 4 assistant turns; up to 2 more searches are possible. If any title in the list above already contains the answer, commit now inside <answer>...</answer>. Otherwise, your next search MUST target a NEW entity or attribute not already represented in the list — do NOT re-query a title above.
+\end{Verbatim}
+\end{trajusr}
+
+\begin{trajcall}
+\begin{Verbatim}[breaklines=true,fontsize=\scriptsize]
+<tool_call>
+<function=search>
+<parameter=query_list>
+["Henri Coudreau birth place", "Henri Coudreau birth"]
+</parameter>
+<parameter=topk>
+3
+</parameter>
+<parameter=max_doc_tokens>
+200
+</parameter>
+</function>
+</tool_call>
+\end{Verbatim}
+\end{trajcall}
+
+\begin{trajresp}
+\begin{Verbatim}[breaklines=true,fontsize=\scriptsize]
+<tool_response>
+{"result": "Doc 1 (Title: \"Henri Coudreau\")\nHenri Coudreau Henri Anatole Coudreau (6 May 1859 Sonnac – 10 November 1899, State of Pará, Brazil) was a French professor of history and geography, explorer and geographer of French Guiana and the tributaries of the Amazon. At the time
+
+[... trimmed ...]
+\end{Verbatim}
+\end{trajresp}
+
+\begin{trajasst}
+\begin{Verbatim}[breaklines=true,fontsize=\scriptsize]
+and the search result explicitly states he was born in **Sonnac** (6 May 1859).
+
+<answer>Sonnac</answer>
+</think>
+
+The search results identify her husband as **Henri Coudreau** and the text explicitly states he was born in **Sonnac**.
+
+<answer>Sonnac</answer>
+\end{Verbatim}
+\end{trajasst}
+
+\subsection{Mathematical Reasoning}
+\label{app:traj-math}
+
+The problem is an AIME 2025 counting question with reference answer \texttt{279}. The base pair scores 0/8, \method{} 8/8.
+
+\paragraph{Base model with the base harness $h_0$ (incorrect).}
+The response never calls the code interpreter. It reasons in prose for 20,035 characters, reaches the token limit and is truncated mid-sentence, so the verifier finds no \verb|\boxed{...}| answer to extract.
+
+\begin{trajsys}
+\begin{Verbatim}[breaklines=true,fontsize=\scriptsize]
+# Tools
+
+You have access to the following functions:
+
+<tools>
+{"type": "function", "function": {"name": "code_interpreter", "description": "A tool for executing code.", "parameters": {"properties": {"code": {"type": "string", "description": "The code to execute."}}, "required": ["code"], "type": "object"}}}
+</tools>
+
+If you choose to call a function ONLY reply in the following format with NO suffix:
+
+<tool_call>
+<function=example_function_name>
+<parameter=example_parameter_1>
+value_1
+</parameter>
+<parameter=example_parameter_2>
+This is the value for the second parameter
+that can span
+multiple lines
+</parameter>
+</function>
+</tool_call>
+
+<IMPORTANT>
+Reminder:
+- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags
+- Required parameters MUST be specified
+- You may provide optional reasoning for your function call in natural language BEFORE the function call, but NOT after
+- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls
+</IMPORTANT>
+\end{Verbatim}
+\end{trajsys}
+
+\begin{trajusr}
+\begin{Verbatim}[breaklines=true,fontsize=\scriptsize]
+There are $8!=40320$ eight-digit positive integers that use each of the digits $1,2,3,4,5,6,7,8$ exactly once. Let $N$ be the number of these integers that are divisible by 22. Find the difference between $N$ and 2025.
+The answer format must be: \boxed{'The final answer goes here.'}
+\end{Verbatim}
+\end{trajusr}
+
+\begin{trajasst}
+\begin{Verbatim}[breaklines=true,fontsize=\scriptsize]
+The user wants to find the number of permutations of the digits $\{1, 2, 3, 4, 5, 6, 7, 8\}$ that form an 8-digit integer divisible by 22. Then subtract 2025 from this number.
+
+Let the digits be $x_1, x_2, x_3, x_4, x_5, x_6, x_7, x_8$ in some order.
+The digits are distinct and form the sequence $1, 2, 3, 4, 5, 6, 7, 8$.
+The number must be divisible by 22.
+$22 = 2 \times 11$. So the number must be divisible by 2 and by 11.
+
+Condition 1: Divisible by 2.
+This means the last digit (x_8) must be even. The even digits a
+
+[... trimmed ...]
+
+Positions are $1, 2, 3, 4, 5, 6, 7, 8$.
+We need to place digits $D_O$ into positions $1, 3, 5, 7$ and $D_E$ into positions $2, 4, 6, 8$.
+Wait, the positions are distinct.
+So if we have a fixed set of digits for positions $1,3,5,7$, say $\{a, b, c, d\}$, there are $4!$ ways
+\end{Verbatim}
+\end{trajasst}
+
+\paragraph{\method{} with $(E,I)=(0.6,6)$ (correct).}
+The harness leaves the opening prompt untouched; the system and user messages are byte-identical to the base pair's. What it changes is the turn budget, seven assistant turns against two, and what follows execution: the tool response carries the interpreter's output and then a reminder to return a settled result as \verb|\boxed{...}| rather than as another call. The switch from prose to a single code call is therefore attributable to the weight updates, which is what Section~\ref{sec:task-dependent-roles} means by model-dominant. The response is 3,149 characters and ends in a boxed answer.
+
+\begin{trajsys}
+\begin{Verbatim}[breaklines=true,fontsize=\scriptsize]
+# Tools
+
+You have access to the following functions:
+
+<tools>
+{"type": "function", "function": {"name": "code_interpreter", "description": "A tool for executing code.", "parameters": {"properties": {"code": {"type": "string", "description": "The code to execute."}}, "required": ["code"], "type": "object"}}}
+</tools>
+
+If you choose to call a function ONLY reply in the following format with NO suffix:
+
+<tool_call>
+<function=example_function_name>
+<parameter=example_parameter_1>
+value_1
+</parameter>
+<parameter=example_parameter_2>
+This is the value for the second parameter
+that can span
+multiple lines
+</parameter>
+</function>
+</tool_call>
+
+<IMPORTANT>
+Reminder:
+- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags
+- Required parameters MUST be specified
+- You may provide optional reasoning for your function call in natural language BEFORE the function call, but NOT after
+- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls
+</IMPORTANT>
+\end{Verbatim}
+\end{trajsys}
+
+\begin{trajusr}
+\begin{Verbatim}[breaklines=true,fontsize=\scriptsize]
+There are $8!=40320$ eight-digit positive integers that use each of the digits $1,2,3,4,5,6,7,8$ exactly once. Let $N$ be the number of these integers that are divisible by 22. Find the difference between $N$ and 2025.
+The answer format must be: \boxed{'The final answer goes here.'}
+\end{Verbatim}
+\end{trajusr}
+
+\begin{trajasst}
+\begin{Verbatim}[breaklines=true,fontsize=\scriptsize]
+We have a problem: "There are $8!=40320$ eight-digit positive integers that use each of the digits $1,2,3,4,5,6,7,8$ exactly once. Let $N$ be the number of these integers that are divisible by 22. Find the difference between $N$ and 2025.
+
+So we need to count how many 8-digit numbers formed by digits 1-8 (distinct) that are divisible by 22. Since 22 = 2*11. So number must be divisible by 2 (i.e., even) and by 11.
+
+The digits a
+
+[... trimmed ...]
+
+So just brute force.
+
+We have digits 1-8. 8! = 40320. That's manageable.
+
+Let's brute force.
+
+We can write Python to count.
+
+Then output final answer.
+
+We must output answer as a boxed value.
+
+Okay, let's compute.
+</think>
+\end{Verbatim}
+\end{trajasst}
+
+\begin{trajcall}
+\begin{Verbatim}[breaklines=true,fontsize=\scriptsize]
+<tool_call>
+<function=code_interpreter>
+<parameter=code>
+import itertools
+
+def count_divisible_by_22():
+    digits = [1,2,3,4,5,6,7,8]
+    import itertools
+    # generate permutations
+    import itertools
+    digits = [1,2,3,4,5,6,7,8]
+    from itertools import permutations
+    count=0
+    for p in itertools.permutations(digits, 8):
+        # form number
+        # digits are 1-8 so no leading zero issue
+        # convert to int
+        n = int("".join(map(str, p)))
+        # check 22
+        if n % 22 == 0:
+            count+=1
+    return count
+
+count = count_divisible_by_22()
+count
+</parameter>
+</function>
+</tool_call>
+\end{Verbatim}
+\end{trajcall}
+
+\begin{trajresp}
+\begin{Verbatim}[breaklines=true,fontsize=\scriptsize]
+<tool_response>
+2304
+
+[reminder] If the answer is now clear from this output, your next reply should be the final answer in \boxed{<answer>} -- no more tool calls are required. Only call code_interpreter again if you spotted a specific numerical error.
+</tool_response>
+\end{Verbatim}
+\end{trajresp}
+
+\begin{trajasst}
+\begin{Verbatim}[breaklines=true,fontsize=\scriptsize]
+<think>
+We found 2304 numbers. That's the number of 8-digit integers using digits 1-8 exactly once divisible by 22.
+
+Now we need to find N = 2304.
+
+Find difference between N and 2025.
+
+2304 - 2025 = 279.
+
+So answer = 2304 - 2025 = 279.
+
+Let's double-check logic: we need 8-digit numbers using digits 1-8 exactly once. That's 8! = 40320 permutations. We counted those divisible by 22. That's correct.
+
+Thus N = 2304.
+
+N - 2025 = 27
+
+[... trimmed ...]
+
+A number is divisible by 22 if it's divisible by 2 and 11.
+- Divisible by 2: last digit must be even. Digits available: 1,2,3,4,5,6,7,8 -> even digits: 2,4,6,8.
+- Divisible by 11: alternating sum of digits must be divisible by 11.
+
+We can brute force to find the count N.
+
+\boxed{279}
+\end{Verbatim}
+\end{trajasst}
+
+\subsection{Chess Puzzles}
+\label{app:traj-chess}
+
+The puzzle is a mate in two for Black, shown in Figure~\ref{fig:chess-example-board}. The base pair scores 0/8, \method{} 8/8.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.66\textwidth]{figures/chess_example_board.pdf}
+\caption{The Chess Puzzles example. \textbf{(a)} the puzzle position, with the
+black queen on e4 outlined. \textbf{(b)} after $1\ldots$Qb1+ 2.Bd1, where
+Qxd1 mates.}
+\label{fig:chess-example-board}
+\end{figure}
+
+\paragraph{Base model with the base harness $h_0$ (incorrect).}
+The base harness states the position as a FEN string and an ASCII board, lists the legal moves flat, and asks for one move. The model never commits: it deliberates to the 8,129-token cap and is cut off mid-word, emitting no \texttt{<move>} tag while quoting 21 bracketed UCI tokens from the list, so the verifier reports \texttt{\_\_ambiguous\_multiple\_moves\_\_}. The harness offers a retry, shown below, but the budget is spent and no second turn follows. This is typical: 2,025 of the 2,048 base rollouts stop at the same cap, averaging 8,112 assistant tokens against 764 under \method{}.
+
+\begin{trajsys}
+\begin{Verbatim}[breaklines=true,fontsize=\scriptsize]
+You solve chess tactics by choosing one legal move at a time.
+Use only the board position and legal moves shown in the prompt. Do not claim
+hidden engine analysis or external knowledge. Return exactly one move.
+\end{Verbatim}
+\end{trajsys}
+
+\begin{trajusr}
+\begin{Verbatim}[breaklines=true,fontsize=\scriptsize]
+Solve the current chess puzzle position.
+
+Task: solve the chess puzzle one move at a time.
+Side to move: Black
+FEN: 6nr/1pN2ppp/p2Qbk2/4p3/3Bq3/8/PP2BPPP/5K1R b - - 0 19
+Board:
+8 . . . . . . n r
+7 . p N . . p p p
+6 p . . Q b k . .
+5 . . . . p . . .
+4 . . . B q . . .
+3 . . . . . . . .
+2 P P . . B P P P
+1 . . . . . K . R
+  a b c d e f g h
+Puzzle move number: 1
+Legal moves:
+- [a6a5] SAN=a5
+- [b7b5] SAN=b5
+- [b7b6] SAN=b6
+- [e4b1] SAN=Qb1+
+- [e4c2] SAN=Qc2
+- [e4c6] SAN=Qc6
+- [e4d3] SAN=Qd3
+- [e4d4] SAN=Qxd4
+- [e4d5] SAN=Qd5
+- [e4e2] SAN=Qxe2+
+- [e4e3] SAN=Qe3
+- [e4f3] SAN=Qf3
+- [e4f4] SAN=Qf4
+- [e4f5] SAN=Qf5
+- [e4g2] SAN=Qxg2+
+- [e4g4] SAN=Qg4
+- [e4g6] SAN=Qg6
+- [e4h4] SAN=Qh4
+- [e5d4] SAN=exd4
+- [f6f5] SAN=Kf5
+- [f6g5] SAN=Kg5
+- [f6g6] SAN=Kg6
+- [g7g5] SAN=g5
+- [g7g6] SAN=g6
+- [g8e7] SAN=Ne7
+- [g8h6] SAN=Nh6
+- [h7h5] SAN=h5
+- [h7h6] SAN=h6
+
+Return exactly one move as <move>uci</move>, for example <move>e2e4</move>.
+Do not include explanation.
+\end{Verbatim}
+\end{trajusr}
+
+\begin{trajasst}
+\begin{Verbatim}[breaklines=true,fontsize=\scriptsize]
+The user wants me to solve a chess puzzle.
+I need to determine the best move for Black given the current position.
+
+**Position Analysis:**
+FEN: `6nr/1pN2ppp/p2Qbk2/4p3/3Bq3/8/PP2BPPP/5K1R b - - 0 19`
+Side to move: Black
+
+**Board Breakdown:**
+- Black pieces:
+    - Q on e4
+    - N on g8
+    - B on b4 (Wait, looking at FEN, 'b' on rank 6 is a king. Wait, let's parse FEN carefully)
+
+[... trimmed ...]
+
+Black Bishop on b7? `1pN2ppp` `p` on b7.
+            Black Knight on c7? No.
+            Black Bishop on e6? Maybe.
+            Is there any protection?
+            If `g6h7` pawn exists.
+            Wait, `7...`
+            Black King on f6.
+
+            Wait, I
+\end{Verbatim}
+\end{trajasst}
+
+\begin{trajenv}
+\begin{Verbatim}[breaklines=true,fontsize=\scriptsize]
+The verifier could not parse exactly one UCI move from "__ambiguous_multiple_moves__". Reply with exactly one move, e.g. <move>e2e4</move>, and no explanation.
+\end{Verbatim}
+\end{trajenv}
+
+\begin{trajusr}
+\begin{Verbatim}[breaklines=true,fontsize=\scriptsize]
+[... trimmed ...]
+
+[f6g5] SAN=Kg5
+- [f6g6] SAN=Kg6
+- [g7g5] SAN=g5
+- [g7g6] SAN=g6
+- [g8e7] SAN=Ne7
+- [g8h6] SAN=Nh6
+- [h7h5] SAN=h5
+- [h7h6] SAN=h6
+
+Feedback from verifier:
+The verifier could not parse exactly one UCI move from "__ambiguous_multiple_moves__". Reply with exactly one move, e.g. <move>e2e4</move>, and no explanation.
+
+Return exactly one move as <move>uci</move>, for example <move>e2e4</move>.
+Do not include explanation.
+\end{Verbatim}
+\end{trajusr}
+
+\paragraph{\method{} with $(E,I)=(0.6,6)$ (correct).}
+The prompt below is the searched harness's own work. It parses a piece list from the board and splits it by side, then groups the legal moves by origin square and annotates them \texttt{(mate)}, \texttt{(check)} and \texttt{(capture)}. Each turn restates the moves accepted so far and the opponent's last reply, so the position need not be carried in the reasoning; the environment itself returns only the short line between the two prompts. The harness also fixes how a move is read off a reply: bracketed \texttt{[uci]} tokens inside \texttt{<think>} are scratch notes, and the last \texttt{<move>} tag outside it is the commitment. That rule disposes of the failure above. The model plays Qb1+, sees Bd1 interpose, and mates with Qxd1, in 828 generated tokens.
+
+\begin{trajsys}
+\begin{Verbatim}[breaklines=true,fontsize=\scriptsize]
+You solve chess tactics one move at a time.
+Reply with exactly this two-part structure:
+<think>at most three short lines of reasoning about the visible legal moves</think>
+<move>PUT_UCI_HERE</move>
+
+Rules for the <move> tag:
+- Replace PUT_UCI_HERE with a UCI string copied verbatim from a bracketed
+  [uci] entry in the legal moves list, for example <move>e2e4</move> or
+  <move>b7f7</move>.
+- DO NOT emit the literal pl
+
+[... trimmed ...]
+
+- If you emit multiple <move> tags outside <think> (for example because you
+  revised your pick after a second look), the LAST <move> tag is treated as
+  your final commitment. Earlier <move> tags are scratch.
+Do not claim hidden engine analysis or external knowledge.
+\end{Verbatim}
+\end{trajsys}
+
+\begin{trajusr}
+\begin{Verbatim}[breaklines=true,fontsize=\scriptsize]
+Solve the current chess puzzle position.
+
+Side to move: Black
+Board:
+8 . . . . . . n r
+7 . p N . . p p p
+6 p . . Q b k . .
+5 . . . . p . . .
+4 . . . B q . . .
+3 . . . . . . . .
+2 P P . . B P P P
+1 . . . . . K . R
+  a b c d e f g h
+
+Piece coordinates (parsed from the ASCII board above, K=king Q=queen R=rook B=bishop N=knight P=pawn):
+Your pieces (you are BLACK, lowercase on the board): Ng8, Rh8, Pb7, Pf7, Pg7, Ph7, Pa6, Be6, Kf6, Pe5, Qe4
+Opponent pieces (WHITE, uppercase on the board): Nc7, Qd6, Bd4, Pa2, Pb2, Be2, Pf2, Pg2, Ph2, Kf1, Rh1
+
+Legal moves (28 total, grouped by origin square):
+
+From a6 (P on a6) - 1 move(s):
+  - [a6a5] SAN=a5
+
+From b7 (P on b7) - 2 move(s):
+  - [b7b5] SAN=b5
+  - [b7b6] SAN=b6
+
+From e4 (Q on e4) - 15 move(s):
+  - [e4b1] SAN=Qb1+  (check)
+  - [e4c2] SAN=Qc2
+  - [e4c6] SAN=Qc6
+  - [e4d3] SAN=Qd3
+  - [e4d4] SAN=Qxd4  (capture)
+  - [e4d5] SAN=Qd5
+  - [e4e2] SAN=Qxe2+  (check, capture)
+  - [e4e3] SAN=Qe3
+  - [e4f3] SAN=Qf3
+  - [e4f4] SAN=Qf4
+  - [e4f5] SAN=Qf5
+  - [e4g2] SAN=Qxg2+  (check, capture)
+  - [e4g4] SAN=Qg4
+  - [e4g6] SAN=Qg6
+  - [e4h4] SAN=Qh4
+
+From
+
+[... trimmed ...]
+
+- If you cannot fit reasoning, skip <think> and reply only with <move>UCI</move>.
+- Any bracketed [uci] tokens inside <think> are treated as scratch notes, not
+  as your commitment.
+- If you emit multiple <move> tags outside <think> (because you revised your
+  pick), the LAST <move> tag outside <think> is treated as your final
+  commitment. Earlier <move> tags are scratch.
+\end{Verbatim}
+\end{trajusr}
+
+\begin{trajasst}
+\begin{Verbatim}[breaklines=true,fontsize=\scriptsize]
+The position shows Black to move. The legal moves list includes a checkmate move [e4b1] SAN=Qb1+ which is a check, but I need to verify if it's actually checkmate or just check. Looking at the legal moves provided, [e4b1] is listed as a legal move for Black's queen to b1. However, I need to find the best move. The list shows 28 total legal moves. The most forcing move would be checkmate if available, or check if it l
+
+[... trimmed ...]
+
+</think>
+
+Black's queen can deliver check to the white king on b1.
+This is the only check move available in the legal moves list.
+<move>e4b1</move>
+\end{Verbatim}
+\end{trajasst}
+
+\begin{trajenv}
+\begin{Verbatim}[breaklines=true,fontsize=\scriptsize]
+Correct. Opponent replied e2d1 (Bd1). Continue with the next move.
+\end{Verbatim}
+\end{trajenv}
+
+\begin{trajusr}
+\begin{Verbatim}[breaklines=true,fontsize=\scriptsize]
+Solve the current chess puzzle position.
+
+Side to move: Black
+Board:
+8 . . . . . . n r
+7 . p N . . p p p
+6 p . . Q b k . .
+5 . . . . p . . .
+4 . . . B . . . .
+3 . . . . . . . .
+2 P P . . . P P P
+1 . q . B . K . R
+  a b c d e f g h
+Last opponent reply: e2d1
+Your accepted moves so far: e4b1
+
+Piece coordinates (parsed from the ASCII board above, K=king Q=queen R=rook B=bishop N=knight P=pawn):
+Your pieces (you are BLACK, lowercase on the board): Ng8, Rh8, Pb7, Pf7, Pg7, Ph7, Pa6, Be6, Kf6, Pe5, Qb1
+Opponent pieces (WHITE, uppercase on the board): Nc7, Qd6, Bd4, Pa2, Pb2, Pf2, Pg2, Ph2, Bd1, Kf1, Rh1
+
+Legal moves (23 total, grouped by origin square):
+
+From a6 (P on a6) - 1 move(s):
+  - [a6a5] SAN=a5
+
+From b1 (Q on b1) - 10 move(s):
+  - [b1a1] SAN=Qa1
+  - [b1a2] SAN=Qxa2  (capture)
+  - [b1b2] SAN=Qxb2  (capture)
+  - [b1c1] SAN=Qc1
+  - [b1c2] SAN=Qc2
+  - [b1d1] SAN=Qxd1#  (mate, capture)
+  - [b1d3] SAN=Qd3+  (check)
+  - [b1e4] SAN=Qe4
+  - [b1f5] SAN=Qf5
+  - [b1g6] SAN=Qg6
+
+From b7 (P on b7) - 2 move(s
+
+[... trimmed ...]
+
+pick), the LAST <move> tag outside <think> is treated as your final
+  commitment. Earlier <move> tags are scratch.
+\end{Verbatim}
+\end{trajusr}
+
+\begin{trajasst}
+\begin{Verbatim}[breaklines=true,fontsize=\scriptsize]
+<think>
+The board position is critical. Black to move. The legal moves include [b1d1] which is Qxd1# (checkmate). This is the immediate winning move for Black if the pieces are set up as described, but I must verify if this is indeed a legal move for Black.
+The list says "From b1 (Q on b1) ... - [b1d1] SAN=Qxd1# (mate, capture)".
+Wait, the prompt says "Your pieces (you are BLACK, lowercase on the board)".
+But the leg
+
+[... trimmed ...]
+
+Therefore, the move is b1d1.
+
+<move>b1d1</move>
+</think>
+
+Black to move and delivers immediate checkmate with the queen on b1 capturing on d1.
+This move ends the game immediately.
+The legal moves list confirms [b1d1] is mate.
+
+<move>b1d1</move>
+\end{Verbatim}
+\end{trajasst}
+
+\begin{trajenv}
+\begin{Verbatim}[breaklines=true,fontsize=\scriptsize]
+Correct. Puzzle solved.
+\end{Verbatim}
+\end{trajenv}

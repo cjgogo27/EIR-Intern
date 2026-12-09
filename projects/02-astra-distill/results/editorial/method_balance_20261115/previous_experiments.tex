@@ -1,0 +1,70 @@
+\section{Experiments}
+\label{sec:experiments}
+We ask three questions. (1) With the student fixed, do evolved tools improve task completion and yield more usable demonstrations? (2) When both students return to the original tools, does training on evolved-tool experience still help, and which components account for the difference? (3) Do the gains extend to new task conditions and physical Piper layouts?
+\input{ideal/tables/taskmean}
+
+\subsection{Experimental setup}
+\label{sec:initialresults}
+\begin{idealtext}
+\textbf{Platform and tasks.} We evaluate 15 manipulation tasks with 30 new scenes per task. Piper uses a $640\times480$ overhead view, the same SAM3, depth and pose interface across conditions, and a native budget of 10--25 calls depending on the task. Paired resets restore the physical arrangement and initial interaction history; comparisons share the instruction and observation permissions. Four separate 120-scene splits vary layout, object instance, goal composition, or sequence length. Search and training use scene sets disjoint from the held-out evaluations.
+
+\textbf{Baselines.} We use the same names throughout: \emph{SFT} is $(\initpolicy,\hzero)$; \emph{Tools} is $(\initpolicy,\hstar)$; \emph{RFT-H0} is $(\pi_{\rm orig},\hzero)$; \emph{RFT-Evo} is $(\finalpolicy,\hzero)$; and \emph{Full} is $(\finalpolicy,\hstar)$. Base denotes the undistilled Qwen model with $\hzero$. Each collection arm has 1,200 attempts; data-source comparisons match retained records and update budgets. Search alternatives share a generator, writable interface, 24 proposals, and 288 development executions. Supplementary Sections A--E give the allocation, search snapshots, and full task breakdown.
+
+\textbf{Metrics.} Task SR is the fraction of all attempts accepted by the native task-goal checker. It is the primary metric throughout the stage comparisons. Full verification separately checks spatial, temporal, stability, and process requirements, including the 31 post-terminal frames where a held state is required. Training eligibility additionally requires complete observations and attributable student actions. Unknowns and failed attempts stay in the relevant denominator. For a paired scene set $D$, $W$ and $L$ are the sets of baseline failures recovered and baseline successes lost, respectively; the task-SR gain is $100(|W|-|L|)/|D|$ percentage points. Eligible yield divides accepted training records by all collection attempts. Repeated conditions share 450 scenes; three paired training seeds are reported separately. Mean episode time, action count, and median decision latency measure different costs.
+\end{idealtext}
+
+\input{ideal/tables/distillation}
+Table~\ref{tab:distillation} gives the starting point for tool search. With the original Piper interface, supervised distillation raises task success from 7.33\% to 33.33\% across 15 tasks. We also evaluate GPT-6 Astra as the teacher baseline, obtaining an average task success rate of 69.11\%.
+
+\input{ideal/tables/ablation}
+\subsection{Simulation results}
+\begin{idealtext}
+Table~\ref{tab:taskmean} separates execution improvement from what training retains. Tool evolution improves the fixed student on manipulation sequences that require an updated target or a more reliable release. Equal-data RFT with the original executor also improves over the distilled checkpoint, but training on evolved-tool experience retains a larger benefit when both students return to $H_0$. Deploying the evolved-data student with the evolved harness gives the strongest overall result. Individual tasks remain uneven: basket pushing is already close to saturation after distillation, while reverse stacking and long compositions leave substantially more headroom.
+\end{idealtext}
+
+
+\begin{idealtext}
+\paragraph{Data utility.}
+\label{sec:datautility}
+The initial student collects under $H_0$ and $H_\star$ on a common task--scene schedule, yielding 400 and 520 eligible episodes. Each source contributes 160 deduplicated, task-matched records across seven tasks. Both students start from the same checkpoint with matched optimizer budgets and three paired training seeds. Testing both under $H_0$ measures $\Delta_{\rm data}=S(\finalpolicy,H_0)-S(\pi_{\rm orig},H_0)$, where $S$ is native task SR and $\pi_{\rm orig}$ uses original-tool data. This fixes the executor while changing the training source. The primary seed gains 32 net successes; the other paired seeds agree in direction (Supplementary Section C).
+
+\textbf{Cost.} Table~\ref{tab:termcost} compares execution and collection costs. The complete policy finishes episodes in fewer actions than the initial system, although an individual model decision takes slightly longer. Collection with evolved tools uses more total GPU time but less time per eligible demonstration. Search and subsequent training are additional costs (Supplementary Section I).
+\end{idealtext}
+\input{ideal/tables/termcost}
+
+\subsection{Ablations and execution evidence}
+\label{sec:analysis}\label{sec:archivedcases}
+\begin{idealtext}
+\textbf{Search.} For the fixed student, recursive search recovers 62 baseline failures and loses eight baseline successes. Restart proposals begin from $H_0$ and the initial diagnoses, rather than the retained parent and cumulative history. Under the same proposal budget, this control yields fewer task completions. Binary and error-text feedback also trail trace-guided search. Supplementary Section D reports all search arms, frozen rounds and trigger counts. These comparisons test whether inheritance and execution evidence help beyond proposing more edits.
+
+\textbf{Evidence and filtering.} Table~\ref{tab:ablation} maps to three design choices. First, binary feedback removes the localized failure reasons in Section~\ref{sec:evolution}, while removing intermediate events withholds the ordered execution records defined in Section~\ref{sec:problem}. Second, the filter variants remove only temporal checks or retain only terminal-state checks when selecting training records. The latter can admit a wider class of process violations. All policies are scored by the same native task checker and full process audit.
+
+\textbf{Weight updates.} Third, No RFT retains the frozen initial student and selected harness, isolating the execution benefit. One RFT round shuffles the same 160 precollected records, whereas the staged control exposes disjoint groups of 54/53/53 records with matched total token updates. This tests the update schedule; fresh collection by successive students is a separate option in Section~\ref{sec:rft}. Supplementary Section A provides the exact removal and retained controls for all six rows.
+\end{idealtext}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/cases_v5/evidence_chain.pdf}
+\caption{A real observation-to-execution chain (C05, Full\_s2 round 2). The initial depth map is displayed with a percentile color scale for visibility; the original array is supplied. The grasp-before image is linked through the original conversation to an exactly matched emitted tool call. The program requests several modifications, but this trace specifically records two five-step settling events. The trace then records a lift and 31/31 native hold passes. Subsequent model commands also change during this local recovery.}
+\label{fig:evidencechain}
+\end{figure*}
+
+\textbf{What happened in archived executions?} In C05 the round-2 program requests a pre-grasp wait. The trace records two five-step waits, a lift and 31 passing hold checks. The same scene fails again at round 3. In C07, the native success flag is positive but just two of 31 hold checks pass; in C20, all hold checks pass with the apple below the table. The former exposes a transient placement and the latter an omitted workspace requirement. Figure~\ref{fig:evidencechain} connects a command to its physical outcome. Supplementary Sections K--L provide the case histories, counterexamples and all twenty archived groups.
+
+
+\subsection{Generalization and physical Piper evaluation}
+\begin{idealtext}
+\textbf{Held-out conditions.} The crossed comparison in Table~\ref{tab:ood} tests both policies with both harnesses. The tool gain persists for the fixed initial policy under each shift. Longer action sequences remain the hardest for the complete system. Object and composition splits are defined relative to the demonstrations, search, and selection data.
+\end{idealtext}
+\input{ideal/tables/ood}
+
+\begin{idealtext}
+\textbf{Physical execution.} Table~\ref{tab:real} gives six reset-matched layouts for each of four tasks. Five conditions share a calibrated RGB-D interface, action budget, and balanced order (120 attempts). Can placement, shell game, and apple/juice ordering each reach 50.00\% for the full system; reverse stacking reaches 33.33\%. Across all layouts, the full system reaches 45.83\%, compared with 25.00\% initially. Six initial failures are recovered and one initial success is lost. Supplementary Section G gives paired transitions and cost.
+\end{idealtext}
+\input{ideal/tables/real}
+The hardware case panel is reserved for time-aligned camera frames, executed commands, and final hold evidence.
+\par\medskip\noindent\begin{minipage}{\columnwidth}
+\figurebrief{0.72in}{Physical Piper evidence}{Paired layout, release, final hold, and intervention.}
+\captionof{figure}{\textcolor{idealred}{Reserved for recorded hardware trials: paired initial layout, executed command, release, and final hold.}}\label{fig:real}
+\end{minipage}\par\medskip
+\FloatBarrier

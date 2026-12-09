@@ -1,0 +1,42 @@
+robot_variant: ehr_half_gripper
+robot_type: ehr_half
+display_name: EHR21G Half Gripper
+
+layout:
+  leg_dof_per_side: 0
+  torso_dof: 3
+  arm_dof_per_side: 7
+  core_joint_count: 17
+  hand_dof_per_side: 1
+  neck_dof: 2
+
+resources:
+  description_package: ehr21g_half_description
+  visual_urdf: urdf/ehr21g_half.urdf
+  control_urdf: urdf/ehr21g_half_pin.urdf
+  mujoco_xml: urdf/ehr21g_half.xml
+  controller_sim_config: config/prime_controller2_ehr_half_sim.yaml
+  controller_real_config: config/prime_controller2_ehr_half_real.yaml
+  rviz_config: rviz/urdf_config.rviz
+  joint_map_config: config/joint_name_ehr_half_gripper.yaml
+  motion_stream_config: config/ehr_half_gripper_motion_stream_param.yaml
+  wbc_param_file: config/ehr_half_gripper_control_param.pm
+  identity_file: config/robot_identity/ehr21g_half_name_space.yaml
+  ehr_bridge_config: config/ehr_bridge_ehr_half_gripper.yaml
+  hardware_sdk_config: lib/eir_base_sdk/config/humanoid.yaml
+
+frames:
+  foot_names: []
+  hand_names: [l_arm_l7, r_arm_l7]
+  shoulder_names: [l_arm_l1, r_arm_l1]
+  elbow_names: [l_arm_l4, r_arm_l4]
+  key_names: []
+  robo_name: EHRHalf
+  base_name: base_link
+  torso_name: torso_l3
+
+capabilities:
+  ready: true
+  still: true
+  stand: true
+  neck: true

@@ -1,0 +1,5155 @@
+{
+  "revisions/r6/post_search/E_final_registration.json": {
+    "sha256": "d82d973919cf3a87702f5180c58d57f7cef47159e149b52488f37d978fcf891b",
+    "data": {
+      "at_unix": 1793616684.2794368,
+      "scene_mappings": [
+        {
+          "seed": 892304,
+          "task": "shell_game",
+          "registered_logical_order": [
+            "NoReason_s2",
+            "Full_s2",
+            "NoStep_s1",
+            "NoReason_s1",
+            "H0",
+            "NoStep_s2",
+            "Full_s1"
+          ],
+          "mapping": {
+            "NoReason_s2": {
+              "source_job": "r6_E_final_892304_r2",
+              "source_arm": "NoReason_s2",
+              "program_key": "4e620710c3b77fc51b8123328787bfed7d2fe3b948b5266d4d80168ad3878665"
+            },
+            "Full_s2": {
+              "source_job": "r6_E_final_892304_r2",
+              "source_arm": "Full_s2",
+              "program_key": "58b2f625059934ed5b64ea69d01a2ddfe2a1d95beffdca228ba6bf24190394dc"
+            },
+            "NoStep_s1": {
+              "source_job": "r6_E_final_892304_r2",
+              "source_arm": "NoStep_s1",
+              "program_key": "90ba774ea1faf2e1c09ff4e880201665541683bd75bef2553348a782acfe8c6b"
+            },
+            "NoReason_s1": {
+              "source_job": "r6_E_final_892304_r2",
+              "source_arm": "NoReason_s1",
+              "program_key": "H0"
+            },
+            "H0": {
+              "source_job": "r6_E_final_892304_r2",
+              "source_arm": "NoReason_s1",
+              "program_key": "H0"
+            },
+            "NoStep_s2": {
+              "source_job": "r6_E_final_892304_r2",
+              "source_arm": "NoStep_s2",
+              "program_key": "10e9ee7e7ddc99eafedd501a5000565040ff42bf09a8b6fdc19410f83ffa9711"
+            },
+            "Full_s1": {
+              "source_job": "r6_E_final_892304_r2",
+              "source_arm": "NoReason_s1",
+              "program_key": "H0"
+            }
+          }
+        },
+        {
+          "seed": 891301,
+          "task": "apple_juice_order",
+          "registered_logical_order": [
+            "Full_s1",
+            "NoReason_s2",
+            "NoStep_s1",
+            "H0",
+            "NoStep_s2",
+            "Full_s2",
+            "NoReason_s1"
+          ],
+          "mapping": {
+            "Full_s1": {
+              "source_job": "r6_E_final_891301_r2",
+              "source_arm": "Full_s1",
+              "program_key": "H0"
+            },
+            "NoReason_s2": {
+              "source_job": "r6_E_final_891301_r2",
+              "source_arm": "NoReason_s2",
+              "program_key": "4e620710c3b77fc51b8123328787bfed7d2fe3b948b5266d4d80168ad3878665"
+            },
+            "NoStep_s1": {
+              "source_job": "r6_E_final_891301_r2",
+              "source_arm": "NoStep_s1",
+              "program_key": "90ba774ea1faf2e1c09ff4e880201665541683bd75bef2553348a782acfe8c6b"
+            },
+            "H0": {
+              "source_job": "r6_E_final_891301_r2",
+              "source_arm": "Full_s1",
+              "program_key": "H0"
+            },
+            "NoStep_s2": {
+              "source_job": "r6_E_final_891301_r2",
+              "source_arm": "NoStep_s2",
+              "program_key": "10e9ee7e7ddc99eafedd501a5000565040ff42bf09a8b6fdc19410f83ffa9711"
+            },
+            "Full_s2": {
+              "source_job": "r6_E_final_891301_r2",
+              "source_arm": "Full_s2",
+              "program_key": "58b2f625059934ed5b64ea69d01a2ddfe2a1d95beffdca228ba6bf24190394dc"
+            },
+            "NoReason_s1": {
+              "source_job": "r6_E_final_891301_r2",
+              "source_arm": "Full_s1",
+              "program_key": "H0"
+            }
+          }
+        },
+        {
+          "seed": 892301,
+          "task": "shell_game",
+          "registered_logical_order": [
+            "NoStep_s2",
+            "NoStep_s1",
+            "NoReason_s1",
+            "Full_s1",
+            "Full_s2",
+            "NoReason_s2",
+            "H0"
+          ],
+          "mapping": {
+            "NoStep_s2": {
+              "source_job": "r6_E_final_892301_r2",
+              "source_arm": "NoStep_s2",
+              "program_key": "10e9ee7e7ddc99eafedd501a5000565040ff42bf09a8b6fdc19410f83ffa9711"
+            },
+            "NoStep_s1": {
+              "source_job": "r6_E_final_892301_r2",
+              "source_arm": "NoStep_s1",
+              "program_key": "90ba774ea1faf2e1c09ff4e880201665541683bd75bef2553348a782acfe8c6b"
+            },
+            "NoReason_s1": {
+              "source_job": "r6_E_final_892301_r2",
+              "source_arm": "NoReason_s1",
+              "program_key": "H0"
+            },
+            "Full_s1": {
+              "source_job": "r6_E_final_892301_r2",
+              "source_arm": "NoReason_s1",
+              "program_key": "H0"
+            },
+            "Full_s2": {
+              "source_job": "r6_E_final_892301_r2",
+              "source_arm": "Full_s2",
+              "program_key": "58b2f625059934ed5b64ea69d01a2ddfe2a1d95beffdca228ba6bf24190394dc"
+            },
+            "NoReason_s2": {
+              "source_job": "r6_E_final_892301_r2",
+              "source_arm": "NoReason_s2",
+              "program_key": "4e620710c3b77fc51b8123328787bfed7d2fe3b948b5266d4d80168ad3878665"
+            },
+            "H0": {
+              "source_job": "r6_E_final_892301_r2",
+              "source_arm": "NoReason_s1",
+              "program_key": "H0"
+            }
+          }
+        },
+        {
+          "seed": 893304,
+          "task": "can_in_bin",
+          "registered_logical_order": [
+            "NoStep_s1",
+            "Full_s1",
+            "H0",
+            "Full_s2",
+            "NoReason_s1",
+            "NoReason_s2",
+            "NoStep_s2"
+          ],
+          "mapping": {
+            "NoStep_s1": {
+              "source_job": "r6_E_final_893304_r2",
+              "source_arm": "NoStep_s1",
+              "program_key": "90ba774ea1faf2e1c09ff4e880201665541683bd75bef2553348a782acfe8c6b"
+            },
+            "Full_s1": {
+              "source_job": "r6_E_final_893304_r2",
+              "source_arm": "Full_s1",
+              "program_key": "H0"
+            },
+            "H0": {
+              "source_job": "r6_E_final_893304_r2",
+              "source_arm": "Full_s1",
+              "program_key": "H0"
+            },
+            "Full_s2": {
+              "source_job": "r6_E_final_893304_r2",
+              "source_arm": "Full_s2",
+              "program_key": "58b2f625059934ed5b64ea69d01a2ddfe2a1d95beffdca228ba6bf24190394dc"
+            },
+            "NoReason_s1": {
+              "source_job": "r6_E_final_893304_r2",
+              "source_arm": "Full_s1",
+              "program_key": "H0"
+            },
+            "NoReason_s2": {
+              "source_job": "r6_E_final_893304_r2",
+              "source_arm": "NoReason_s2",
+              "program_key": "4e620710c3b77fc51b8123328787bfed7d2fe3b948b5266d4d80168ad3878665"
+            },
+            "NoStep_s2": {
+              "source_job": "r6_E_final_893304_r2",
+              "source_arm": "NoStep_s2",
+              "program_key": "10e9ee7e7ddc99eafedd501a5000565040ff42bf09a8b6fdc19410f83ffa9711"
+            }
+          }
+        },
+        {
+          "seed": 891304,
+          "task": "apple_juice_order",
+          "registered_logical_order": [
+            "NoStep_s2",
+            "NoReason_s2",
+            "Full_s2",
+            "H0",
+            "NoStep_s1",
+            "Full_s1",
+            "NoReason_s1"
+          ],
+          "mapping": {
+            "NoStep_s2": {
+              "source_job": "r6_E_final_891304_r2",
+              "source_arm": "NoStep_s2",
+              "program_key": "10e9ee7e7ddc99eafedd501a5000565040ff42bf09a8b6fdc19410f83ffa9711"
+            },
+            "NoReason_s2": {
+              "source_job": "r6_E_final_891304_r2",
+              "source_arm": "NoReason_s2",
+              "program_key": "4e620710c3b77fc51b8123328787bfed7d2fe3b948b5266d4d80168ad3878665"
+            },
+            "Full_s2": {
+              "source_job": "r6_E_final_891304_r2",
+              "source_arm": "Full_s2",
+              "program_key": "58b2f625059934ed5b64ea69d01a2ddfe2a1d95beffdca228ba6bf24190394dc"
+            },
+            "H0": {
+              "source_job": "r6_E_final_891304_r2",
+              "source_arm": "H0",
+              "program_key": "H0"
+            },
+            "NoStep_s1": {
+              "source_job": "r6_E_final_891304_r2",
+              "source_arm": "NoStep_s1",
+              "program_key": "90ba774ea1faf2e1c09ff4e880201665541683bd75bef2553348a782acfe8c6b"
+            },
+            "Full_s1": {
+              "source_job": "r6_E_final_891304_r2",
+              "source_arm": "H0",
+              "program_key": "H0"
+            },
+            "NoReason_s1": {
+              "source_job": "r6_E_final_891304_r2",
+              "source_arm": "H0",
+              "program_key": "H0"
+            }
+          }
+        },
+        {
+          "seed": 894302,
+          "task": "cube_stack_reverse",
+          "registered_logical_order": [
+            "NoReason_s2",
+            "H0",
+            "NoReason_s1",
+            "NoStep_s2",
+            "Full_s2",
+            "Full_s1",
+            "NoStep_s1"
+          ],
+          "mapping": {
+            "NoReason_s2": {
+              "source_job": "r6_E_final_894302_r2",
+              "source_arm": "NoReason_s2",
+              "program_key": "4e620710c3b77fc51b8123328787bfed7d2fe3b948b5266d4d80168ad3878665"
+            },
+            "H0": {
+              "source_job": "r6_E_final_894302_r2",
+              "source_arm": "H0",
+              "program_key": "H0"
+            },
+            "NoReason_s1": {
+              "source_job": "r6_E_final_894302_r2",
+              "source_arm": "H0",
+              "program_key": "H0"
+            },
+            "NoStep_s2": {
+              "source_job": "r6_E_final_894302_r2",
+              "source_arm": "NoStep_s2",
+              "program_key": "10e9ee7e7ddc99eafedd501a5000565040ff42bf09a8b6fdc19410f83ffa9711"
+            },
+            "Full_s2": {
+              "source_job": "r6_E_final_894302_r2",
+              "source_arm": "Full_s2",
+              "program_key": "58b2f625059934ed5b64ea69d01a2ddfe2a1d95beffdca228ba6bf24190394dc"
+            },
+            "Full_s1": {
+              "source_job": "r6_E_final_894302_r2",
+              "source_arm": "H0",
+              "program_key": "H0"
+            },
+            "NoStep_s1": {
+              "source_job": "r6_E_final_894302_r2",
+              "source_arm": "NoStep_s1",
+              "program_key": "90ba774ea1faf2e1c09ff4e880201665541683bd75bef2553348a782acfe8c6b"
+            }
+          }
+        },
+        {
+          "seed": 893301,
+          "task": "can_in_bin",
+          "registered_logical_order": [
+            "NoStep_s2",
+            "NoStep_s1",
+            "Full_s1",
+            "NoReason_s1",
+            "Full_s2",
+            "NoReason_s2",
+            "H0"
+          ],
+          "mapping": {
+            "NoStep_s2": {
+              "source_job": "r6_E_final_893301_r2",
+              "source_arm": "NoStep_s2",
+              "program_key": "10e9ee7e7ddc99eafedd501a5000565040ff42bf09a8b6fdc19410f83ffa9711"
+            },
+            "NoStep_s1": {
+              "source_job": "r6_E_final_893301_r2",
+              "source_arm": "NoStep_s1",
+              "program_key": "90ba774ea1faf2e1c09ff4e880201665541683bd75bef2553348a782acfe8c6b"
+            },
+            "Full_s1": {
+              "source_job": "r6_E_final_893301_r2",
+              "source_arm": "Full_s1",
+              "program_key": "H0"
+            },
+            "NoReason_s1": {
+              "source_job": "r6_E_final_893301_r2",
+              "source_arm": "Full_s1",
+              "program_key": "H0"
+            },
+            "Full_s2": {
+              "source_job": "r6_E_final_893301_r2",
+              "source_arm": "Full_s2",
+              "program_key": "58b2f625059934ed5b64ea69d01a2ddfe2a1d95beffdca228ba6bf24190394dc"
+            },
+            "NoReason_s2": {
+              "source_job": "r6_E_final_893301_r2",
+              "source_arm": "NoReason_s2",
+              "program_key": "4e620710c3b77fc51b8123328787bfed7d2fe3b948b5266d4d80168ad3878665"
+            },
+            "H0": {
+              "source_job": "r6_E_final_893301_r2",
+              "source_arm": "Full_s1",
+              "program_key": "H0"
+            }
+          }
+        },
+        {
+          "seed": 894301,
+          "task": "cube_stack_reverse",
+          "registered_logical_order": [
+            "Full_s1",
+            "H0",
+            "NoReason_s1",
+            "NoStep_s1",
+            "NoReason_s2",
+            "Full_s2",
+            "NoStep_s2"
+          ],
+          "mapping": {
+            "Full_s1": {
+              "source_job": "r6_E_final_894301_r2",
+              "source_arm": "Full_s1",
+              "program_key": "H0"
+            },
+            "H0": {
+              "source_job": "r6_E_final_894301_r2",
+              "source_arm": "Full_s1",
+              "program_key": "H0"
+            },
+            "NoReason_s1": {
+              "source_job": "r6_E_final_894301_r2",
+              "source_arm": "Full_s1",
+              "program_key": "H0"
+            },
+            "NoStep_s1": {
+              "source_job": "r6_E_final_894301_r2",
+              "source_arm": "NoStep_s1",
+              "program_key": "90ba774ea1faf2e1c09ff4e880201665541683bd75bef2553348a782acfe8c6b"
+            },
+            "NoReason_s2": {
+              "source_job": "r6_E_final_894301_r2",
+              "source_arm": "NoReason_s2",
+              "program_key": "4e620710c3b77fc51b8123328787bfed7d2fe3b948b5266d4d80168ad3878665"
+            },
+            "Full_s2": {
+              "source_job": "r6_E_final_894301_r2",
+              "source_arm": "Full_s2",
+              "program_key": "58b2f625059934ed5b64ea69d01a2ddfe2a1d95beffdca228ba6bf24190394dc"
+            },
+            "NoStep_s2": {
+              "source_job": "r6_E_final_894301_r2",
+              "source_arm": "NoStep_s2",
+              "program_key": "10e9ee7e7ddc99eafedd501a5000565040ff42bf09a8b6fdc19410f83ffa9711"
+            }
+          }
+        },
+        {
+          "seed": 893303,
+          "task": "can_in_bin",
+          "registered_logical_order": [
+            "Full_s2",
+            "NoReason_s2",
+            "H0",
+            "NoStep_s2",
+            "NoStep_s1",
+            "Full_s1",
+            "NoReason_s1"
+          ],
+          "mapping": {
+            "Full_s2": {
+              "source_job": "r6_E_final_893303_r2",
+              "source_arm": "Full_s2",
+              "program_key": "58b2f625059934ed5b64ea69d01a2ddfe2a1d95beffdca228ba6bf24190394dc"
+            },
+            "NoReason_s2": {
+              "source_job": "r6_E_final_893303_r2",
+              "source_arm": "NoReason_s2",
+              "program_key": "4e620710c3b77fc51b8123328787bfed7d2fe3b948b5266d4d80168ad3878665"
+            },
+            "H0": {
+              "source_job": "r6_E_final_893303_r2",
+              "source_arm": "H0",
+              "program_key": "H0"
+            },
+            "NoStep_s2": {
+              "source_job": "r6_E_final_893303_r2",
+              "source_arm": "NoStep_s2",
+              "program_key": "10e9ee7e7ddc99eafedd501a5000565040ff42bf09a8b6fdc19410f83ffa9711"
+            },
+            "NoStep_s1": {
+              "source_job": "r6_E_final_893303_r2",
+              "source_arm": "NoStep_s1",
+              "program_key": "90ba774ea1faf2e1c09ff4e880201665541683bd75bef2553348a782acfe8c6b"
+            },
+            "Full_s1": {
+              "source_job": "r6_E_final_893303_r2",
+              "source_arm": "H0",
+              "program_key": "H0"
+            },
+            "NoReason_s1": {
+              "source_job": "r6_E_final_893303_r2",
+              "source_arm": "H0",
+              "program_key": "H0"
+            }
+          }
+        },
+        {
+          "seed": 891303,
+          "task": "apple_juice_order",
+          "registered_logical_order": [
+            "H0",
+            "Full_s1",
+            "Full_s2",
+            "NoReason_s1",
+            "NoStep_s2",
+            "NoStep_s1",
+            "NoReason_s2"
+          ],
+          "mapping": {
+            "H0": {
+              "source_job": "r6_E_final_891303_r2",
+              "source_arm": "H0",
+              "program_key": "H0"
+            },
+            "Full_s1": {
+              "source_job": "r6_E_final_891303_r2",
+              "source_arm": "H0",
+              "program_key": "H0"
+            },
+            "Full_s2": {
+              "source_job": "r6_E_final_891303_r2",
+              "source_arm": "Full_s2",
+              "program_key": "58b2f625059934ed5b64ea69d01a2ddfe2a1d95beffdca228ba6bf24190394dc"
+            },
+            "NoReason_s1": {
+              "source_job": "r6_E_final_891303_r2",
+              "source_arm": "H0",
+              "program_key": "H0"
+            },
+            "NoStep_s2": {
+              "source_job": "r6_E_final_891303_r2",
+              "source_arm": "NoStep_s2",
+              "program_key": "10e9ee7e7ddc99eafedd501a5000565040ff42bf09a8b6fdc19410f83ffa9711"
+            },
+            "NoStep_s1": {
+              "source_job": "r6_E_final_891303_r2",
+              "source_arm": "NoStep_s1",
+              "program_key": "90ba774ea1faf2e1c09ff4e880201665541683bd75bef2553348a782acfe8c6b"
+            },
+            "NoReason_s2": {
+              "source_job": "r6_E_final_891303_r2",
+              "source_arm": "NoReason_s2",
+              "program_key": "4e620710c3b77fc51b8123328787bfed7d2fe3b948b5266d4d80168ad3878665"
+            }
+          }
+        },
+        {
+          "seed": 894304,
+          "task": "cube_stack_reverse",
+          "registered_logical_order": [
+            "NoReason_s2",
+            "H0",
+            "NoStep_s1",
+            "NoStep_s2",
+            "NoReason_s1",
+            "Full_s2",
+            "Full_s1"
+          ],
+          "mapping": {
+            "NoReason_s2": {
+              "source_job": "r6_E_final_894304_r2",
+              "source_arm": "NoReason_s2",
+              "program_key": "4e620710c3b77fc51b8123328787bfed7d2fe3b948b5266d4d80168ad3878665"
+            },
+            "H0": {
+              "source_job": "r6_E_final_894304_r2",
+              "source_arm": "H0",
+              "program_key": "H0"
+            },
+            "NoStep_s1": {
+              "source_job": "r6_E_final_894304_r2",
+              "source_arm": "NoStep_s1",
+              "program_key": "90ba774ea1faf2e1c09ff4e880201665541683bd75bef2553348a782acfe8c6b"
+            },
+            "NoStep_s2": {
+              "source_job": "r6_E_final_894304_r2",
+              "source_arm": "NoStep_s2",
+              "program_key": "10e9ee7e7ddc99eafedd501a5000565040ff42bf09a8b6fdc19410f83ffa9711"
+            },
+            "NoReason_s1": {
+              "source_job": "r6_E_final_894304_r2",
+              "source_arm": "H0",
+              "program_key": "H0"
+            },
+            "Full_s2": {
+              "source_job": "r6_E_final_894304_r2",
+              "source_arm": "Full_s2",
+              "program_key": "58b2f625059934ed5b64ea69d01a2ddfe2a1d95beffdca228ba6bf24190394dc"
+            },
+            "Full_s1": {
+              "source_job": "r6_E_final_894304_r2",
+              "source_arm": "H0",
+              "program_key": "H0"
+            }
+          }
+        },
+        {
+          "seed": 893302,
+          "task": "can_in_bin",
+          "registered_logical_order": [
+            "Full_s1",
+            "NoReason_s1",
+            "NoStep_s1",
+            "NoStep_s2",
+            "NoReason_s2",
+            "H0",
+            "Full_s2"
+          ],
+          "mapping": {
+            "Full_s1": {
+              "source_job": "r6_E_final_893302_r2",
+              "source_arm": "Full_s1",
+              "program_key": "H0"
+            },
+            "NoReason_s1": {
+              "source_job": "r6_E_final_893302_r2",
+              "source_arm": "Full_s1",
+              "program_key": "H0"
+            },
+            "NoStep_s1": {
+              "source_job": "r6_E_final_893302_r2",
+              "source_arm": "NoStep_s1",
+              "program_key": "90ba774ea1faf2e1c09ff4e880201665541683bd75bef2553348a782acfe8c6b"
+            },
+            "NoStep_s2": {
+              "source_job": "r6_E_final_893302_r2",
+              "source_arm": "NoStep_s2",
+              "program_key": "10e9ee7e7ddc99eafedd501a5000565040ff42bf09a8b6fdc19410f83ffa9711"
+            },
+            "NoReason_s2": {
+              "source_job": "r6_E_final_893302_r2",
+              "source_arm": "NoReason_s2",
+              "program_key": "4e620710c3b77fc51b8123328787bfed7d2fe3b948b5266d4d80168ad3878665"
+            },
+            "H0": {
+              "source_job": "r6_E_final_893302_r2",
+              "source_arm": "Full_s1",
+              "program_key": "H0"
+            },
+            "Full_s2": {
+              "source_job": "r6_E_final_893302_r2",
+              "source_arm": "Full_s2",
+              "program_key": "58b2f625059934ed5b64ea69d01a2ddfe2a1d95beffdca228ba6bf24190394dc"
+            }
+          }
+        },
+        {
+          "seed": 891302,
+          "task": "apple_juice_order",
+          "registered_logical_order": [
+            "NoReason_s1",
+            "NoStep_s2",
+            "NoStep_s1",
+            "NoReason_s2",
+            "H0",
+            "Full_s1",
+            "Full_s2"
+          ],
+          "mapping": {
+            "NoReason_s1": {
+              "source_job": "r6_E_final_891302_r2",
+              "source_arm": "NoReason_s1",
+              "program_key": "H0"
+            },
+            "NoStep_s2": {
+              "source_job": "r6_E_final_891302_r2",
+              "source_arm": "NoStep_s2",
+              "program_key": "10e9ee7e7ddc99eafedd501a5000565040ff42bf09a8b6fdc19410f83ffa9711"
+            },
+            "NoStep_s1": {
+              "source_job": "r6_E_final_891302_r2",
+              "source_arm": "NoStep_s1",
+              "program_key": "90ba774ea1faf2e1c09ff4e880201665541683bd75bef2553348a782acfe8c6b"
+            },
+            "NoReason_s2": {
+              "source_job": "r6_E_final_891302_r2",
+              "source_arm": "NoReason_s2",
+              "program_key": "4e620710c3b77fc51b8123328787bfed7d2fe3b948b5266d4d80168ad3878665"
+            },
+            "H0": {
+              "source_job": "r6_E_final_891302_r2",
+              "source_arm": "NoReason_s1",
+              "program_key": "H0"
+            },
+            "Full_s1": {
+              "source_job": "r6_E_final_891302_r2",
+              "source_arm": "NoReason_s1",
+              "program_key": "H0"
+            },
+            "Full_s2": {
+              "source_job": "r6_E_final_891302_r2",
+              "source_arm": "Full_s2",
+              "program_key": "58b2f625059934ed5b64ea69d01a2ddfe2a1d95beffdca228ba6bf24190394dc"
+            }
+          }
+        },
+        {
+          "seed": 892302,
+          "task": "shell_game",
+          "registered_logical_order": [
+            "NoStep_s2",
+            "Full_s1",
+            "NoReason_s1",
+            "NoReason_s2",
+            "NoStep_s1",
+            "H0",
+            "Full_s2"
+          ],
+          "mapping": {
+            "NoStep_s2": {
+              "source_job": "r6_E_final_892302_r2",
+              "source_arm": "NoStep_s2",
+              "program_key": "10e9ee7e7ddc99eafedd501a5000565040ff42bf09a8b6fdc19410f83ffa9711"
+            },
+            "Full_s1": {
+              "source_job": "r6_E_final_892302_r2",
+              "source_arm": "Full_s1",
+              "program_key": "H0"
+            },
+            "NoReason_s1": {
+              "source_job": "r6_E_final_892302_r2",
+              "source_arm": "Full_s1",
+              "program_key": "H0"
+            },
+            "NoReason_s2": {
+              "source_job": "r6_E_final_892302_r2",
+              "source_arm": "NoReason_s2",
+              "program_key": "4e620710c3b77fc51b8123328787bfed7d2fe3b948b5266d4d80168ad3878665"
+            },
+            "NoStep_s1": {
+              "source_job": "r6_E_final_892302_r2",
+              "source_arm": "NoStep_s1",
+              "program_key": "90ba774ea1faf2e1c09ff4e880201665541683bd75bef2553348a782acfe8c6b"
+            },
+            "H0": {
+              "source_job": "r6_E_final_892302_r2",
+              "source_arm": "Full_s1",
+              "program_key": "H0"
+            },
+            "Full_s2": {
+              "source_job": "r6_E_final_892302_r2",
+              "source_arm": "Full_s2",
+              "program_key": "58b2f625059934ed5b64ea69d01a2ddfe2a1d95beffdca228ba6bf24190394dc"
+            }
+          }
+        },
+        {
+          "seed": 894303,
+          "task": "cube_stack_reverse",
+          "registered_logical_order": [
+            "NoReason_s1",
+            "Full_s2",
+            "NoStep_s2",
+            "H0",
+            "NoStep_s1",
+            "NoReason_s2",
+            "Full_s1"
+          ],
+          "mapping": {
+            "NoReason_s1": {
+              "source_job": "r6_E_final_894303_r2",
+              "source_arm": "NoReason_s1",
+              "program_key": "H0"
+            },
+            "Full_s2": {
+              "source_job": "r6_E_final_894303_r2",
+              "source_arm": "Full_s2",
+              "program_key": "58b2f625059934ed5b64ea69d01a2ddfe2a1d95beffdca228ba6bf24190394dc"
+            },
+            "NoStep_s2": {
+              "source_job": "r6_E_final_894303_r2",
+              "source_arm": "NoStep_s2",
+              "program_key": "10e9ee7e7ddc99eafedd501a5000565040ff42bf09a8b6fdc19410f83ffa9711"
+            },
+            "H0": {
+              "source_job": "r6_E_final_894303_r2",
+              "source_arm": "NoReason_s1",
+              "program_key": "H0"
+            },
+            "NoStep_s1": {
+              "source_job": "r6_E_final_894303_r2",
+              "source_arm": "NoStep_s1",
+              "program_key": "90ba774ea1faf2e1c09ff4e880201665541683bd75bef2553348a782acfe8c6b"
+            },
+            "NoReason_s2": {
+              "source_job": "r6_E_final_894303_r2",
+              "source_arm": "NoReason_s2",
+              "program_key": "4e620710c3b77fc51b8123328787bfed7d2fe3b948b5266d4d80168ad3878665"
+            },
+            "Full_s1": {
+              "source_job": "r6_E_final_894303_r2",
+              "source_arm": "NoReason_s1",
+              "program_key": "H0"
+            }
+          }
+        },
+        {
+          "seed": 892303,
+          "task": "shell_game",
+          "registered_logical_order": [
+            "NoReason_s2",
+            "H0",
+            "NoStep_s1",
+            "Full_s2",
+            "NoStep_s2",
+            "NoReason_s1",
+            "Full_s1"
+          ],
+          "mapping": {
+            "NoReason_s2": {
+              "source_job": "r6_E_final_892303_r2",
+              "source_arm": "NoReason_s2",
+              "program_key": "4e620710c3b77fc51b8123328787bfed7d2fe3b948b5266d4d80168ad3878665"
+            },
+            "H0": {
+              "source_job": "r6_E_final_892303_r2",
+              "source_arm": "H0",
+              "program_key": "H0"
+            },
+            "NoStep_s1": {
+              "source_job": "r6_E_final_892303_r2",
+              "source_arm": "NoStep_s1",
+              "program_key": "90ba774ea1faf2e1c09ff4e880201665541683bd75bef2553348a782acfe8c6b"
+            },
+            "Full_s2": {
+              "source_job": "r6_E_final_892303_r2",
+              "source_arm": "Full_s2",
+              "program_key": "58b2f625059934ed5b64ea69d01a2ddfe2a1d95beffdca228ba6bf24190394dc"
+            },
+            "NoStep_s2": {
+              "source_job": "r6_E_final_892303_r2",
+              "source_arm": "NoStep_s2",
+              "program_key": "10e9ee7e7ddc99eafedd501a5000565040ff42bf09a8b6fdc19410f83ffa9711"
+            },
+            "NoReason_s1": {
+              "source_job": "r6_E_final_892303_r2",
+              "source_arm": "H0",
+              "program_key": "H0"
+            },
+            "Full_s1": {
+              "source_job": "r6_E_final_892303_r2",
+              "source_arm": "H0",
+              "program_key": "H0"
+            }
+          }
+        }
+      ],
+      "programs": {
+        "H0": null,
+        "Full_s1": null,
+        "Full_s2": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_G_Full_s2_2_r2/program.py",
+        "NoReason_s1": null,
+        "NoReason_s2": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_G_NoReason_s2_3_r2/program.py",
+        "NoStep_s1": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_G_NoStep_s1_1_r2/program.py",
+        "NoStep_s2": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_G_NoStep_s2_1_r2/program.py"
+      },
+      "program_hashes": {
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_G_Full_s2_2_r2/program.py": "58b2f625059934ed5b64ea69d01a2ddfe2a1d95beffdca228ba6bf24190394dc",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_G_NoReason_s2_3_r2/program.py": "4e620710c3b77fc51b8123328787bfed7d2fe3b948b5266d4d80168ad3878665",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_G_NoStep_s1_1_r2/program.py": "90ba774ea1faf2e1c09ff4e880201665541683bd75bef2553348a782acfe8c6b",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_G_NoStep_s2_1_r2/program.py": "10e9ee7e7ddc99eafedd501a5000565040ff42bf09a8b6fdc19410f83ffa9711"
+      },
+      "logical_units": 112,
+      "independent_scenes": 16,
+      "selection_sha256": "06a9ada4877f346858f9c327eb08a34ee598aa0cabdb3e2c60082e840f431fa9",
+      "scene_manifest_sha256": "810ced9d9d1a00779157d966d3f00024da6f2e93a4486e941750a59543b9b45f",
+      "all_new_same_card_per_scene": true
+    }
+  },
+  "revisions/r6/Full_s2_round2_independent_audit.json": {
+    "sha256": "1a6bcd9ce69eee9b93ac4d191f792cd2004b582ab3eb778c84a693dd3b837845",
+    "data": {
+      "at_utc": "2026-11-02T06:43:07.904623+00:00",
+      "chain": "Full_s2",
+      "round": 2,
+      "program_sha256": "58b2f625059934ed5b64ea69d01a2ddfe2a1d95beffdca228ba6bf24190394dc",
+      "pairs": [
+        {
+          "seed": 892002,
+          "task": "shell_game",
+          "old_pass": false,
+          "new_pass": true,
+          "actions": 18,
+          "contact_delta_mm": -0.44297455135102815,
+          "old_gpu": 5,
+          "new_gpu": 4
+        },
+        {
+          "seed": 893002,
+          "task": "can_in_bin",
+          "old_pass": true,
+          "new_pass": true,
+          "actions": 14,
+          "contact_delta_mm": 0.003117466680621739,
+          "old_gpu": 5,
+          "new_gpu": 7
+        },
+        {
+          "seed": 891002,
+          "task": "apple_juice_order",
+          "old_pass": true,
+          "new_pass": false,
+          "actions": 25,
+          "contact_delta_mm": 0.0,
+          "old_gpu": 5,
+          "new_gpu": 7
+        },
+        {
+          "seed": 892001,
+          "task": "shell_game",
+          "old_pass": false,
+          "new_pass": true,
+          "actions": 14,
+          "contact_delta_mm": -0.36117853872981276,
+          "old_gpu": 5,
+          "new_gpu": 6
+        },
+        {
+          "seed": 893001,
+          "task": "can_in_bin",
+          "old_pass": true,
+          "new_pass": true,
+          "actions": 11,
+          "contact_delta_mm": 0.0025895455096685005,
+          "old_gpu": 4,
+          "new_gpu": 4
+        },
+        {
+          "seed": 894001,
+          "task": "cube_stack_reverse",
+          "old_pass": false,
+          "new_pass": false,
+          "actions": 20,
+          "contact_delta_mm": 0.0,
+          "old_gpu": 5,
+          "new_gpu": 6
+        },
+        {
+          "seed": 891001,
+          "task": "apple_juice_order",
+          "old_pass": false,
+          "new_pass": false,
+          "actions": 19,
+          "contact_delta_mm": 0.0,
+          "old_gpu": 5,
+          "new_gpu": 7
+        },
+        {
+          "seed": 894002,
+          "task": "cube_stack_reverse",
+          "old_pass": false,
+          "new_pass": false,
+          "actions": 20,
+          "contact_delta_mm": 0.0,
+          "old_gpu": 5,
+          "new_gpu": 4
+        }
+      ],
+      "source_hashes": {
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_2_892002_r2/results.json": "1da2ee4b829f63b3cc61027e5b3c029790a3c62307e1bd0e0a0b68f30e0c5bde",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_2_892002_r2/cleanup.json": "c39312c7a1cf8117b5137c5e84ee977eb1c28d6f820736c9f4c7c56f303ef6df",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_2_892002_r2/gpu_allocation.json": "a8bc50410969f75bdb0d19faf1168b77a572ca0e31d5350888ea624521c69869",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/D0_892002/results.json": "8b594c5cb6a40005423897d390c10d8ae1d8b1de221f5ded4ff425d8e04275c8",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/D0_892002/gpu_allocation.json": "650db117e9413b010801c9c1e88876144877526f814c9234e46fd941af042e6e",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_2_893002_r2/results.json": "c1b2833391038fb6ec84eea387d6d642fda2fc2d0f862ac45f3d238a71435b65",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_2_893002_r2/cleanup.json": "c3ece69b29ca641b5fac6456d2e9146a6b303a323f929a6c21059458879cbe54",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_2_893002_r2/gpu_allocation.json": "3d65f55c85547fa50650761f6fa57722e9c2bb5cbfe516700e91cd80dd9ba964",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/D0_893002/results.json": "85882b1a3ccc331d641754cb7bd536a48abcba24dbb1f715cc9689df4bc54eea",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/D0_893002/gpu_allocation.json": "88c4cd95437d5fa0295b4179269fe7912e2279e2d3b680ed45c4916270516ed6",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_2_891002_r2/results.json": "bbfced14be5471c2243409ac1046b4f096aca312516f3254d43186f3ed02a654",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_2_891002_r2/cleanup.json": "70fef601c48270cc296196a364bc3add4b9fc21437213bd1381e41bcd735e5b8",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_2_891002_r2/gpu_allocation.json": "0f6d274d7f610b23bfc53b12aa38199bda0b08e64ada99f30c523b3eed86b074",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/D0_891002/results.json": "05338ac23c8074c54e1a2a3e8ae4e80ac6f1e4af86627910054069bf52137e48",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/D0_891002/gpu_allocation.json": "084fabb1132293e298cb1a163fa21ebd8153579e7c11dc61de006345b956d30f",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_2_892001_r2/results.json": "bd459dc8587e72b1e233d2b1f839e8eabea647c698b4e4b8f352d5a957e865b9",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_2_892001_r2/cleanup.json": "e142d5c091dcd085d8a7db5eaf9fbb501a977b79322c117c402a55c585d13641",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_2_892001_r2/gpu_allocation.json": "cb080c1f57fb529a014defa3fc4055a6f6687bc5f0263903d412208858e5b2da",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/D0_892001/results.json": "e3597e8edeee439daebac39874c05bbec55a9b6a22594b487cc61befe684b9d9",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/D0_892001/gpu_allocation.json": "d280628a708ea6e4e0fe2fe06e73f3bfd300d1ea7b48315b9ebe8deabd504ac5",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_2_893001_r2/results.json": "70ec43df35a38342e027ff5899aba85bc0ed4d2884a267dd6a75f32f575926a9",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_2_893001_r2/cleanup.json": "1fb7613269c4866dab6d30323d9801674892a28439ebd5a37b157c7c82cd0eb7",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_2_893001_r2/gpu_allocation.json": "3fc13b5e0d49829997a55eb8050cde887d3c4073266d706dffa1e5ad4f8986b0",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/D0_893001/results.json": "17c6f6161d3bd1510e71848b60bd93f9d267b0b1f8c9c33fb55750c3097e3c45",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/D0_893001/gpu_allocation.json": "50b4d0491dee12d649d729d8e5a178e2b302d9e065378a7fe938872f3534f885",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_2_894001_r2/results.json": "3d58c947c89ca832d553f537011c2470b273c7550efb3dd0f8ca25527e692698",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_2_894001_r2/cleanup.json": "3e1e90442eee7dcd5eff34e71bd903a1a2e442e3a94b79f5537f92d5bd1150eb",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_2_894001_r2/gpu_allocation.json": "2f69b0e84b51b5141613543f030a7c0cdd0a669e7d74b1837270f7ac09c6c179",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/D0_894001/results.json": "458f212ef0d2387ad83014476707616d8c4e83ff283fc340f3b55b4dfa092c24",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/D0_894001/gpu_allocation.json": "513021935d1c7068956584c8104e3c2c01a1b5b7118d8a6d251e102607818e44",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_2_891001_r2/results.json": "79dce9b0c8049e8d9da02f2d3bad4f8e82a1336750e82a42f2b26b8efe4f7997",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_2_891001_r2/cleanup.json": "a0901e6e5215e76d4fdc440e4b3ea97aa3fe7ac4d2180b6a3bcf156da16a4efd",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_2_891001_r2/gpu_allocation.json": "9e65ea3bc0579dc6abab8c8a7732f9e46611cb70f966d81d50ba16ece211053a",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/D0_891001/results.json": "23e9f930813816d80c0ad068226d7177d6208e94506d11344e3e856877dbb816",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/D0_891001/gpu_allocation.json": "150746236cd61cbf3e5abe787890d47b6966a4c65f016bcd84354772c153c2d9",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_2_894002_r2/results.json": "bb7e0ab3084a9dcd98abb06409abef0cc9755985e84b270c3ea1833eda5c265a",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_2_894002_r2/cleanup.json": "a3da3ee058dd4b68c9b5fd90c1ef1e952ecbcfc99424f66ccc17beb591c34d0b",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_DC_Full_s2_2_894002_r2/gpu_allocation.json": "4cb12d603643159b03ec27e69f98876cf8b60230eff58ea611d9a3f7c998707f",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/D0_894002/results.json": "d3f1b36eb4da5d2de0dda690f09fb1ca64b0c0fd681a17b3db643718a8500d97",
+        "/data2/r1/piper_reason_step_rft_20261101/jobs/D0_894002/gpu_allocation.json": "bececcb7b975b8efb95f36e60a136d207a4f2d79574dcc6c8b7576bb68110bdf"
+      },
+      "limits": "D development data, authorized cross-card reuse, shared parent baseline; no Full superiority or student claim"
+    }
+  },
+  "revisions/r6/decisions/NoReason_s1_1.json": {
+    "sha256": "cd517f303eb4c6fe4e351b2533d4e308b3c29024d380cbf95755e37042380810",
+    "data": {
+      "chain": "NoReason_s1",
+      "round": 1,
+      "parent": {
+        "success": 3,
+        "actions": 156,
+        "max_contact": 9.533462734919748
+      },
+      "candidate": {
+        "success": 4,
+        "actions": 144,
+        "max_contact": 9.539598166390649
+      },
+      "accepted": false,
+      "contact_regression_absent": false,
+      "pairing_mode": "reuse_cross_card",
+      "parent_remeasurement_cost_separate": false
+    }
+  },
+  "revisions/r6/decisions/Full_s2_1.json": {
+    "sha256": "14259ba9800dcb058d3d0853b19097964c747f7ed75e8aa9e272a05e2cf2cce4",
+    "data": {
+      "chain": "Full_s2",
+      "round": 1,
+      "parent": {
+        "success": 3,
+        "actions": 156,
+        "max_contact": 9.533462734919748
+      },
+      "candidate": {
+        "success": 3,
+        "actions": 156,
+        "max_contact": 9.533462734919748
+      },
+      "accepted": false,
+      "contact_regression_absent": true,
+      "pairing_mode": "reuse_cross_card",
+      "parent_remeasurement_cost_separate": false
+    }
+  },
+  "revisions/r6/decisions/Full_s2_3.json": {
+    "sha256": "3e2fb44eea1d702f46afda03cb5a53e4e47bcb39826af5c7fed6a3d5a02da1a5",
+    "data": {
+      "chain": "Full_s2",
+      "round": 3,
+      "parent": {
+        "success": 4,
+        "actions": 141,
+        "max_contact": 9.533462734919748
+      },
+      "candidate": {
+        "success": 1,
+        "actions": 144,
+        "max_contact": 3.162548615957818
+      },
+      "accepted": false,
+      "contact_regression_absent": true,
+      "pairing_mode": "reuse_cross_card",
+      "parent_remeasurement_cost_separate": false
+    }
+  },
+  "revisions/r6/decisions/NoReason_s1_3.json": {
+    "sha256": "1814e6705cb469d7d80aa39aa7617c86b78fa021e2661eff90603be05f71adcd",
+    "data": {
+      "chain": "NoReason_s1",
+      "round": 3,
+      "parent": {
+        "success": 3,
+        "actions": 156,
+        "max_contact": 9.533462734919748
+      },
+      "candidate": {
+        "success": 3,
+        "actions": 144,
+        "max_contact": 11.537361812596082
+      },
+      "accepted": false,
+      "contact_regression_absent": false,
+      "pairing_mode": "reuse_cross_card",
+      "parent_remeasurement_cost_separate": false
+    }
+  },
+  "revisions/r6/decisions/Full_s2_2.json": {
+    "sha256": "8a053c49ddf66749e6c589aad7648692f4904a120d705dee971591da63884c05",
+    "data": {
+      "chain": "Full_s2",
+      "round": 2,
+      "parent": {
+        "success": 3,
+        "actions": 156,
+        "max_contact": 9.533462734919748
+      },
+      "candidate": {
+        "success": 4,
+        "actions": 141,
+        "max_contact": 9.533462734919748
+      },
+      "accepted": true,
+      "contact_regression_absent": true,
+      "pairing_mode": "reuse_cross_card",
+      "parent_remeasurement_cost_separate": false
+    }
+  },
+  "revisions/r6/decisions/NoReason_s1_2.json": {
+    "sha256": "e368b354b7aed964edede3cbbdecbe7c9faf910d4c62adc032b756a97d18f027",
+    "data": {
+      "chain": "NoReason_s1",
+      "round": 2,
+      "parent": {
+        "success": 3,
+        "actions": 156,
+        "max_contact": 9.533462734919748
+      },
+      "candidate": {
+        "success": 5,
+        "actions": 142,
+        "max_contact": 4.799824885570346
+      },
+      "accepted": false,
+      "contact_regression_absent": false,
+      "pairing_mode": "reuse_cross_card",
+      "parent_remeasurement_cost_separate": false
+    }
+  },
+  "revisions/r6/chains/NoReason_s1.json": {
+    "sha256": "b0d222fcd92868963f10606a4472a5a4c11884b34d2469fd1b35b8f268fc546b",
+    "data": {
+      "program_path": null,
+      "jobs": [],
+      "accepted": []
+    }
+  },
+  "revisions/r6/chains/Full_s2.json": {
+    "sha256": "7e960580d48ee6ca6e0fa097122ed3801aa6388827c998c5437300f8d46ac125",
+    "data": {
+      "program_path": "/data2/r1/piper_reason_step_rft_20261101/jobs/r6_G_Full_s2_2_r2/program.py",
+      "jobs": [
+        "r6_DC_Full_s2_2_892002_r2",
+        "r6_DC_Full_s2_2_893002_r2",
+        "r6_DC_Full_s2_2_891002_r2",
+        "r6_DC_Full_s2_2_892001_r2",
+        "r6_DC_Full_s2_2_893001_r2",
+        "r6_DC_Full_s2_2_894001_r2",
+        "r6_DC_Full_s2_2_891001_r2",
+        "r6_DC_Full_s2_2_894002_r2"
+      ],
+      "accepted": [
+        2
+      ]
+    }
+  },
+  "followup_data_student_20261103/rsi_search_v1/revisions/rsi/rounds/r00064/feedback.json": {
+    "sha256": "630d6f6929e036d314f185df171a74be341ce72d6409c3e3e960dae0334f6463",
+    "data": {
+      "round": 64,
+      "metrics": {
+        "T1": {
+          "eligible": 2,
+          "success": 2,
+          "failed_actions": 18,
+          "actions": 137,
+          "contact": 0.4663429496503235
+        }
+      },
+      "programs": {
+        "T1": "def policy(obs):\n    release_sync = False\n    yaw_candidates = []\n    joint_margin = 0.06\n    stall_abort = False\n    grasp_z_offset = 0.0\n    approach_clearance = 0.0\n    ik_retry = 0\n    pre_grasp_settle = 3\n    release_settle = 0\n    return {\n        'release_sync': release_sync,\n        'yaw_candidates': yaw_candidates,\n        'joint_margin': joint_margin,\n        'stall_abort': stall_abort,\n        'grasp_z_offset': grasp_z_offset,\n        'approach_clearance': approach_clearance,\n        'ik_retry': ik_retry,\n        'pre_grasp_settle': pre_grasp_settle,\n        'release_settle': release_settle\n    }"
+      },
+      "rejections": {
+        "0": "exact source duplicate",
+        "2": "exact source duplicate"
+      },
+      "errors": {
+        "T1": {
+          "Error: grasp-center motion failed: no_declared_pose_reachable": 6,
+          "Error: grasp-center motion failed: move_short": 5,
+          "Error: Unbound cup identifier. Use a visually distinct description such as leftmost green cup, middle green cup, or rightmost green cup; the": 2
+        }
+      }
+    }
+  },
+  "followup_data_student_20261103/rsi_search_v1/revisions/rsi/rounds/r00064/parent.json": {
+    "sha256": "494ae30b0b1d2ac7eb142fa217db4c87c7f25bc8be8aea14445a9cf4b67da0ce",
+    "data": {
+      "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_g0/program.py",
+      "metrics": {
+        "eligible": 2,
+        "success": 2,
+        "failed_actions": 18,
+        "actions": 137,
+        "contact": 0.4663429496503235
+      }
+    }
+  },
+  "followup_data_student_20261103/rsi_search_v1/revisions/rsi/rounds/r00064/incumbent.json": {
+    "sha256": "494ae30b0b1d2ac7eb142fa217db4c87c7f25bc8be8aea14445a9cf4b67da0ce",
+    "data": {
+      "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_g0/program.py",
+      "metrics": {
+        "eligible": 2,
+        "success": 2,
+        "failed_actions": 18,
+        "actions": 137,
+        "contact": 0.4663429496503235
+      }
+    }
+  },
+  "followup_data_student_20261103/rsi_search_v1/revisions/rsi/rounds/r00064/audit_D.json": {
+    "sha256": "a3550ca2b87a9e313b6213ff93f1a77a7bd861c1ec7943df58431347f7a6d35e",
+    "data": {
+      "rows": [
+        {
+          "task": "can_in_bin",
+          "seed": 1400000,
+          "arm": "T1",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00064_D_1400000/episodes/T1/can_in_bin_1400000_EVOLVED",
+          "eligible": true,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": true,
+            "quality": true,
+            "quota": true,
+            "actions_ok": true,
+            "success": true
+          },
+          "peak": 0.30858341269370015,
+          "actions": 7,
+          "samples": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00064_g1/program.py",
+          "gpu": "GPU-a1b2f36a-9cb7-6a13-ad5e-82261cedec68",
+          "failed_actions": 0,
+          "failure_modes": []
+        },
+        {
+          "task": "can_in_bin",
+          "seed": 1400001,
+          "arm": "T1",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00064_D_1400001/episodes/T1/can_in_bin_1400001_EVOLVED",
+          "eligible": true,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": true,
+            "quality": true,
+            "quota": true,
+            "actions_ok": true,
+            "success": true
+          },
+          "peak": 0.30659411050044727,
+          "actions": 8,
+          "samples": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00064_g1/program.py",
+          "gpu": "GPU-f232f66b-b3db-0e8d-cc2b-2432c9bec8aa",
+          "failed_actions": 0,
+          "failure_modes": []
+        },
+        {
+          "task": "shell_game",
+          "seed": 1401000,
+          "arm": "T1",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00064_D_1401000/episodes/T1/shell_game_1401000_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": false,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 2.0140965784781497,
+          "actions": 25,
+          "samples": [
+            1,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00064_g1/program.py",
+          "gpu": "GPU-db7847f8-0ece-7f73-c142-9d1ba8cb4e7b",
+          "failed_actions": 3,
+          "failure_modes": [
+            {
+              "tool": "align",
+              "error": "Error: Unbound cup identifier. Use a visually distinct description such as leftmost green cup, middle green cup, or rightmost green cup; the"
+            },
+            {
+              "tool": "align",
+              "error": "Error: grasp-center motion failed: no_declared_pose_reachable"
+            },
+            {
+              "tool": "align",
+              "error": "Error: Middle cup ambiguous without three distinct visible instances"
+            }
+          ]
+        },
+        {
+          "task": "shell_game",
+          "seed": 1401001,
+          "arm": "T1",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00064_D_1401001/episodes/T1/shell_game_1401001_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": false,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 1.3523422101459805,
+          "actions": 25,
+          "samples": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            23,
+            24,
+            25
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00064_g1/program.py",
+          "gpu": "GPU-f232f66b-b3db-0e8d-cc2b-2432c9bec8aa",
+          "failed_actions": 3,
+          "failure_modes": [
+            {
+              "tool": "align",
+              "error": "Error: Unbound cup identifier. Use a visually distinct description such as leftmost green cup, middle green cup, or rightmost green cup; the"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: Fingertip motion failed: move_short"
+            },
+            {
+              "tool": "align",
+              "error": "Error: Cube mask includes a larger object; do not align or grasp. Reveal the cube and observe again."
+            }
+          ]
+        },
+        {
+          "task": "apple_juice_order",
+          "seed": 1402000,
+          "arm": "T1",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00064_D_1402000/episodes/T1/apple_juice_order_1402000_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": false,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 1.4236833683035195,
+          "actions": 25,
+          "samples": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            11,
+            12,
+            13,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00064_g1/program.py",
+          "gpu": "GPU-a1b2f36a-9cb7-6a13-ad5e-82261cedec68",
+          "failed_actions": 2,
+          "failure_modes": [
+            {
+              "tool": "align",
+              "error": "Error: grasp-center motion failed: no_declared_pose_reachable"
+            },
+            {
+              "tool": "align",
+              "error": "Error: Target occluded or segmentation matches the robot; no reliable object depth. Clear the view and observe again."
+            }
+          ]
+        },
+        {
+          "task": "apple_juice_order",
+          "seed": 1402001,
+          "arm": "T1",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00064_D_1402001/episodes/T1/apple_juice_order_1402001_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": true,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 0.0,
+          "actions": 7,
+          "samples": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00064_g1/program.py",
+          "gpu": "GPU-f232f66b-b3db-0e8d-cc2b-2432c9bec8aa",
+          "failed_actions": 1,
+          "failure_modes": [
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: no_declared_pose_reachable"
+            }
+          ]
+        },
+        {
+          "task": "cube_stack_reverse",
+          "seed": 1403000,
+          "arm": "T1",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00064_D_1403000/episodes/T1/cube_stack_reverse_1403000_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": false,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 1.5037490012087813,
+          "actions": 20,
+          "samples": [
+            1,
+            3,
+            4,
+            6,
+            7,
+            9,
+            10,
+            12,
+            13,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00064_g1/program.py",
+          "gpu": "GPU-a1b2f36a-9cb7-6a13-ad5e-82261cedec68",
+          "failed_actions": 5,
+          "failure_modes": [
+            {
+              "tool": "align",
+              "error": "Error: grasp-center motion failed: no_declared_pose_reachable"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            }
+          ]
+        },
+        {
+          "task": "cube_stack_reverse",
+          "seed": 1403001,
+          "arm": "T1",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00064_D_1403001/episodes/T1/cube_stack_reverse_1403001_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": false,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 1.2044881031358328,
+          "actions": 20,
+          "samples": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            8,
+            9,
+            10,
+            11,
+            12,
+            14,
+            15,
+            16,
+            17,
+            18,
+            20
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00064_g1/program.py",
+          "gpu": "GPU-f232f66b-b3db-0e8d-cc2b-2432c9bec8aa",
+          "failed_actions": 4,
+          "failure_modes": [
+            {
+              "tool": "align",
+              "error": "Error: grasp-center motion failed: no_declared_pose_reachable"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            },
+            {
+              "tool": "align",
+              "error": "Error: grasp-center motion failed: no_declared_pose_reachable"
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "T1": {
+          "eligible": 2,
+          "success": 2,
+          "failed_actions": 18,
+          "actions": 137,
+          "contact": 0.4663429496503235
+        }
+      },
+      "base": {
+        "eligible": 1,
+        "success": 2,
+        "failed_actions": 16,
+        "actions": 126,
+        "contact": 0.0
+      }
+    }
+  },
+  "followup_data_student_20261103/rsi_search_v1/revisions/rsi/rounds/r00064/programs.json": {
+    "sha256": "9311b7084fd28406ed1d0c71d4faba3f0300dd5c175d5155c731088fabaefb17",
+    "data": {
+      "arms": {
+        "T1": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00064_g1/program.py"
+      },
+      "hashes": [
+        "aa522df7f8da6822215df3cb4bac39b6d94404a837d2491dd4fea36e04ae6f68"
+      ],
+      "rejections": {
+        "0": "exact source duplicate",
+        "2": "exact source duplicate"
+      }
+    }
+  },
+  "followup_data_student_20261103/rsi_search_v1/revisions/rsi/rounds/r00009/feedback.json": {
+    "sha256": "5788accca7f80b0ab5c5f06b4a050d20cce81a27b739532642d116da53e3a1e3",
+    "data": {
+      "round": 9,
+      "metrics": {
+        "T0": {
+          "eligible": 3,
+          "success": 3,
+          "failed_actions": 12,
+          "actions": 148,
+          "contact": 2.711164233553743
+        },
+        "T2": {
+          "eligible": 3,
+          "success": 4,
+          "failed_actions": 25,
+          "actions": 132,
+          "contact": 6.749552021416019
+        }
+      },
+      "programs": {
+        "T0": "def policy(obs):\n    release_sync = False\n    yaw_candidates = [0, 90, -90, 180]\n    joint_margin = 0.03\n    stall_abort = False\n    grasp_z_offset = 0.0\n    approach_clearance = 0.0\n    ik_retry = 0\n    pre_grasp_settle = 3\n    release_settle = 0\n    return {\n        'release_sync': release_sync,\n        'yaw_candidates': yaw_candidates,\n        'joint_margin': joint_margin,\n        'stall_abort': stall_abort,\n        'grasp_z_offset': grasp_z_offset,\n        'approach_clearance': approach_clearance,\n        'ik_retry': ik_retry,\n        'pre_grasp_settle': pre_grasp_settle,\n        'release_settle': release_settle\n    }",
+        "T2": "def policy(obs):\n    release_sync = False\n    yaw_candidates = []\n    joint_margin = 0.03\n    stall_abort = False\n    grasp_z_offset = 0.0\n    approach_clearance = 0.0\n    ik_retry = 2\n    pre_grasp_settle = 0\n    release_settle = 0\n    return {\n        'release_sync': release_sync,\n        'yaw_candidates': yaw_candidates,\n        'joint_margin': joint_margin,\n        'stall_abort': stall_abort,\n        'grasp_z_offset': grasp_z_offset,\n        'approach_clearance': approach_clearance,\n        'ik_retry': ik_retry,\n        'pre_grasp_settle': pre_grasp_settle,\n        'release_settle': release_settle\n    }"
+      },
+      "rejections": {
+        "1": "exact source duplicate"
+      },
+      "errors": {
+        "T0": {
+          "Error: No feasible endpoint; no motion executed": 4,
+          "Error: grasp-center motion failed: move_short": 4,
+          "Error: Unbound cup identifier. Use a visually distinct description such as leftmost green cup, middle green cup, or rightmost green cup; the": 2
+        },
+        "T2": {
+          "Error: grasp-center motion failed: move_short": 8,
+          "Error: grasp-center motion failed: no_declared_pose_reachable": 3,
+          "Error: Unbound cup identifier. Use a visually distinct description such as leftmost green cup, middle green cup, or rightmost green cup; the": 2
+        }
+      }
+    }
+  },
+  "followup_data_student_20261103/rsi_search_v1/revisions/rsi/rounds/r00009/parent.json": {
+    "sha256": "494ae30b0b1d2ac7eb142fa217db4c87c7f25bc8be8aea14445a9cf4b67da0ce",
+    "data": {
+      "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_g0/program.py",
+      "metrics": {
+        "eligible": 2,
+        "success": 2,
+        "failed_actions": 18,
+        "actions": 137,
+        "contact": 0.4663429496503235
+      }
+    }
+  },
+  "followup_data_student_20261103/rsi_search_v1/revisions/rsi/rounds/r00009/incumbent.json": {
+    "sha256": "494ae30b0b1d2ac7eb142fa217db4c87c7f25bc8be8aea14445a9cf4b67da0ce",
+    "data": {
+      "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_g0/program.py",
+      "metrics": {
+        "eligible": 2,
+        "success": 2,
+        "failed_actions": 18,
+        "actions": 137,
+        "contact": 0.4663429496503235
+      }
+    }
+  },
+  "followup_data_student_20261103/rsi_search_v1/revisions/rsi/rounds/r00009/audit_D.json": {
+    "sha256": "1008dc990b95b892bf4bb2cf8016857a599f5d7335c04f48b020739bd85f1deb",
+    "data": {
+      "rows": [
+        {
+          "task": "can_in_bin",
+          "seed": 1400000,
+          "arm": "T0",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00009_D_1400000/episodes/T0/can_in_bin_1400000_EVOLVED",
+          "eligible": true,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": true,
+            "quality": true,
+            "quota": true,
+            "actions_ok": true,
+            "success": true
+          },
+          "peak": 0.3085834126943395,
+          "actions": 7,
+          "samples": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00009_g0/program.py",
+          "gpu": "GPU-a1b2f36a-9cb7-6a13-ad5e-82261cedec68",
+          "failed_actions": 0,
+          "failure_modes": []
+        },
+        {
+          "task": "can_in_bin",
+          "seed": 1400000,
+          "arm": "T2",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00009_D_1400000/episodes/T2/can_in_bin_1400000_EVOLVED",
+          "eligible": true,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": true,
+            "quality": true,
+            "quota": true,
+            "actions_ok": true,
+            "success": true
+          },
+          "peak": 2.4809604842338064,
+          "actions": 10,
+          "samples": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00009_g2/program.py",
+          "gpu": "GPU-a1b2f36a-9cb7-6a13-ad5e-82261cedec68",
+          "failed_actions": 0,
+          "failure_modes": []
+        },
+        {
+          "task": "can_in_bin",
+          "seed": 1400001,
+          "arm": "T2",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00009_D_1400001/episodes/T2/can_in_bin_1400001_EVOLVED",
+          "eligible": true,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": true,
+            "quality": true,
+            "quota": true,
+            "actions_ok": true,
+            "success": true
+          },
+          "peak": 0.6216166598430224,
+          "actions": 9,
+          "samples": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00009_g2/program.py",
+          "gpu": "GPU-f232f66b-b3db-0e8d-cc2b-2432c9bec8aa",
+          "failed_actions": 0,
+          "failure_modes": []
+        },
+        {
+          "task": "can_in_bin",
+          "seed": 1400001,
+          "arm": "T0",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00009_D_1400001/episodes/T0/can_in_bin_1400001_EVOLVED",
+          "eligible": true,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": true,
+            "quality": true,
+            "quota": true,
+            "actions_ok": true,
+            "success": true
+          },
+          "peak": 0.30659411049824337,
+          "actions": 8,
+          "samples": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00009_g0/program.py",
+          "gpu": "GPU-f232f66b-b3db-0e8d-cc2b-2432c9bec8aa",
+          "failed_actions": 0,
+          "failure_modes": []
+        },
+        {
+          "task": "shell_game",
+          "seed": 1401000,
+          "arm": "T2",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00009_D_1401000/episodes/T2/shell_game_1401000_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": false,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 2.6330844610987536,
+          "actions": 25,
+          "samples": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15,
+            17,
+            18,
+            19,
+            21,
+            22,
+            23,
+            24,
+            25
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00009_g2/program.py",
+          "gpu": "GPU-db7847f8-0ece-7f73-c142-9d1ba8cb4e7b",
+          "failed_actions": 9,
+          "failure_modes": [
+            {
+              "tool": "align",
+              "error": "Error: Unbound cup identifier. Use a visually distinct description such as leftmost green cup, middle green cup, or rightmost green cup; the"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: Fingertip contact target not reached"
+            },
+            {
+              "tool": "align",
+              "error": "Error: Middle cup ambiguous without three distinct visible instances"
+            },
+            {
+              "tool": "align",
+              "error": "Error: grasp-center motion failed: move_short"
+            }
+          ]
+        },
+        {
+          "task": "shell_game",
+          "seed": 1401000,
+          "arm": "T0",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00009_D_1401000/episodes/T0/shell_game_1401000_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": false,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 1.4428453710549978,
+          "actions": 25,
+          "samples": [
+            1,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00009_g0/program.py",
+          "gpu": "GPU-db7847f8-0ece-7f73-c142-9d1ba8cb4e7b",
+          "failed_actions": 2,
+          "failure_modes": [
+            {
+              "tool": "align",
+              "error": "Error: Unbound cup identifier. Use a visually distinct description such as leftmost green cup, middle green cup, or rightmost green cup; the"
+            },
+            {
+              "tool": "align",
+              "error": "Error: No feasible endpoint; no motion executed"
+            }
+          ]
+        },
+        {
+          "task": "shell_game",
+          "seed": 1401001,
+          "arm": "T0",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00009_D_1401001/episodes/T0/shell_game_1401001_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": false,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 1.3523422101459805,
+          "actions": 25,
+          "samples": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            23,
+            24,
+            25
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00009_g0/program.py",
+          "gpu": "GPU-f232f66b-b3db-0e8d-cc2b-2432c9bec8aa",
+          "failed_actions": 3,
+          "failure_modes": [
+            {
+              "tool": "align",
+              "error": "Error: Unbound cup identifier. Use a visually distinct description such as leftmost green cup, middle green cup, or rightmost green cup; the"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: Fingertip motion failed: move_short"
+            },
+            {
+              "tool": "align",
+              "error": "Error: Cube mask includes a larger object; do not align or grasp. Reveal the cube and observe again."
+            }
+          ]
+        },
+        {
+          "task": "shell_game",
+          "seed": 1401001,
+          "arm": "T2",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00009_D_1401001/episodes/T2/shell_game_1401001_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": true,
+            "quality": true,
+            "quota": true,
+            "actions_ok": false,
+            "success": true
+          },
+          "peak": 9.92859929637837,
+          "actions": 23,
+          "samples": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            19,
+            21,
+            22,
+            23,
+            24
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00009_g2/program.py",
+          "gpu": "GPU-f232f66b-b3db-0e8d-cc2b-2432c9bec8aa",
+          "failed_actions": 5,
+          "failure_modes": [
+            {
+              "tool": "align",
+              "error": "Error: Unbound cup identifier. Use a visually distinct description such as leftmost green cup, middle green cup, or rightmost green cup; the"
+            },
+            {
+              "tool": "align",
+              "error": "Error: grasp-center motion failed: move_short"
+            },
+            {
+              "tool": "align",
+              "error": "Error: grasp-center motion failed: move_short"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: Fingertip motion failed: move_short"
+            }
+          ]
+        },
+        {
+          "task": "apple_juice_order",
+          "seed": 1402000,
+          "arm": "T0",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00009_D_1402000/episodes/T0/apple_juice_order_1402000_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": false,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 1.603931357430364,
+          "actions": 25,
+          "samples": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00009_g0/program.py",
+          "gpu": "GPU-a1b2f36a-9cb7-6a13-ad5e-82261cedec68",
+          "failed_actions": 1,
+          "failure_modes": [
+            {
+              "tool": "align",
+              "error": "Error: No feasible endpoint; no motion executed"
+            }
+          ]
+        },
+        {
+          "task": "apple_juice_order",
+          "seed": 1402000,
+          "arm": "T2",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00009_D_1402000/episodes/T2/apple_juice_order_1402000_EVOLVED",
+          "eligible": true,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": true,
+            "quality": true,
+            "quota": true,
+            "actions_ok": true,
+            "success": true
+          },
+          "peak": 1.7974937694117983,
+          "actions": 18,
+          "samples": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00009_g2/program.py",
+          "gpu": "GPU-a1b2f36a-9cb7-6a13-ad5e-82261cedec68",
+          "failed_actions": 0,
+          "failure_modes": []
+        },
+        {
+          "task": "apple_juice_order",
+          "seed": 1402001,
+          "arm": "T2",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00009_D_1402001/episodes/T2/apple_juice_order_1402001_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": true,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 0.0,
+          "actions": 7,
+          "samples": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00009_g2/program.py",
+          "gpu": "GPU-f232f66b-b3db-0e8d-cc2b-2432c9bec8aa",
+          "failed_actions": 1,
+          "failure_modes": [
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: no_declared_pose_reachable"
+            }
+          ]
+        },
+        {
+          "task": "apple_juice_order",
+          "seed": 1402001,
+          "arm": "T0",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00009_D_1402001/episodes/T0/apple_juice_order_1402001_EVOLVED",
+          "eligible": true,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": true,
+            "quality": true,
+            "quota": true,
+            "actions_ok": true,
+            "success": true
+          },
+          "peak": 0.16662874487894197,
+          "actions": 18,
+          "samples": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00009_g0/program.py",
+          "gpu": "GPU-f232f66b-b3db-0e8d-cc2b-2432c9bec8aa",
+          "failed_actions": 0,
+          "failure_modes": []
+        },
+        {
+          "task": "cube_stack_reverse",
+          "seed": 1403000,
+          "arm": "T0",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00009_D_1403000/episodes/T0/cube_stack_reverse_1403000_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": false,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 0.791956210435818,
+          "actions": 20,
+          "samples": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00009_g0/program.py",
+          "gpu": "GPU-a1b2f36a-9cb7-6a13-ad5e-82261cedec68",
+          "failed_actions": 3,
+          "failure_modes": [
+            {
+              "tool": "align",
+              "error": "Error: No feasible endpoint; no motion executed"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            }
+          ]
+        },
+        {
+          "task": "cube_stack_reverse",
+          "seed": 1403000,
+          "arm": "T2",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00009_D_1403000/episodes/T2/cube_stack_reverse_1403000_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": false,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 1.1355342703364135,
+          "actions": 20,
+          "samples": [
+            1,
+            3,
+            4,
+            6,
+            7,
+            9,
+            10,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00009_g2/program.py",
+          "gpu": "GPU-a1b2f36a-9cb7-6a13-ad5e-82261cedec68",
+          "failed_actions": 5,
+          "failure_modes": [
+            {
+              "tool": "align",
+              "error": "Error: grasp-center motion failed: no_declared_pose_reachable"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            }
+          ]
+        },
+        {
+          "task": "cube_stack_reverse",
+          "seed": 1403001,
+          "arm": "T2",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00009_D_1403001/episodes/T2/cube_stack_reverse_1403001_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": false,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 3.9672511060821463,
+          "actions": 20,
+          "samples": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            8,
+            9,
+            10,
+            12,
+            14,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00009_g2/program.py",
+          "gpu": "GPU-f232f66b-b3db-0e8d-cc2b-2432c9bec8aa",
+          "failed_actions": 5,
+          "failure_modes": [
+            {
+              "tool": "align",
+              "error": "Error: grasp-center motion failed: no_declared_pose_reachable"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            },
+            {
+              "tool": "align",
+              "error": "Error: Arm action outside model joint limits; no motion executed"
+            }
+          ]
+        },
+        {
+          "task": "cube_stack_reverse",
+          "seed": 1403001,
+          "arm": "T0",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00009_D_1403001/episodes/T0/cube_stack_reverse_1403001_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": false,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 3.915652336689576,
+          "actions": 20,
+          "samples": [
+            1,
+            3,
+            4,
+            5,
+            7,
+            8,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00009_g0/program.py",
+          "gpu": "GPU-f232f66b-b3db-0e8d-cc2b-2432c9bec8aa",
+          "failed_actions": 3,
+          "failure_modes": [
+            {
+              "tool": "align",
+              "error": "Error: No feasible endpoint; no motion executed"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "T0": {
+          "eligible": 3,
+          "success": 3,
+          "failed_actions": 12,
+          "actions": 148,
+          "contact": 2.711164233553743
+        },
+        "T2": {
+          "eligible": 3,
+          "success": 4,
+          "failed_actions": 25,
+          "actions": 132,
+          "contact": 6.749552021416019
+        }
+      },
+      "base": {
+        "eligible": 1,
+        "success": 2,
+        "failed_actions": 16,
+        "actions": 126,
+        "contact": 0.0
+      }
+    }
+  },
+  "followup_data_student_20261103/rsi_search_v1/revisions/rsi/rounds/r00009/programs.json": {
+    "sha256": "12e469c34ab384a5bfedd1c4f296fdae78fa6fbd47c7213b430349b60d96dd8f",
+    "data": {
+      "arms": {
+        "T0": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00009_g0/program.py",
+        "T2": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00009_g2/program.py"
+      },
+      "hashes": [
+        "469952a4f575fe26c7a27741bb381c5a6d93b031760ec05338938bd6b34a2ce1",
+        "a6f4ff9b057ef8e9970978c73c8a7412d6bc440cc8dbc08cd2db2b7eb98a32d9"
+      ],
+      "rejections": {
+        "1": "exact source duplicate"
+      }
+    }
+  },
+  "followup_data_student_20261103/rsi_search_v1/revisions/rsi/rounds/r00023/feedback.json": {
+    "sha256": "425623dc7178f68f782c48f6017d1b8bc12701573710d3255edf8731edf8ce14",
+    "data": {
+      "round": 23,
+      "metrics": {
+        "T0": {
+          "eligible": 3,
+          "success": 4,
+          "failed_actions": 22,
+          "actions": 138,
+          "contact": 1.0853308322709274
+        }
+      },
+      "programs": {
+        "T0": "def policy(obs):\n    release_sync = False\n    yaw_candidates = [0, 90, -90, 180]\n    joint_margin = 0.03\n    stall_abort = False\n    grasp_z_offset = 0.0\n    approach_clearance = 0.0\n    ik_retry = 2\n    pre_grasp_settle = 3\n    release_settle = 0\n    return {\n        'release_sync': release_sync,\n        'yaw_candidates': yaw_candidates,\n        'joint_margin': joint_margin,\n        'stall_abort': stall_abort,\n        'grasp_z_offset': grasp_z_offset,\n        'approach_clearance': approach_clearance,\n        'ik_retry': ik_retry,\n        'pre_grasp_settle': pre_grasp_settle,\n        'release_settle': release_settle\n    }"
+      },
+      "rejections": {
+        "1": "exact source duplicate",
+        "2": "exact source duplicate"
+      },
+      "errors": {
+        "T0": {
+          "Error: grasp-center motion failed: move_short": 7,
+          "Error: Unbound cup identifier. Use a visually distinct description such as leftmost green cup, middle green cup, or rightmost green cup; the": 2,
+          "Error: No feasible endpoint; no motion executed": 2
+        }
+      }
+    }
+  },
+  "followup_data_student_20261103/rsi_search_v1/revisions/rsi/rounds/r00023/parent.json": {
+    "sha256": "494ae30b0b1d2ac7eb142fa217db4c87c7f25bc8be8aea14445a9cf4b67da0ce",
+    "data": {
+      "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_g0/program.py",
+      "metrics": {
+        "eligible": 2,
+        "success": 2,
+        "failed_actions": 18,
+        "actions": 137,
+        "contact": 0.4663429496503235
+      }
+    }
+  },
+  "followup_data_student_20261103/rsi_search_v1/revisions/rsi/rounds/r00023/incumbent.json": {
+    "sha256": "494ae30b0b1d2ac7eb142fa217db4c87c7f25bc8be8aea14445a9cf4b67da0ce",
+    "data": {
+      "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_g0/program.py",
+      "metrics": {
+        "eligible": 2,
+        "success": 2,
+        "failed_actions": 18,
+        "actions": 137,
+        "contact": 0.4663429496503235
+      }
+    }
+  },
+  "followup_data_student_20261103/rsi_search_v1/revisions/rsi/rounds/r00023/audit_D.json": {
+    "sha256": "c37010f1ebbb633d321c55a411103911753baa996b93653b2c5f592f662dcb49",
+    "data": {
+      "rows": [
+        {
+          "task": "can_in_bin",
+          "seed": 1400000,
+          "arm": "T0",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00023_D_1400000/episodes/T0/can_in_bin_1400000_EVOLVED",
+          "eligible": true,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": true,
+            "quality": true,
+            "quota": true,
+            "actions_ok": true,
+            "success": true
+          },
+          "peak": 0.3085834126943395,
+          "actions": 7,
+          "samples": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00023_g0/program.py",
+          "gpu": "GPU-a1b2f36a-9cb7-6a13-ad5e-82261cedec68",
+          "failed_actions": 0,
+          "failure_modes": []
+        },
+        {
+          "task": "can_in_bin",
+          "seed": 1400001,
+          "arm": "T0",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00023_D_1400001/episodes/T0/can_in_bin_1400001_EVOLVED",
+          "eligible": true,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": true,
+            "quality": true,
+            "quota": true,
+            "actions_ok": true,
+            "success": true
+          },
+          "peak": 0.6217150194902168,
+          "actions": 9,
+          "samples": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00023_g0/program.py",
+          "gpu": "GPU-f232f66b-b3db-0e8d-cc2b-2432c9bec8aa",
+          "failed_actions": 0,
+          "failure_modes": []
+        },
+        {
+          "task": "shell_game",
+          "seed": 1401000,
+          "arm": "T0",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00023_D_1401000/episodes/T0/shell_game_1401000_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": false,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 2.6330844610987536,
+          "actions": 25,
+          "samples": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15,
+            17,
+            18,
+            19,
+            21,
+            22,
+            23,
+            24
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00023_g0/program.py",
+          "gpu": "GPU-db7847f8-0ece-7f73-c142-9d1ba8cb4e7b",
+          "failed_actions": 10,
+          "failure_modes": [
+            {
+              "tool": "align",
+              "error": "Error: Unbound cup identifier. Use a visually distinct description such as leftmost green cup, middle green cup, or rightmost green cup; the"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: Fingertip contact target not reached"
+            },
+            {
+              "tool": "align",
+              "error": "Error: Middle cup ambiguous without three distinct visible instances"
+            },
+            {
+              "tool": "align",
+              "error": "Error: grasp-center motion failed: move_short"
+            }
+          ]
+        },
+        {
+          "task": "shell_game",
+          "seed": 1401001,
+          "arm": "T0",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00023_D_1401001/episodes/T0/shell_game_1401001_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": true,
+            "quality": true,
+            "quota": true,
+            "actions_ok": false,
+            "success": true
+          },
+          "peak": 3.1058572045377133,
+          "actions": 16,
+          "samples": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00023_g0/program.py",
+          "gpu": "GPU-f232f66b-b3db-0e8d-cc2b-2432c9bec8aa",
+          "failed_actions": 2,
+          "failure_modes": [
+            {
+              "tool": "align",
+              "error": "Error: Unbound cup identifier. Use a visually distinct description such as leftmost green cup, middle green cup, or rightmost green cup; the"
+            },
+            {
+              "tool": "align",
+              "error": "Error: grasp-center motion failed: move_short"
+            }
+          ]
+        },
+        {
+          "task": "apple_juice_order",
+          "seed": 1402000,
+          "arm": "T0",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00023_D_1402000/episodes/T0/apple_juice_order_1402000_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": true,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 0.6495731069215565,
+          "actions": 23,
+          "samples": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            22,
+            23,
+            24
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00023_g0/program.py",
+          "gpu": "GPU-a1b2f36a-9cb7-6a13-ad5e-82261cedec68",
+          "failed_actions": 1,
+          "failure_modes": [
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            }
+          ]
+        },
+        {
+          "task": "apple_juice_order",
+          "seed": 1402001,
+          "arm": "T0",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00023_D_1402001/episodes/T0/apple_juice_order_1402001_EVOLVED",
+          "eligible": true,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": true,
+            "quality": true,
+            "quota": true,
+            "actions_ok": true,
+            "success": true
+          },
+          "peak": 0.16662874487894197,
+          "actions": 18,
+          "samples": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00023_g0/program.py",
+          "gpu": "GPU-f232f66b-b3db-0e8d-cc2b-2432c9bec8aa",
+          "failed_actions": 0,
+          "failure_modes": []
+        },
+        {
+          "task": "cube_stack_reverse",
+          "seed": 1403000,
+          "arm": "T0",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00023_D_1403000/episodes/T0/cube_stack_reverse_1403000_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": false,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 1.1279045375235102,
+          "actions": 20,
+          "samples": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00023_g0/program.py",
+          "gpu": "GPU-a1b2f36a-9cb7-6a13-ad5e-82261cedec68",
+          "failed_actions": 3,
+          "failure_modes": [
+            {
+              "tool": "align",
+              "error": "Error: No feasible endpoint; no motion executed"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            }
+          ]
+        },
+        {
+          "task": "cube_stack_reverse",
+          "seed": 1403001,
+          "arm": "T0",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00023_D_1403001/episodes/T0/cube_stack_reverse_1403001_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": false,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 2.1684777469272474,
+          "actions": 20,
+          "samples": [
+            1,
+            3,
+            4,
+            5,
+            7,
+            10,
+            11,
+            12,
+            14,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00023_g0/program.py",
+          "gpu": "GPU-f232f66b-b3db-0e8d-cc2b-2432c9bec8aa",
+          "failed_actions": 6,
+          "failure_modes": [
+            {
+              "tool": "align",
+              "error": "Error: No feasible endpoint; no motion executed"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            },
+            {
+              "tool": "align",
+              "error": "Error: Arm action outside model joint limits; no motion executed"
+            },
+            {
+              "tool": "align",
+              "error": "Error: grasp-center motion failed: move_short"
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "T0": {
+          "eligible": 3,
+          "success": 4,
+          "failed_actions": 22,
+          "actions": 138,
+          "contact": 1.0853308322709274
+        }
+      },
+      "base": {
+        "eligible": 1,
+        "success": 2,
+        "failed_actions": 16,
+        "actions": 126,
+        "contact": 0.0
+      }
+    }
+  },
+  "followup_data_student_20261103/rsi_search_v1/revisions/rsi/rounds/r00023/programs.json": {
+    "sha256": "a314bc8445e5afb43af6bbf20432e2e57cbb6255d188520677183492a6662cf8",
+    "data": {
+      "arms": {
+        "T0": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00023_g0/program.py"
+      },
+      "hashes": [
+        "a787385ef5519babbd2953492ec2f2b77719e41fdfb29ba0122c4c0c11b19139"
+      ],
+      "rejections": {
+        "1": "exact source duplicate",
+        "2": "exact source duplicate"
+      }
+    }
+  },
+  "followup_data_student_20261103/rsi_search_v1/revisions/rsi/rounds/r00002/feedback.json": {
+    "sha256": "e69b4b69807a3c8a7e6130a8101497d11d92e11a2a6319fadfe5d6494ffca6bd",
+    "data": {
+      "round": 2,
+      "metrics": {
+        "T0": {
+          "eligible": 2,
+          "success": 2,
+          "failed_actions": 18,
+          "actions": 137,
+          "contact": 0.4663429496503235
+        },
+        "T1": {
+          "eligible": 1,
+          "success": 2,
+          "failed_actions": 16,
+          "actions": 126,
+          "contact": 0.0
+        },
+        "T2": {
+          "eligible": 1,
+          "success": 2,
+          "failed_actions": 16,
+          "actions": 126,
+          "contact": 0.0
+        }
+      },
+      "programs": {
+        "T0": "def policy(obs):\n    release_sync = False\n    yaw_candidates = []\n    joint_margin = 0.03\n    stall_abort = False\n    grasp_z_offset = 0.0\n    approach_clearance = 0.0\n    ik_retry = 0\n    pre_grasp_settle = 3\n    release_settle = 0\n    return {\n        'release_sync': release_sync,\n        'yaw_candidates': yaw_candidates,\n        'joint_margin': joint_margin,\n        'stall_abort': stall_abort,\n        'grasp_z_offset': grasp_z_offset,\n        'approach_clearance': approach_clearance,\n        'ik_retry': ik_retry,\n        'pre_grasp_settle': pre_grasp_settle,\n        'release_settle': release_settle\n    }",
+        "T1": "def policy(obs):\n    release_sync = False\n    yaw_candidates = []\n    joint_margin = 0.05\n    stall_abort = False\n    grasp_z_offset = 0.0\n    approach_clearance = 0.0\n    ik_retry = 0\n    pre_grasp_settle = 0\n    release_settle = 0\n    return {\n        'release_sync': release_sync,\n        'yaw_candidates': yaw_candidates,\n        'joint_margin': joint_margin,\n        'stall_abort': stall_abort,\n        'grasp_z_offset': grasp_z_offset,\n        'approach_clearance': approach_clearance,\n        'ik_retry': ik_retry,\n        'pre_grasp_settle': pre_grasp_settle,\n        'release_settle': release_settle\n    }",
+        "T2": "def policy(obs):\n    release_sync = False\n    yaw_candidates = []\n    joint_margin = 0.06\n    stall_abort = False\n    grasp_z_offset = 0.0\n    approach_clearance = 0.0\n    ik_retry = 0\n    pre_grasp_settle = 0\n    release_settle = 0\n    return {\n        'release_sync': release_sync,\n        'yaw_candidates': yaw_candidates,\n        'joint_margin': joint_margin,\n        'stall_abort': stall_abort,\n        'grasp_z_offset': grasp_z_offset,\n        'approach_clearance': approach_clearance,\n        'ik_retry': ik_retry,\n        'pre_grasp_settle': pre_grasp_settle,\n        'release_settle': release_settle\n    }"
+      },
+      "rejections": {},
+      "errors": {
+        "T0": {
+          "Error: grasp-center motion failed: no_declared_pose_reachable": 6,
+          "Error: grasp-center motion failed: move_short": 5,
+          "Error: Unbound cup identifier. Use a visually distinct description such as leftmost green cup, middle green cup, or rightmost green cup; the": 2
+        },
+        "T1": {
+          "Error: grasp-center motion failed: move_short": 9,
+          "Error: grasp-center motion failed: no_declared_pose_reachable": 4,
+          "Error: Unbound cup identifier. Use a visually distinct description such as leftmost green cup, middle green cup, or rightmost green cup; the": 2
+        },
+        "T2": {
+          "Error: grasp-center motion failed: move_short": 9,
+          "Error: grasp-center motion failed: no_declared_pose_reachable": 4,
+          "Error: Unbound cup identifier. Use a visually distinct description such as leftmost green cup, middle green cup, or rightmost green cup; the": 2
+        }
+      }
+    }
+  },
+  "followup_data_student_20261103/rsi_search_v1/revisions/rsi/rounds/r00002/parent.json": {
+    "sha256": "5b68cbe33e7e6c78557cbdffe2f3411219df1d5d661bf5dd607bd25d66e1b88c",
+    "data": {
+      "program": null,
+      "metrics": {
+        "eligible": 1,
+        "success": 2,
+        "failed_actions": 16,
+        "actions": 126,
+        "contact": 0.0
+      }
+    }
+  },
+  "followup_data_student_20261103/rsi_search_v1/revisions/rsi/rounds/r00002/incumbent.json": {
+    "sha256": "494ae30b0b1d2ac7eb142fa217db4c87c7f25bc8be8aea14445a9cf4b67da0ce",
+    "data": {
+      "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_g0/program.py",
+      "metrics": {
+        "eligible": 2,
+        "success": 2,
+        "failed_actions": 18,
+        "actions": 137,
+        "contact": 0.4663429496503235
+      }
+    }
+  },
+  "followup_data_student_20261103/rsi_search_v1/revisions/rsi/rounds/r00002/audit_D.json": {
+    "sha256": "2870bb008a7eedfec1311c02a0e3ed0288d5542da4ae3a19d499cdbfd0ceee7d",
+    "data": {
+      "rows": [
+        {
+          "task": "can_in_bin",
+          "seed": 1400000,
+          "arm": "T1",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_D_1400000/episodes/T1/can_in_bin_1400000_EVOLVED",
+          "eligible": true,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": true,
+            "quality": true,
+            "quota": true,
+            "actions_ok": true,
+            "success": true
+          },
+          "peak": 2.4809604842338064,
+          "actions": 10,
+          "samples": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_g1/program.py",
+          "gpu": "GPU-a1b2f36a-9cb7-6a13-ad5e-82261cedec68",
+          "failed_actions": 0,
+          "failure_modes": []
+        },
+        {
+          "task": "can_in_bin",
+          "seed": 1400000,
+          "arm": "T0",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_D_1400000/episodes/T0/can_in_bin_1400000_EVOLVED",
+          "eligible": true,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": true,
+            "quality": true,
+            "quota": true,
+            "actions_ok": true,
+            "success": true
+          },
+          "peak": 0.30858341269370015,
+          "actions": 7,
+          "samples": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_g0/program.py",
+          "gpu": "GPU-a1b2f36a-9cb7-6a13-ad5e-82261cedec68",
+          "failed_actions": 0,
+          "failure_modes": []
+        },
+        {
+          "task": "can_in_bin",
+          "seed": 1400000,
+          "arm": "T2",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_D_1400000/episodes/T2/can_in_bin_1400000_EVOLVED",
+          "eligible": true,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": true,
+            "quality": true,
+            "quota": true,
+            "actions_ok": true,
+            "success": true
+          },
+          "peak": 2.4809604842338064,
+          "actions": 10,
+          "samples": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_g2/program.py",
+          "gpu": "GPU-a1b2f36a-9cb7-6a13-ad5e-82261cedec68",
+          "failed_actions": 0,
+          "failure_modes": []
+        },
+        {
+          "task": "can_in_bin",
+          "seed": 1400001,
+          "arm": "T2",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_D_1400001/episodes/T2/can_in_bin_1400001_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": true,
+            "quality": false,
+            "quota": false,
+            "actions_ok": true,
+            "success": false
+          },
+          "peak": 0.3054919516894222,
+          "actions": 6,
+          "samples": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_g2/program.py",
+          "gpu": "GPU-f232f66b-b3db-0e8d-cc2b-2432c9bec8aa",
+          "failed_actions": 0,
+          "failure_modes": []
+        },
+        {
+          "task": "can_in_bin",
+          "seed": 1400001,
+          "arm": "T1",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_D_1400001/episodes/T1/can_in_bin_1400001_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": true,
+            "quality": false,
+            "quota": false,
+            "actions_ok": true,
+            "success": false
+          },
+          "peak": 0.3054919516894222,
+          "actions": 6,
+          "samples": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_g1/program.py",
+          "gpu": "GPU-f232f66b-b3db-0e8d-cc2b-2432c9bec8aa",
+          "failed_actions": 0,
+          "failure_modes": []
+        },
+        {
+          "task": "can_in_bin",
+          "seed": 1400001,
+          "arm": "T0",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_D_1400001/episodes/T0/can_in_bin_1400001_EVOLVED",
+          "eligible": true,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": true,
+            "quality": true,
+            "quota": true,
+            "actions_ok": true,
+            "success": true
+          },
+          "peak": 0.30659411050044727,
+          "actions": 8,
+          "samples": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_g0/program.py",
+          "gpu": "GPU-f232f66b-b3db-0e8d-cc2b-2432c9bec8aa",
+          "failed_actions": 0,
+          "failure_modes": []
+        },
+        {
+          "task": "shell_game",
+          "seed": 1401000,
+          "arm": "T0",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_D_1401000/episodes/T0/shell_game_1401000_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": false,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 2.0140965784781497,
+          "actions": 25,
+          "samples": [
+            1,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_g0/program.py",
+          "gpu": "GPU-db7847f8-0ece-7f73-c142-9d1ba8cb4e7b",
+          "failed_actions": 3,
+          "failure_modes": [
+            {
+              "tool": "align",
+              "error": "Error: Unbound cup identifier. Use a visually distinct description such as leftmost green cup, middle green cup, or rightmost green cup; the"
+            },
+            {
+              "tool": "align",
+              "error": "Error: grasp-center motion failed: no_declared_pose_reachable"
+            },
+            {
+              "tool": "align",
+              "error": "Error: Middle cup ambiguous without three distinct visible instances"
+            }
+          ]
+        },
+        {
+          "task": "shell_game",
+          "seed": 1401000,
+          "arm": "T2",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_D_1401000/episodes/T2/shell_game_1401000_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": false,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 1.5477536288278262,
+          "actions": 25,
+          "samples": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            13,
+            15,
+            16,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_g2/program.py",
+          "gpu": "GPU-db7847f8-0ece-7f73-c142-9d1ba8cb4e7b",
+          "failed_actions": 4,
+          "failure_modes": [
+            {
+              "tool": "align",
+              "error": "Error: Unbound cup identifier. Use a visually distinct description such as leftmost green cup, middle green cup, or rightmost green cup; the"
+            },
+            {
+              "tool": "align",
+              "error": "Error: grasp-center motion failed: move_short"
+            },
+            {
+              "tool": "align",
+              "error": "Error: grasp-center motion failed: move_short"
+            },
+            {
+              "tool": "align",
+              "error": "Error: grasp-center motion failed: move_short"
+            }
+          ]
+        },
+        {
+          "task": "shell_game",
+          "seed": 1401000,
+          "arm": "T1",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_D_1401000/episodes/T1/shell_game_1401000_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": false,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 1.5477536288278262,
+          "actions": 25,
+          "samples": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            13,
+            15,
+            16,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_g1/program.py",
+          "gpu": "GPU-db7847f8-0ece-7f73-c142-9d1ba8cb4e7b",
+          "failed_actions": 4,
+          "failure_modes": [
+            {
+              "tool": "align",
+              "error": "Error: Unbound cup identifier. Use a visually distinct description such as leftmost green cup, middle green cup, or rightmost green cup; the"
+            },
+            {
+              "tool": "align",
+              "error": "Error: grasp-center motion failed: move_short"
+            },
+            {
+              "tool": "align",
+              "error": "Error: grasp-center motion failed: move_short"
+            },
+            {
+              "tool": "align",
+              "error": "Error: grasp-center motion failed: move_short"
+            }
+          ]
+        },
+        {
+          "task": "shell_game",
+          "seed": 1401001,
+          "arm": "T1",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_D_1401001/episodes/T1/shell_game_1401001_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": true,
+            "quality": true,
+            "quota": true,
+            "actions_ok": false,
+            "success": true
+          },
+          "peak": 3.17904727496235,
+          "actions": 13,
+          "samples": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_g1/program.py",
+          "gpu": "GPU-f232f66b-b3db-0e8d-cc2b-2432c9bec8aa",
+          "failed_actions": 2,
+          "failure_modes": [
+            {
+              "tool": "align",
+              "error": "Error: Unbound cup identifier. Use a visually distinct description such as leftmost green cup, middle green cup, or rightmost green cup; the"
+            },
+            {
+              "tool": "align",
+              "error": "Error: grasp-center motion failed: move_short"
+            }
+          ]
+        },
+        {
+          "task": "shell_game",
+          "seed": 1401001,
+          "arm": "T0",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_D_1401001/episodes/T0/shell_game_1401001_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": false,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 1.3523422101459805,
+          "actions": 25,
+          "samples": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            23,
+            24,
+            25
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_g0/program.py",
+          "gpu": "GPU-f232f66b-b3db-0e8d-cc2b-2432c9bec8aa",
+          "failed_actions": 3,
+          "failure_modes": [
+            {
+              "tool": "align",
+              "error": "Error: Unbound cup identifier. Use a visually distinct description such as leftmost green cup, middle green cup, or rightmost green cup; the"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: Fingertip motion failed: move_short"
+            },
+            {
+              "tool": "align",
+              "error": "Error: Cube mask includes a larger object; do not align or grasp. Reveal the cube and observe again."
+            }
+          ]
+        },
+        {
+          "task": "shell_game",
+          "seed": 1401001,
+          "arm": "T2",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_D_1401001/episodes/T2/shell_game_1401001_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": true,
+            "quality": true,
+            "quota": true,
+            "actions_ok": false,
+            "success": true
+          },
+          "peak": 3.17904727496235,
+          "actions": 13,
+          "samples": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_g2/program.py",
+          "gpu": "GPU-f232f66b-b3db-0e8d-cc2b-2432c9bec8aa",
+          "failed_actions": 2,
+          "failure_modes": [
+            {
+              "tool": "align",
+              "error": "Error: Unbound cup identifier. Use a visually distinct description such as leftmost green cup, middle green cup, or rightmost green cup; the"
+            },
+            {
+              "tool": "align",
+              "error": "Error: grasp-center motion failed: move_short"
+            }
+          ]
+        },
+        {
+          "task": "apple_juice_order",
+          "seed": 1402000,
+          "arm": "T1",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_D_1402000/episodes/T1/apple_juice_order_1402000_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": false,
+            "quality": false,
+            "quota": false,
+            "actions_ok": true,
+            "success": false
+          },
+          "peak": 1.232204329717047,
+          "actions": 25,
+          "samples": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_g1/program.py",
+          "gpu": "GPU-a1b2f36a-9cb7-6a13-ad5e-82261cedec68",
+          "failed_actions": 0,
+          "failure_modes": []
+        },
+        {
+          "task": "apple_juice_order",
+          "seed": 1402000,
+          "arm": "T0",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_D_1402000/episodes/T0/apple_juice_order_1402000_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": false,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 1.4236833683035195,
+          "actions": 25,
+          "samples": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            11,
+            12,
+            13,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_g0/program.py",
+          "gpu": "GPU-a1b2f36a-9cb7-6a13-ad5e-82261cedec68",
+          "failed_actions": 2,
+          "failure_modes": [
+            {
+              "tool": "align",
+              "error": "Error: grasp-center motion failed: no_declared_pose_reachable"
+            },
+            {
+              "tool": "align",
+              "error": "Error: Target occluded or segmentation matches the robot; no reliable object depth. Clear the view and observe again."
+            }
+          ]
+        },
+        {
+          "task": "apple_juice_order",
+          "seed": 1402000,
+          "arm": "T2",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_D_1402000/episodes/T2/apple_juice_order_1402000_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": false,
+            "quality": false,
+            "quota": false,
+            "actions_ok": true,
+            "success": false
+          },
+          "peak": 1.232204329717047,
+          "actions": 25,
+          "samples": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_g2/program.py",
+          "gpu": "GPU-a1b2f36a-9cb7-6a13-ad5e-82261cedec68",
+          "failed_actions": 0,
+          "failure_modes": []
+        },
+        {
+          "task": "apple_juice_order",
+          "seed": 1402001,
+          "arm": "T1",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_D_1402001/episodes/T1/apple_juice_order_1402001_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": true,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 0.0,
+          "actions": 7,
+          "samples": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_g1/program.py",
+          "gpu": "GPU-f232f66b-b3db-0e8d-cc2b-2432c9bec8aa",
+          "failed_actions": 1,
+          "failure_modes": [
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: no_declared_pose_reachable"
+            }
+          ]
+        },
+        {
+          "task": "apple_juice_order",
+          "seed": 1402001,
+          "arm": "T0",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_D_1402001/episodes/T0/apple_juice_order_1402001_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": true,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 0.0,
+          "actions": 7,
+          "samples": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_g0/program.py",
+          "gpu": "GPU-f232f66b-b3db-0e8d-cc2b-2432c9bec8aa",
+          "failed_actions": 1,
+          "failure_modes": [
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: no_declared_pose_reachable"
+            }
+          ]
+        },
+        {
+          "task": "apple_juice_order",
+          "seed": 1402001,
+          "arm": "T2",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_D_1402001/episodes/T2/apple_juice_order_1402001_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": true,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 0.0,
+          "actions": 7,
+          "samples": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_g2/program.py",
+          "gpu": "GPU-f232f66b-b3db-0e8d-cc2b-2432c9bec8aa",
+          "failed_actions": 1,
+          "failure_modes": [
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: no_declared_pose_reachable"
+            }
+          ]
+        },
+        {
+          "task": "cube_stack_reverse",
+          "seed": 1403000,
+          "arm": "T1",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_D_1403000/episodes/T1/cube_stack_reverse_1403000_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": false,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 1.5037490012087813,
+          "actions": 20,
+          "samples": [
+            1,
+            3,
+            4,
+            6,
+            7,
+            9,
+            10,
+            12,
+            13,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_g1/program.py",
+          "gpu": "GPU-a1b2f36a-9cb7-6a13-ad5e-82261cedec68",
+          "failed_actions": 5,
+          "failure_modes": [
+            {
+              "tool": "align",
+              "error": "Error: grasp-center motion failed: no_declared_pose_reachable"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            }
+          ]
+        },
+        {
+          "task": "cube_stack_reverse",
+          "seed": 1403000,
+          "arm": "T0",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_D_1403000/episodes/T0/cube_stack_reverse_1403000_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": false,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 1.5037490012087813,
+          "actions": 20,
+          "samples": [
+            1,
+            3,
+            4,
+            6,
+            7,
+            9,
+            10,
+            12,
+            13,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_g0/program.py",
+          "gpu": "GPU-a1b2f36a-9cb7-6a13-ad5e-82261cedec68",
+          "failed_actions": 5,
+          "failure_modes": [
+            {
+              "tool": "align",
+              "error": "Error: grasp-center motion failed: no_declared_pose_reachable"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            }
+          ]
+        },
+        {
+          "task": "cube_stack_reverse",
+          "seed": 1403000,
+          "arm": "T2",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_D_1403000/episodes/T2/cube_stack_reverse_1403000_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": false,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 1.5037490012087813,
+          "actions": 20,
+          "samples": [
+            1,
+            3,
+            4,
+            6,
+            7,
+            9,
+            10,
+            12,
+            13,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_g2/program.py",
+          "gpu": "GPU-a1b2f36a-9cb7-6a13-ad5e-82261cedec68",
+          "failed_actions": 5,
+          "failure_modes": [
+            {
+              "tool": "align",
+              "error": "Error: grasp-center motion failed: no_declared_pose_reachable"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            }
+          ]
+        },
+        {
+          "task": "cube_stack_reverse",
+          "seed": 1403001,
+          "arm": "T1",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_D_1403001/episodes/T1/cube_stack_reverse_1403001_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": false,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 1.2044881031358328,
+          "actions": 20,
+          "samples": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            8,
+            9,
+            10,
+            11,
+            12,
+            14,
+            15,
+            16,
+            17,
+            18,
+            20
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_g1/program.py",
+          "gpu": "GPU-f232f66b-b3db-0e8d-cc2b-2432c9bec8aa",
+          "failed_actions": 4,
+          "failure_modes": [
+            {
+              "tool": "align",
+              "error": "Error: grasp-center motion failed: no_declared_pose_reachable"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            },
+            {
+              "tool": "align",
+              "error": "Error: grasp-center motion failed: no_declared_pose_reachable"
+            }
+          ]
+        },
+        {
+          "task": "cube_stack_reverse",
+          "seed": 1403001,
+          "arm": "T2",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_D_1403001/episodes/T2/cube_stack_reverse_1403001_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": false,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 1.2044881031358328,
+          "actions": 20,
+          "samples": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            8,
+            9,
+            10,
+            11,
+            12,
+            14,
+            15,
+            16,
+            17,
+            18,
+            20
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_g2/program.py",
+          "gpu": "GPU-f232f66b-b3db-0e8d-cc2b-2432c9bec8aa",
+          "failed_actions": 4,
+          "failure_modes": [
+            {
+              "tool": "align",
+              "error": "Error: grasp-center motion failed: no_declared_pose_reachable"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            },
+            {
+              "tool": "align",
+              "error": "Error: grasp-center motion failed: no_declared_pose_reachable"
+            }
+          ]
+        },
+        {
+          "task": "cube_stack_reverse",
+          "seed": 1403001,
+          "arm": "T0",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_D_1403001/episodes/T0/cube_stack_reverse_1403001_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": false,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 1.2044881031358328,
+          "actions": 20,
+          "samples": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            8,
+            9,
+            10,
+            11,
+            12,
+            14,
+            15,
+            16,
+            17,
+            18,
+            20
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_g0/program.py",
+          "gpu": "GPU-f232f66b-b3db-0e8d-cc2b-2432c9bec8aa",
+          "failed_actions": 4,
+          "failure_modes": [
+            {
+              "tool": "align",
+              "error": "Error: grasp-center motion failed: no_declared_pose_reachable"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            },
+            {
+              "tool": "align",
+              "error": "Error: grasp-center motion failed: no_declared_pose_reachable"
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "T0": {
+          "eligible": 2,
+          "success": 2,
+          "failed_actions": 18,
+          "actions": 137,
+          "contact": 0.4663429496503235
+        },
+        "T1": {
+          "eligible": 1,
+          "success": 2,
+          "failed_actions": 16,
+          "actions": 126,
+          "contact": 0.0
+        },
+        "T2": {
+          "eligible": 1,
+          "success": 2,
+          "failed_actions": 16,
+          "actions": 126,
+          "contact": 0.0
+        }
+      },
+      "base": {
+        "eligible": 1,
+        "success": 2,
+        "failed_actions": 16,
+        "actions": 126,
+        "contact": 0.0
+      }
+    }
+  },
+  "followup_data_student_20261103/rsi_search_v1/revisions/rsi/rounds/r00002/programs.json": {
+    "sha256": "020616688c9748a1a8c6c1551f68bb4377cd3d56bede3007de7f3add7c5dddb4",
+    "data": {
+      "arms": {
+        "T0": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_g0/program.py",
+        "T1": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_g1/program.py",
+        "T2": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_g2/program.py"
+      },
+      "hashes": [
+        "b05a62326da9a92ea037ce48beb8058ecb234192f7fb96a44ac8dd0859cb158c",
+        "587cffe220318824013dd5167dfd6de04417e8174f7334b99348186580ce815f",
+        "45d5dba73abe3352c946fccf7bc99c4b696fcac3fefd0e6f291bda2beb97e20a"
+      ],
+      "rejections": {}
+    }
+  },
+  "followup_data_student_20261103/rsi_search_v1/revisions/rsi/rounds/r00047/feedback.json": {
+    "sha256": "c3524c472735f2b57f780a697c21820620378f8f690d4b23e05c19268ce9a424",
+    "data": {
+      "round": 47,
+      "metrics": {
+        "T0": {
+          "eligible": 2,
+          "success": 2,
+          "failed_actions": 18,
+          "actions": 137,
+          "contact": 0.4663429496503235
+        }
+      },
+      "programs": {
+        "T0": "def policy(obs):\n    release_sync = False\n    yaw_candidates = []\n    joint_margin = 0.08\n    stall_abort = False\n    grasp_z_offset = 0.0\n    approach_clearance = 0.0\n    ik_retry = 0\n    pre_grasp_settle = 3\n    release_settle = 0\n    return {\n        'release_sync': release_sync,\n        'yaw_candidates': yaw_candidates,\n        'joint_margin': joint_margin,\n        'stall_abort': stall_abort,\n        'grasp_z_offset': grasp_z_offset,\n        'approach_clearance': approach_clearance,\n        'ik_retry': ik_retry,\n        'pre_grasp_settle': pre_grasp_settle,\n        'release_settle': release_settle\n    }"
+      },
+      "rejections": {
+        "1": "exact source duplicate",
+        "2": "exact source duplicate"
+      },
+      "errors": {
+        "T0": {
+          "Error: grasp-center motion failed: no_declared_pose_reachable": 6,
+          "Error: grasp-center motion failed: move_short": 5,
+          "Error: Unbound cup identifier. Use a visually distinct description such as leftmost green cup, middle green cup, or rightmost green cup; the": 2
+        }
+      }
+    }
+  },
+  "followup_data_student_20261103/rsi_search_v1/revisions/rsi/rounds/r00047/parent.json": {
+    "sha256": "494ae30b0b1d2ac7eb142fa217db4c87c7f25bc8be8aea14445a9cf4b67da0ce",
+    "data": {
+      "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_g0/program.py",
+      "metrics": {
+        "eligible": 2,
+        "success": 2,
+        "failed_actions": 18,
+        "actions": 137,
+        "contact": 0.4663429496503235
+      }
+    }
+  },
+  "followup_data_student_20261103/rsi_search_v1/revisions/rsi/rounds/r00047/incumbent.json": {
+    "sha256": "494ae30b0b1d2ac7eb142fa217db4c87c7f25bc8be8aea14445a9cf4b67da0ce",
+    "data": {
+      "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_g0/program.py",
+      "metrics": {
+        "eligible": 2,
+        "success": 2,
+        "failed_actions": 18,
+        "actions": 137,
+        "contact": 0.4663429496503235
+      }
+    }
+  },
+  "followup_data_student_20261103/rsi_search_v1/revisions/rsi/rounds/r00047/audit_D.json": {
+    "sha256": "415e2fd8d2b32bcd67042da9a2c8fb7a3fe8ef7de2f1594f1b780e4ee513188d",
+    "data": {
+      "rows": [
+        {
+          "task": "can_in_bin",
+          "seed": 1400000,
+          "arm": "T0",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00047_D_1400000/episodes/T0/can_in_bin_1400000_EVOLVED",
+          "eligible": true,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": true,
+            "quality": true,
+            "quota": true,
+            "actions_ok": true,
+            "success": true
+          },
+          "peak": 0.30858341269370015,
+          "actions": 7,
+          "samples": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00047_g0/program.py",
+          "gpu": "GPU-a1b2f36a-9cb7-6a13-ad5e-82261cedec68",
+          "failed_actions": 0,
+          "failure_modes": []
+        },
+        {
+          "task": "can_in_bin",
+          "seed": 1400001,
+          "arm": "T0",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00047_D_1400001/episodes/T0/can_in_bin_1400001_EVOLVED",
+          "eligible": true,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": true,
+            "quality": true,
+            "quota": true,
+            "actions_ok": true,
+            "success": true
+          },
+          "peak": 0.30659411050044727,
+          "actions": 8,
+          "samples": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00047_g0/program.py",
+          "gpu": "GPU-f232f66b-b3db-0e8d-cc2b-2432c9bec8aa",
+          "failed_actions": 0,
+          "failure_modes": []
+        },
+        {
+          "task": "shell_game",
+          "seed": 1401000,
+          "arm": "T0",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00047_D_1401000/episodes/T0/shell_game_1401000_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": false,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 2.0140965784781497,
+          "actions": 25,
+          "samples": [
+            1,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00047_g0/program.py",
+          "gpu": "GPU-db7847f8-0ece-7f73-c142-9d1ba8cb4e7b",
+          "failed_actions": 3,
+          "failure_modes": [
+            {
+              "tool": "align",
+              "error": "Error: Unbound cup identifier. Use a visually distinct description such as leftmost green cup, middle green cup, or rightmost green cup; the"
+            },
+            {
+              "tool": "align",
+              "error": "Error: grasp-center motion failed: no_declared_pose_reachable"
+            },
+            {
+              "tool": "align",
+              "error": "Error: Middle cup ambiguous without three distinct visible instances"
+            }
+          ]
+        },
+        {
+          "task": "shell_game",
+          "seed": 1401001,
+          "arm": "T0",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00047_D_1401001/episodes/T0/shell_game_1401001_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": false,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 1.3523422101459805,
+          "actions": 25,
+          "samples": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            23,
+            24,
+            25
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00047_g0/program.py",
+          "gpu": "GPU-f232f66b-b3db-0e8d-cc2b-2432c9bec8aa",
+          "failed_actions": 3,
+          "failure_modes": [
+            {
+              "tool": "align",
+              "error": "Error: Unbound cup identifier. Use a visually distinct description such as leftmost green cup, middle green cup, or rightmost green cup; the"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: Fingertip motion failed: move_short"
+            },
+            {
+              "tool": "align",
+              "error": "Error: Cube mask includes a larger object; do not align or grasp. Reveal the cube and observe again."
+            }
+          ]
+        },
+        {
+          "task": "apple_juice_order",
+          "seed": 1402000,
+          "arm": "T0",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00047_D_1402000/episodes/T0/apple_juice_order_1402000_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": false,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 1.4236833683035195,
+          "actions": 25,
+          "samples": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            11,
+            12,
+            13,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00047_g0/program.py",
+          "gpu": "GPU-a1b2f36a-9cb7-6a13-ad5e-82261cedec68",
+          "failed_actions": 2,
+          "failure_modes": [
+            {
+              "tool": "align",
+              "error": "Error: grasp-center motion failed: no_declared_pose_reachable"
+            },
+            {
+              "tool": "align",
+              "error": "Error: Target occluded or segmentation matches the robot; no reliable object depth. Clear the view and observe again."
+            }
+          ]
+        },
+        {
+          "task": "apple_juice_order",
+          "seed": 1402001,
+          "arm": "T0",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00047_D_1402001/episodes/T0/apple_juice_order_1402001_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": true,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 0.0,
+          "actions": 7,
+          "samples": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00047_g0/program.py",
+          "gpu": "GPU-f232f66b-b3db-0e8d-cc2b-2432c9bec8aa",
+          "failed_actions": 1,
+          "failure_modes": [
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: no_declared_pose_reachable"
+            }
+          ]
+        },
+        {
+          "task": "cube_stack_reverse",
+          "seed": 1403000,
+          "arm": "T0",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00047_D_1403000/episodes/T0/cube_stack_reverse_1403000_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": false,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 1.5037490012087813,
+          "actions": 20,
+          "samples": [
+            1,
+            3,
+            4,
+            6,
+            7,
+            9,
+            10,
+            12,
+            13,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00047_g0/program.py",
+          "gpu": "GPU-a1b2f36a-9cb7-6a13-ad5e-82261cedec68",
+          "failed_actions": 5,
+          "failure_modes": [
+            {
+              "tool": "align",
+              "error": "Error: grasp-center motion failed: no_declared_pose_reachable"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            }
+          ]
+        },
+        {
+          "task": "cube_stack_reverse",
+          "seed": 1403001,
+          "arm": "T0",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00047_D_1403001/episodes/T0/cube_stack_reverse_1403001_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": false,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 1.2044881031358328,
+          "actions": 20,
+          "samples": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            8,
+            9,
+            10,
+            11,
+            12,
+            14,
+            15,
+            16,
+            17,
+            18,
+            20
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00047_g0/program.py",
+          "gpu": "GPU-f232f66b-b3db-0e8d-cc2b-2432c9bec8aa",
+          "failed_actions": 4,
+          "failure_modes": [
+            {
+              "tool": "align",
+              "error": "Error: grasp-center motion failed: no_declared_pose_reachable"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            },
+            {
+              "tool": "align",
+              "error": "Error: grasp-center motion failed: no_declared_pose_reachable"
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "T0": {
+          "eligible": 2,
+          "success": 2,
+          "failed_actions": 18,
+          "actions": 137,
+          "contact": 0.4663429496503235
+        }
+      },
+      "base": {
+        "eligible": 1,
+        "success": 2,
+        "failed_actions": 16,
+        "actions": 126,
+        "contact": 0.0
+      }
+    }
+  },
+  "followup_data_student_20261103/rsi_search_v1/revisions/rsi/rounds/r00047/programs.json": {
+    "sha256": "03b8a0d3f266faea8226f8daf126b9e641bdcb70406333f1bc4cb25946a4e87a",
+    "data": {
+      "arms": {
+        "T0": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00047_g0/program.py"
+      },
+      "hashes": [
+        "3841671682ba9835013b2c9586f9bceae39070b746c6f0df30fe7eddd09bf2ed"
+      ],
+      "rejections": {
+        "1": "exact source duplicate",
+        "2": "exact source duplicate"
+      }
+    }
+  },
+  "followup_data_student_20261103/rsi_search_v1/revisions/rsi/rounds/r00034/feedback.json": {
+    "sha256": "b3871b449fc2f811bc5a1ffa44802a7c29bf473cfd8dfef4145a8183ae22f832",
+    "data": {
+      "round": 34,
+      "metrics": {
+        "T1": {
+          "eligible": 3,
+          "success": 4,
+          "failed_actions": 13,
+          "actions": 141,
+          "contact": 3.4917124287678405
+        }
+      },
+      "programs": {
+        "T1": "def policy(obs):\n    release_sync = False\n    yaw_candidates = [0, 90, -90, 180]\n    joint_margin = 0.03\n    stall_abort = False\n    grasp_z_offset = 0.0\n    approach_clearance = 0.0\n    ik_retry = 0\n    pre_grasp_settle = 6\n    release_settle = 0\n    return {\n        'release_sync': release_sync,\n        'yaw_candidates': yaw_candidates,\n        'joint_margin': joint_margin,\n        'stall_abort': stall_abort,\n        'grasp_z_offset': grasp_z_offset,\n        'approach_clearance': approach_clearance,\n        'ik_retry': ik_retry,\n        'pre_grasp_settle': pre_grasp_settle,\n        'release_settle': release_settle\n    }"
+      },
+      "rejections": {
+        "0": "exact source duplicate",
+        "2": "exact source duplicate"
+      },
+      "errors": {
+        "T1": {
+          "Error: grasp-center motion failed: move_short": 8,
+          "Error: No feasible endpoint; no motion executed": 3,
+          "Error: Unbound cup identifier. Use a visually distinct description such as leftmost green cup, middle green cup, or rightmost green cup; the": 2
+        }
+      }
+    }
+  },
+  "followup_data_student_20261103/rsi_search_v1/revisions/rsi/rounds/r00034/parent.json": {
+    "sha256": "494ae30b0b1d2ac7eb142fa217db4c87c7f25bc8be8aea14445a9cf4b67da0ce",
+    "data": {
+      "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_g0/program.py",
+      "metrics": {
+        "eligible": 2,
+        "success": 2,
+        "failed_actions": 18,
+        "actions": 137,
+        "contact": 0.4663429496503235
+      }
+    }
+  },
+  "followup_data_student_20261103/rsi_search_v1/revisions/rsi/rounds/r00034/incumbent.json": {
+    "sha256": "494ae30b0b1d2ac7eb142fa217db4c87c7f25bc8be8aea14445a9cf4b67da0ce",
+    "data": {
+      "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00002_g0/program.py",
+      "metrics": {
+        "eligible": 2,
+        "success": 2,
+        "failed_actions": 18,
+        "actions": 137,
+        "contact": 0.4663429496503235
+      }
+    }
+  },
+  "followup_data_student_20261103/rsi_search_v1/revisions/rsi/rounds/r00034/audit_D.json": {
+    "sha256": "5e11c9a73a8a0124c66d86986e41e7f045f6ea8952cc7041aec0c99747c61cfb",
+    "data": {
+      "rows": [
+        {
+          "task": "can_in_bin",
+          "seed": 1400000,
+          "arm": "T1",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00034_D_1400000/episodes/T1/can_in_bin_1400000_EVOLVED",
+          "eligible": true,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": true,
+            "quality": true,
+            "quota": true,
+            "actions_ok": true,
+            "success": true
+          },
+          "peak": 2.392843719308514,
+          "actions": 9,
+          "samples": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00034_g1/program.py",
+          "gpu": "GPU-a1b2f36a-9cb7-6a13-ad5e-82261cedec68",
+          "failed_actions": 0,
+          "failure_modes": []
+        },
+        {
+          "task": "can_in_bin",
+          "seed": 1400001,
+          "arm": "T1",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00034_D_1400001/episodes/T1/can_in_bin_1400001_EVOLVED",
+          "eligible": true,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": true,
+            "quality": true,
+            "quota": true,
+            "actions_ok": true,
+            "success": true
+          },
+          "peak": 0.296045631794056,
+          "actions": 8,
+          "samples": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00034_g1/program.py",
+          "gpu": "GPU-f232f66b-b3db-0e8d-cc2b-2432c9bec8aa",
+          "failed_actions": 0,
+          "failure_modes": []
+        },
+        {
+          "task": "shell_game",
+          "seed": 1401000,
+          "arm": "T1",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00034_D_1401000/episodes/T1/shell_game_1401000_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": false,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 1.498324099296233,
+          "actions": 25,
+          "samples": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            12,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00034_g1/program.py",
+          "gpu": "GPU-db7847f8-0ece-7f73-c142-9d1ba8cb4e7b",
+          "failed_actions": 4,
+          "failure_modes": [
+            {
+              "tool": "align",
+              "error": "Error: Unbound cup identifier. Use a visually distinct description such as leftmost green cup, middle green cup, or rightmost green cup; the"
+            },
+            {
+              "tool": "align",
+              "error": "Error: grasp-center motion failed: move_short"
+            },
+            {
+              "tool": "align",
+              "error": "Error: grasp-center motion failed: move_short"
+            },
+            {
+              "tool": "align",
+              "error": "Error: grasp-center motion failed: move_short"
+            }
+          ]
+        },
+        {
+          "task": "shell_game",
+          "seed": 1401001,
+          "arm": "T1",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00034_D_1401001/episodes/T1/shell_game_1401001_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": true,
+            "quality": true,
+            "quota": true,
+            "actions_ok": false,
+            "success": true
+          },
+          "peak": 0.7684814251242703,
+          "actions": 13,
+          "samples": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00034_g1/program.py",
+          "gpu": "GPU-f232f66b-b3db-0e8d-cc2b-2432c9bec8aa",
+          "failed_actions": 1,
+          "failure_modes": [
+            {
+              "tool": "align",
+              "error": "Error: Unbound cup identifier. Use a visually distinct description such as leftmost green cup, middle green cup, or rightmost green cup; the"
+            }
+          ]
+        },
+        {
+          "task": "apple_juice_order",
+          "seed": 1402000,
+          "arm": "T1",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00034_D_1402000/episodes/T1/apple_juice_order_1402000_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": false,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 4.723916758484887,
+          "actions": 25,
+          "samples": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            24,
+            25
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00034_g1/program.py",
+          "gpu": "GPU-a1b2f36a-9cb7-6a13-ad5e-82261cedec68",
+          "failed_actions": 2,
+          "failure_modes": [
+            {
+              "tool": "align",
+              "error": "Error: No feasible endpoint; no motion executed"
+            },
+            {
+              "tool": "align",
+              "error": "Error: grasp-center motion failed: move_short"
+            }
+          ]
+        },
+        {
+          "task": "apple_juice_order",
+          "seed": 1402001,
+          "arm": "T1",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00034_D_1402001/episodes/T1/apple_juice_order_1402001_EVOLVED",
+          "eligible": true,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": true,
+            "quality": true,
+            "quota": true,
+            "actions_ok": true,
+            "success": true
+          },
+          "peak": 0.28304522585368924,
+          "actions": 21,
+          "samples": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00034_g1/program.py",
+          "gpu": "GPU-f232f66b-b3db-0e8d-cc2b-2432c9bec8aa",
+          "failed_actions": 0,
+          "failure_modes": []
+        },
+        {
+          "task": "cube_stack_reverse",
+          "seed": 1403000,
+          "arm": "T1",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00034_D_1403000/episodes/T1/cube_stack_reverse_1403000_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": false,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 0.791956210435818,
+          "actions": 20,
+          "samples": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00034_g1/program.py",
+          "gpu": "GPU-a1b2f36a-9cb7-6a13-ad5e-82261cedec68",
+          "failed_actions": 3,
+          "failure_modes": [
+            {
+              "tool": "align",
+              "error": "Error: No feasible endpoint; no motion executed"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            }
+          ]
+        },
+        {
+          "task": "cube_stack_reverse",
+          "seed": 1403001,
+          "arm": "T1",
+          "output": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00034_D_1403001/episodes/T1/cube_stack_reverse_1403001_EVOLVED",
+          "eligible": false,
+          "flags": {
+            "legal": true,
+            "sample": true,
+            "terminal": false,
+            "quality": false,
+            "quota": false,
+            "actions_ok": false,
+            "success": false
+          },
+          "peak": 3.915652336689576,
+          "actions": 20,
+          "samples": [
+            1,
+            3,
+            4,
+            5,
+            7,
+            8,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "program": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00034_g1/program.py",
+          "gpu": "GPU-f232f66b-b3db-0e8d-cc2b-2432c9bec8aa",
+          "failed_actions": 3,
+          "failure_modes": [
+            {
+              "tool": "align",
+              "error": "Error: No feasible endpoint; no motion executed"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            },
+            {
+              "tool": "grasp",
+              "error": "Error: grasp-center motion failed: move_short"
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "T1": {
+          "eligible": 3,
+          "success": 4,
+          "failed_actions": 13,
+          "actions": 141,
+          "contact": 3.4917124287678405
+        }
+      },
+      "base": {
+        "eligible": 1,
+        "success": 2,
+        "failed_actions": 16,
+        "actions": 126,
+        "contact": 0.0
+      }
+    }
+  },
+  "followup_data_student_20261103/rsi_search_v1/revisions/rsi/rounds/r00034/programs.json": {
+    "sha256": "a39c496a1c28cf780f149c8aa7a0cfb0ce3a22dbb68f6ab557c2030ec219dd6b",
+    "data": {
+      "arms": {
+        "T1": "/data2/r1/piper_reason_step_rft_20261101/followup_data_student_20261103/rsi_search_v1/jobs/r00034_g1/program.py"
+      },
+      "hashes": [
+        "9a0615bd06a495b8e37a2badcc3925cf5a73137acc910eb6c19367fdac74558b"
+      ],
+      "rejections": {
+        "0": "exact source duplicate",
+        "2": "exact source duplicate"
+      }
+    }
+  }
+}

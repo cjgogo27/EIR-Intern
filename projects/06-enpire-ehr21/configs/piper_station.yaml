@@ -1,0 +1,44 @@
+schema_version: 1
+robot: piper_standard
+can_interface: can_follower
+orbbec_sdk: ../vendor/OrbbecSDK_v1.10.37/OrbbecSDK_v1.10.37
+assets:
+  urdf:
+    path: ../reference/calibration/piper_description.urdf
+    sha256: 8c910f07d14652dc0c50e91f3b8834723e1a465855d2c7fe59f503a7655c3cf4
+  extrinsics:
+    path: ../../outputs/piper-console/handeye-calibration/20261111T025311Z_df579ed1/extrinsics.json
+    sha256: fe5832c4d3c1962e89d489841c4c91aa57e15b4465bd8d05f22a334f5195a9aa
+  tcp:
+    path: ../../tools/tcp_results/20261030T073219Z_ff803388/tcp.json
+    sha256: e7392dff3b6a4a7209692691eda165fb9dce627b8f927d97183624ad79d62386
+  top_intrinsics:
+    path: ../../outputs/piper-migration/calibration/intrinsics-sdk/top/20261021_182217_bce54f/intrinsics.json
+    sha256: 548ccc28eedc84761e4319e7a0898b1322728a80cd92cec5f843daa189d5fe07
+  wrist_intrinsics:
+    path: ../../outputs/piper-migration/calibration/intrinsics-sdk/wrist/20261021_190636_630270/intrinsics.json
+    sha256: 68298f08d7360f5b6a00cf1afc0ce8ca2bd0526cf32ce5a44623ca8a87416776
+  arm_calibration:
+    path: ../calibration/piper-arm-calibration-tcp72-20261030T073219706922Z.json
+    sha256: a5de1b38e3f2f8ec145ffe390d44d6eaa213f24c8b5adcfd93265281c2f836d9
+  top_rgbd:
+    path: ../../outputs/piper-migration/calibration/rgbd-web/20261111T064419Z_120e84f6/results/top_20261111T065208Z_2aa6ae01.json
+    sha256: 2ad8bb0d9f0893f5e643c446b5405150270153e631fbdc68affdcede14040146
+  wrist_rgbd:
+    path: ../../outputs/piper-migration/calibration/rgbd-web/20261111T064419Z_120e84f6/results/wrist_20261111T070330Z_34a1afb9.json
+    sha256: c32aef796022d98be35d3ce46c4aac460e4fc005b8f562a6c73f6ada0d7eb89d
+cameras:
+  top:
+    rgb_serial: CC163530069
+    rgb_usb_port: 1-6.2.2
+    depth_usb_port: 1-6.2.4
+  wrist:
+    rgb_serial: CC163530093
+    rgb_usb_port: 1-13.2.2
+    depth_usb_port: 1-13.2.4
+perception:
+  sam3_url: http://127.0.0.1:6767
+  vlm:
+    backend: qwen
+    api_url: http://127.0.0.1:8402/v1
+    model: Qwen3-VL-8B-Instruct-FP8

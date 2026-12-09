@@ -1,0 +1,140 @@
+{
+  "robot": "piper_standard",
+  "arms": [
+    "left"
+  ],
+  "arm_alias_note": "left is the sole Piper arm; no right arm is synthesized",
+  "joint_units": "rad",
+  "position_units": "m",
+  "quaternion_order": "xyzw",
+  "gripper": {
+    "closed": 0.0,
+    "open": 1.0,
+    "opening_m": 0.1
+  },
+  "T_link6_tcp": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0705
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_base_top": [
+    [
+      -0.016690666892685106,
+      0.7590448332796242,
+      -0.6508243716319979,
+      0.6877258206723329
+    ],
+    [
+      0.9998540543948011,
+      0.010297236134597265,
+      -0.013632198585203925,
+      0.1286834155948982
+    ],
+    [
+      -0.0036457576654952972,
+      -0.6509569171608025,
+      -0.759105921760296,
+      0.4356678644427555
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_link6_wrist": [
+    [
+      0.08962202261825794,
+      0.9252753839632537,
+      0.36855577175438325,
+      -0.07248549980585836
+    ],
+    [
+      -0.9959604865451887,
+      0.08120348309417602,
+      0.03832366858804481,
+      -0.003183275925020639
+    ],
+    [
+      0.005531934786765197,
+      -0.3705016304485439,
+      0.9288153419988742,
+      0.04141608012532448
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "fingertip_floor": {
+    "arm": "left",
+    "frame": "base_link",
+    "z_floor_m": -0.023779627491338995,
+    "tip_reference_frame": "link6",
+    "tip_center_link6_m": [
+      0.0,
+      0.0,
+      0.1425
+    ],
+    "surface_normal_base": [
+      0,
+      0,
+      1
+    ],
+    "additional_clearance_m": 0.0,
+    "numerical_tolerance_m": 0.001
+  },
+  "begin_pose": {
+    "joint_units": "rad",
+    "joint_positions": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "joint_positions_deg": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "motion_ready": false,
+  "motion_blockers": [
+    "Hand-eye transform has no independent accuracy verification",
+    "TCP has no independent accuracy verification",
+    "RGB-D compatibility layer requires independent physical projection validation",
+    "Table, gripper and obstacle collision geometry must be commissioned",
+    "Piper collision-aware trajectory execution is not yet commissioned"
+  ],
+  "hardware_read": false,
+  "motion_commands_sent": 0
+}

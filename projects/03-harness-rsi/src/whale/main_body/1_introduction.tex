@@ -1,0 +1,31 @@
+\section{Introduction}
+\label{sec:introduction}
+
+Model weights are only half of an agentic language-model system. The other half is the harness, the code that decides which observations enter the context, how tools are exposed and invoked, how execution errors are handled, and when an interaction terminates. 
+Consider a question-answering agent with a retrieval tool: stronger weights cannot use evidence that a brittle harness never retrieves, while better retrieval cannot help a model that cannot synthesize the returned evidence.
+In this paper, we aim to address this shifting bottleneck by jointly optimizing the harness and the model for the given problem.
+
+Prior work has jointly adapted model weights and their surrounding context, but has restricted the latter to textual prompts~\citep{soylu2024bettertogether,zhang2026espl,tiwari2026fst}. 
+Executable tool-using agents expose a broader target for adaptation: the harness code governing tools, observations, error handling, and control flow. 
+Recent LLM-based optimizers make direct search over this code feasible~\citep{hu2025automateddesignagenticsystems,lin2026agentic,lee2026metaharness}.
+Although both components can now be optimized directly, how to coordinate model training with full-harness search remains unclear.
+
+Coordinating model training with harness search is difficult because the two phases operate on different timescales.
+Harness search uses a long proposal-and-accept cycle conditioned on many rollouts, whereas online fine-tuning alternates rollout collection with gradient updates.
+Running the phases concurrently either evaluates each update against a moving counterpart, thereby confounding credit assignment, or requires synchronization barriers due to their mismatched update cadences.
+Alternation avoids this tradeoff by decomposing the coupled problem into conditional updates, each performed with respect to a fixed counterpart~\citep{wright2015coordinate}. 
+This raises a key scheduling question: how much should each component change before switching? Each phase must gather enough evidence to distinguish genuine improvements from noise, but stop before over-optimizing against a fixed counterpart.
+
+To study the design decisions surrounding alternating weight--harness updates, we propose \textbf{W}eight-\textbf{H}arness \textbf{A}lternating \textbf{LE}arning (\textbf{\method{}}), a modular framework that alternates model training under the current harness with harness search under the updated model (Figure~\ref{fig:hero}(a)).
+In our experiments, we instantiate the weight-update and harness-search phases with online rejection-sampling fine-tuning (RSFT)~\citep{dong2023raft,gulcehre2023rest,shao2024deepseekmath} and Meta-Harness~\citep{lee2026metaharness}, respectively.
+By default, fixed hyperparameters shared across cycles determine the duration of each phase. 
+We also propose adaptive \method{}, which allows phase durations to vary across cycles by switching, after a minimum duration, when the current phase's training signal stops improving.
+
+We evaluate \method{} against weight-only, harness-only, and Fast--Slow Training (FST, \citet{tiwari2026fst}) across three domains: search question answering (SearchQA), mathematical reasoning with code execution (Math), and chess puzzles.
+To isolate the effect of the harness search space, our FST implementation uses the same update methods and schedule as \method{} but restricts the search to the system and user prompts.
+\method{} improves over the single-component baselines by 7.67--24.38 percentage points and over FST by 4.15--13.00 points (Figure~\ref{fig:hero}(b)).
+Across domains, we observe both harness-limited and weight-limited regimes: in SearchQA, harness search alone matches peak weight-only accuracy with far fewer rollouts, whereas in Math it yields almost no improvement until a small weight update makes the same harness search effective. 
+These contrasting regimes show why joint optimization matters: the bottleneck depends on the domain, and updating one component can unlock gains from the other.
+Compared with stagewise optimization, which spends the full weight-update budget before running the full harness-search budget once, \method{}'s small alternating updates improve accuracy by 5.32 and 9.16 percentage points in SearchQA and Math, respectively, and surpass the stagewise result after only 29\% and 49\% as many rollouts. 
+We also find that adaptive \method{} outperforms the main fixed schedule (with tuned hyperparameters) in both domains we evaluate.
+Together, our findings provide a controlled, budget-matched study of alternating weight-harness updates and motivate future work on joint weight-harness optimization.

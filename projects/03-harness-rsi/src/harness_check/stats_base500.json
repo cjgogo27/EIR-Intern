@@ -1,0 +1,337 @@
+{
+ "base_records": 500,
+ "comparisons": {
+  "vote": {
+   "pooled": {
+    "label": "vote",
+    "n": 41,
+    "base": 28,
+    "base_rate": 68.29268292682927,
+    "base_wilson": [
+     53.01580035565572,
+     80.43538610101142
+    ],
+    "arm": 26,
+    "arm_rate": 63.41463414634146,
+    "arm_wilson": [
+     48.12070108791202,
+     76.41016898031054
+    ],
+    "delta_pp": -4.878048780487805,
+    "b_base_fail_arm_success": 7,
+    "c_base_success_arm_fail": 9,
+    "mcnemar_p": 0.803619384765625,
+    "boot_ci_pp": [
+     -24.390243902439025,
+     14.634146341463413
+    ],
+    "discordance": 0.3902439024390244,
+    "mde80_pp": 27.510993704348717
+   },
+   "per_task": {
+    "0": {
+     "label": "task0",
+     "n": 25,
+     "base": 15,
+     "base_rate": 60.0,
+     "base_wilson": [
+      40.739457358966995,
+      76.59669762225204
+     ],
+     "arm": 11,
+     "arm_rate": 44.0,
+     "arm_wilson": [
+      26.66563888106735,
+      62.93266813020122
+     ],
+     "delta_pp": -16.0,
+     "b_base_fail_arm_success": 4,
+     "c_base_success_arm_fail": 8,
+     "mcnemar_p": 0.3876953125,
+     "boot_ci_pp": [
+      -44.0,
+      8.0
+     ],
+     "discordance": 0.48,
+     "mde80_pp": 38.44979974116968
+    },
+    "1": {
+     "label": "task1",
+     "n": 12,
+     "base": 10,
+     "base_rate": 83.33333333333333,
+     "base_wilson": [
+      55.19691377470266,
+      95.30348578161463
+     ],
+     "arm": 11,
+     "arm_rate": 91.66666666666667,
+     "arm_wilson": [
+      64.6120088858883,
+      98.51349055950827
+     ],
+     "delta_pp": 8.333333333333334,
+     "b_base_fail_arm_success": 2,
+     "c_base_success_arm_fail": 1,
+     "mcnemar_p": 1.0,
+     "boot_ci_pp": [
+      -16.666666666666664,
+      33.33333333333333
+     ],
+     "discordance": 0.25,
+     "mde80_pp": null
+    },
+    "2": {
+     "label": "task2",
+     "n": 4,
+     "base": 3,
+     "base_rate": 75.0,
+     "base_wilson": [
+      30.06418425824019,
+      95.44127391902994
+     ],
+     "arm": 4,
+     "arm_rate": 100.0,
+     "arm_wilson": [
+      51.01091635454027,
+      100.0
+     ],
+     "delta_pp": 25.0,
+     "b_base_fail_arm_success": 1,
+     "c_base_success_arm_fail": 0,
+     "mcnemar_p": 1.0,
+     "boot_ci_pp": [
+      0.0,
+      75.0
+     ],
+     "discordance": 0.25,
+     "mde80_pp": null
+    }
+   },
+   "extra": {
+    "auc_margin": 0.47692307692307695,
+    "r_margin": -0.06539932988189745
+   },
+   "n_records": 41,
+   "dups": 0
+  },
+  "reanchor": {
+   "pooled": {
+    "label": "reanchor",
+    "n": 25,
+    "base": 19,
+    "base_rate": 76.0,
+    "base_wilson": [
+     56.57031664457093,
+     88.50368630659855
+    ],
+    "arm": 19,
+    "arm_rate": 76.0,
+    "arm_wilson": [
+     56.57031664457093,
+     88.50368630659855
+    ],
+    "delta_pp": 0.0,
+    "b_base_fail_arm_success": 0,
+    "c_base_success_arm_fail": 0,
+    "mcnemar_p": 1.0,
+    "boot_ci_pp": [
+     0.0,
+     0.0
+    ],
+    "discordance": 0.0,
+    "mde80_pp": null
+   },
+   "per_task": {
+    "0": {
+     "label": "task0",
+     "n": 18,
+     "base": 13,
+     "base_rate": 72.22222222222223,
+     "base_wilson": [
+      49.12734343970254,
+      87.500246620446
+     ],
+     "arm": 13,
+     "arm_rate": 72.22222222222223,
+     "arm_wilson": [
+      49.12734343970254,
+      87.500246620446
+     ],
+     "delta_pp": 0.0,
+     "b_base_fail_arm_success": 0,
+     "c_base_success_arm_fail": 0,
+     "mcnemar_p": 1.0,
+     "boot_ci_pp": [
+      0.0,
+      0.0
+     ],
+     "discordance": 0.0,
+     "mde80_pp": null
+    },
+    "1": {
+     "label": "task1",
+     "n": 7,
+     "base": 6,
+     "base_rate": 85.71428571428571,
+     "base_wilson": [
+      48.6872170725681,
+      97.43203756552565
+     ],
+     "arm": 6,
+     "arm_rate": 85.71428571428571,
+     "arm_wilson": [
+      48.6872170725681,
+      97.43203756552565
+     ],
+     "delta_pp": 0.0,
+     "b_base_fail_arm_success": 0,
+     "c_base_success_arm_fail": 0,
+     "mcnemar_p": 1.0,
+     "boot_ci_pp": [
+      0.0,
+      0.0
+     ],
+     "discordance": 0.0,
+     "mde80_pp": null
+    }
+   },
+   "extra": {
+    "escape_rate_any": 0.16,
+    "escape_mean": 0.16,
+    "succ_with_escape": 0.5,
+    "succ_no_escape": 0.8095238095238095
+   },
+   "n_records": 25,
+   "dups": 0
+  }
+ },
+ "base_pooled": {
+  "label": "base vs base",
+  "n": 500,
+  "base": 258,
+  "base_rate": 51.6,
+  "base_wilson": [
+   47.22414643366831,
+   55.951455676854735
+  ],
+  "arm": 258,
+  "arm_rate": 51.6,
+  "arm_wilson": [
+   47.22414643366831,
+   55.951455676854735
+  ],
+  "delta_pp": 0.0,
+  "b_base_fail_arm_success": 0,
+  "c_base_success_arm_fail": 0,
+  "mcnemar_p": 1.0,
+  "boot_ci_pp": [
+   0.0,
+   0.0
+  ],
+  "discordance": 0.0,
+  "mde80_pp": null
+ },
+ "base_per_task": {
+  "0": {
+   "n": 50,
+   "succ": 28,
+   "rate": 56.0,
+   "wilson": [
+    42.30602802165686,
+    68.83780078874284
+   ],
+   "task": "put both the alphabet soup and the tomato sauce in the basket"
+  },
+  "1": {
+   "n": 50,
+   "succ": 35,
+   "rate": 70.0,
+   "wilson": [
+    56.249649535546595,
+    80.89644649911905
+   ],
+   "task": "put both the cream cheese box and the butter in the basket"
+  },
+  "2": {
+   "n": 50,
+   "succ": 28,
+   "rate": 56.0,
+   "wilson": [
+    42.30602802165686,
+    68.83780078874284
+   ],
+   "task": "turn on the stove and put the moka pot on it"
+  },
+  "3": {
+   "n": 50,
+   "succ": 24,
+   "rate": 48.0,
+   "wilson": [
+    34.79713528657804,
+    61.48825510995539
+   ],
+   "task": "put the black bowl in the bottom drawer of the cabinet and close it"
+  },
+  "4": {
+   "n": 50,
+   "succ": 16,
+   "rate": 32.0,
+   "wilson": [
+    20.758216260656845,
+    45.81029730814408
+   ],
+   "task": "put the white mug on the left plate and put the yellow and white mug on the right plate"
+  },
+  "5": {
+   "n": 50,
+   "succ": 37,
+   "rate": 74.0,
+   "wilson": [
+    60.446842735151165,
+    84.12847250644762
+   ],
+   "task": "pick up the book and place it in the back compartment of the caddy"
+  },
+  "6": {
+   "n": 50,
+   "succ": 21,
+   "rate": 42.0,
+   "wilson": [
+    29.375003354711982,
+    55.76655823142177
+   ],
+   "task": "put the white mug on the plate and put the chocolate pudding to the right of the plate"
+  },
+  "7": {
+   "n": 50,
+   "succ": 30,
+   "rate": 60.0,
+   "wilson": [
+    46.181437747589364,
+    72.39161026974345
+   ],
+   "task": "put both the alphabet soup and the cream cheese box in the basket"
+  },
+  "8": {
+   "n": 50,
+   "succ": 15,
+   "rate": 30.0,
+   "wilson": [
+    19.103553500880952,
+    43.750350464453405
+   ],
+   "task": "put both moka pots on the stove"
+  },
+  "9": {
+   "n": 50,
+   "succ": 24,
+   "rate": 48.0,
+   "wilson": [
+    34.79713528657804,
+    61.48825510995539
+   ],
+   "task": "put the yellow and white mug in the microwave and close it"
+  }
+ }
+}

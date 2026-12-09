@@ -1,0 +1,82 @@
+{
+  "duck": "piper-grip-check",
+  "run_name": null,
+  "command": [
+    "quackd",
+    "run",
+    "piper-grip-check",
+    "--robot",
+    "piper:mock",
+    "--llm",
+    "fake"
+  ],
+  "version": "0.13.0",
+  "outcome": "success",
+  "reason": "read the arm, shut the gripper on it, read it again and opened",
+  "steps": 4,
+  "llm_calls": 6,
+  "elapsed_s": 0.8,
+  "started_at": "2026-09-24T07:50:14.900Z",
+  "ended_at": "2026-09-24T07:50:14.963Z",
+  "wall_s": 0.063,
+  "connect_s": 0.001,
+  "llm_latency_s": 0.0,
+  "usage": {
+    "input_tokens": 9398,
+    "output_tokens": 96,
+    "reasoning_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+  },
+  "price": {
+    "input": 0.0,
+    "output": 0.0,
+    "cache_read": 0.0,
+    "cache_write": 0.0,
+    "unit": "USD per million tokens",
+    "source": "fake",
+    "checked": null
+  },
+  "cost_usd": 0.0,
+  "provider": "fake",
+  "model": "scripted:piper-grip-check",
+  "transport": "mock",
+  "robot": "piper-01",
+  "dry_run": false,
+  "final_state": {
+    "t": 0.7999999999999999,
+    "x": null,
+    "y": null,
+    "theta": null,
+    "policy": "idle",
+    "posture": "unknown",
+    "fallen": false,
+    "battery_percent": null,
+    "holding": false,
+    "extras": {
+      "joints": {
+        "joint1": 0.0,
+        "joint2": 0.0,
+        "joint3": 0.0,
+        "joint4": 0.0,
+        "joint5": 0.0,
+        "joint6": 0.0,
+        "gripper": 100.0
+      },
+      "torque": true,
+      "temperature_c": {
+        "joint1": 31,
+        "joint2": 31,
+        "joint3": 31,
+        "joint4": 31,
+        "joint5": 31,
+        "joint6": 31,
+        "gripper": 31
+      },
+      "firmware": "S-V1.8-2 (mock)",
+      "speed_rate": 10,
+      "step_deg": 4.0
+    }
+  },
+  "log_dropped": 0
+}

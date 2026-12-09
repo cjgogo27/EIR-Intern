@@ -1,0 +1,113 @@
+\section{Experiments}
+\label{sec:experiments}
+We ask three questions. (1) With the student fixed, do evolved tools improve task completion and yield more usable demonstrations? (2) When both students return to the original tools, does training on evolved-tool experience still help, and which components account for the difference? (3) Do the gains extend to new task conditions and physical Piper layouts?
+\input{tables/taskmean}
+
+\subsection{Experimental setup}
+\label{sec:initialresults}
+\begin{bodytext}
+\begin{revision}
+\textbf{Platform and tasks.} The main suite has 15 tasks and 30 new scenes per task. Seven tasks also supply the distillation demonstrations: can placement, apple/juice ordering, tray-cube removal, basket pushing, drawer closing, shell game, and red-object collection. Their 210 test scenes are held out at the scene level. The other eight tasks---carrot pickup, tomato-near-potato placement, lemon placement, pot pushing, reverse stacking, reverse ordering, bin/tray sorting, and table setting---have no demonstrations in that distillation set (240 scenes). Search and RFT collection use the seven source-task families. \rev{Task exposure is defined with respect to the project datasets.} \rev{Piper~\cite{pipersdk} uses a $640\times480$ overhead view and the same SAM3~\cite{sam3repo}, depth, and pose interface.} All conditions share the task-specific native budget of 10--25 executed calls, including retries and inserted calls. Paired resets restore the arrangement and interaction history. Four additional 120-scene splits vary layout, object instance, goal composition, or sequence length, separately from the main task grouping.
+\end{revision}
+
+\textbf{Baselines.} We use the same names throughout: \emph{SFT} is $(\initpolicy,\hzero)$; \emph{Tools} is $(\initpolicy,\hstar)$; \emph{RFT-H0} is $(\pi_{\rm orig},\hzero)$; \emph{RFT-Evo} is $(\finalpolicy,\hzero)$; and \emph{Full} is $(\finalpolicy,\hstar)$. Base denotes the undistilled Qwen model with $\hzero$. Each collection arm has 1,200 attempts; data-source comparisons match retained records and update budgets. \rev{Search alternatives share the pinned base Qwen3.5-4B generator, restricted writable interface, 24 proposal slots, and a budget of up to 288 development executions. Rejected slots need not incur a simulator execution.} The supplementary material gives the allocation, search snapshots, and full task breakdown.
+
+\begin{revision}
+\textbf{Metrics.} Primary verified SR (V-SR) is the fraction of all scheduled attempts that pass the independent task contract, workspace, order, and stability checks. Table~\ref{tab:metricdefinitions} distinguishes V-SR, secondary native SR (N-SR), and training eligibility. A hold requires 31 time-aligned samples at 20 Hz (1.50 seconds); geometric tolerances and per-task goal conditions are specified in the supplementary material. Timeouts, action-limit exhaustion, unknown evidence, interventions and unrecovered technical failures count as non-passes. \rev{Native SR is retained as a secondary compatibility metric.} For each paired contrast, $W/L$ count recovered/lost successes under the named metric. \rev{The paired unit is the scene. The three optimization seeds reuse those scenes; main ablations report primary-seed paired contrasts.}
+\end{revision}
+\end{bodytext}
+
+\begin{revision}
+Table~\ref{tab:taskmean} reports V-SR; Table~\ref{tab:taskgroups} separates task exposure. The supplied native counts remain 33/450 for Base and 150/450 for SFT. GPT-6 Astra has 311/450 native successes (69.11\%) under $H_0$, on the same 15-task, 30-scene-per-task schedule with one attempt per scene, matched observations and native executed-call budgets. \rev{Astra supplies the native-endpoint teacher reference; TERM targets improvement of the compact student.}
+
+\rev{\textbf{Comparison scope.} The teacher, handwritten harness and search controls share the Piper interface and target component-level attribution. Table~\ref{tab:comparability} specifies the action, observation and controller adaptations needed to evaluate external systems under this protocol.}
+\end{revision}
+
+\input{tables/comparability}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/Case_cropped.pdf}
+\caption{\rev{\textbf{A shell-game execution: proposed edit and recorded events.} The panels show RGB-D observations, the nearest image-bearing message before the matched grasp, and the later lifted-cube observation. The log records two five-step settling events, 14 actions, one failed call, and 31/31 post-terminal native hold checks.}}
+\label{fig:evidencechain}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/realsim2 (1)_cropped.pdf}
+\caption{\rev{\textbf{Simulation examples and physical Piper sequences.} Left: stacking and shell-game executions, labeled by recorded native outcomes. Right, top to bottom: drawer closing, can placement, tray-cube removal and shell game on Piper. Frames progress left to right; the rightmost insets show the head-camera view.}}
+\label{fig:sim_to_real}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/case_casual1794795076_cropped.pdf}
+\caption{\rev{\textbf{Physical Piper executions in multi-object scenes.} Top to bottom: red-object collection, block stacking, and object ordering; frames progress left to right, and the insets show the head-camera view. \rev{The photographs show the object arrangements and successive manipulation steps.}}}
+\label{fig:ood_real}
+\end{figure}
+
+\input{tables/metric_definitions}
+\subsection{Simulation results}
+\input{tables/taskgroups}
+\begin{bodytext}
+\begin{revision}
+Source-task performance tests new scenes of familiar tasks, whereas the additional group tests tasks omitted from distillation. SFT-to-Full V-SR rises from 42.86\% to 66.67\% in the source group and from 16.67\% to 41.25\% in the additional group. \rev{The pooled mean combines both task groups.} Native reverse-ordering success decreases from 23/30 to 19/30 after SFT, \rev{showing a task-specific regression. Base pushing scores are retained in the per-task breakdown.}
+\end{revision}
+\end{bodytext}
+
+
+\begin{bodytext}
+\begin{revision}
+\paragraph{Paired uncertainty.}
+Under the primary verifier, Tools versus SFT has 64 wins and nine losses, a 12.22-point gain (exact McNemar $p=2.38\times10^{-11}$, 95\% paired interval $[6.61,18.40]$ points). Tools versus RFT-H0 differs by eight verified successes; its interval includes zero. Full versus one-stage RFT differs by twelve verified successes, with $p=0.073$ before multiplicity correction. Neither small contrast establishes superiority. The full-system versus SFT contrast has 118 wins and nine losses; its paired interval is $[16.99,31.32]$ points, with exact $p<10^{-20}$. The supplementary material gives W/L, conservative paired intervals, and Holm-adjusted tests for all six ablations and the principal component comparisons.
+
+\paragraph{Nonadditive effects.}
+The verified harness gain is 55 successes with SFT and 30 after evolved-data RFT, giving a descriptive interaction of $(30-55)/450=-5.56$ percentage points. The secondary native interaction remains $-24/450=-5.33$ points. \rev{The two values correspond to the verified and native endpoints, respectively.} \rev{SFT/Tools and RFT-Evo/Full form a complete two-policy by two-harness cross. The negative interaction shows that execution and training gains overlap. The supplementary material specifies the corresponding contrasts.}
+\end{revision}
+
+\paragraph{Data utility.}
+\label{sec:datautility}
+\begin{revision}
+The initial student collects under $H_0$ and $H_\star$ on a common task--scene schedule, yielding 400 and 520 eligible episodes. Each source contributes 160 deduplicated, task-matched records across seven tasks. Both students start from the same checkpoint with matched optimizer budgets and three paired training seeds. Testing both under $H_0$ measures $\Delta_{\rm data}=S(\finalpolicy,H_0)-S(\pi_{\rm orig},H_0)$, where $S$ is primary V-SR and $\pi_{\rm orig}$ uses original-tool data. \rev{This contrast measures the total utility of the training source under a fixed executor, with dataset size, task quotas, initialization and update budget controlled. The tools can change trajectory difficulty, length, visited states and recovery context within those quotas.} \rev{\rev{The primary seed gains 32 verified successes. Secondary native-endpoint results for the other paired seeds are reported in the supplementary material.}} \rev{\rev{The matched training comparison holds the student-generated record count at 160 per source.}}
+
+\end{revision}
+
+\rev{\textbf{Cost.} Table~\ref{tab:termcost} reports deployment and collection costs. The complete system uses fewer native calls per episode, while evolved-tool collection increases eligible yield. Accounting separates model decisions, native calls, internal commands, additional images, settling steps and elapsed time. The supplementary material specifies the additional search and training budget components.}
+\end{bodytext}
+\input{tables/termcost}
+
+\subsection{Ablations and execution evidence}
+\input{tables/ablation}
+\label{sec:analysis}\label{sec:archivedcases}
+\begin{bodytext}
+\begin{revision}
+\textbf{Search.} For the fixed student, recursive search recovers 64 baseline verified failures and loses nine verified successes. The secondary native ledger records 62 gains and eight losses. Restart proposals begin from $H_0$ and the initial diagnoses, rather than the retained parent and cumulative history. \rev{The secondary native totals are 190/450 for restart and 204/450 for recursive search. This budget-matched contrast varies inherited code and cumulative feedback jointly. The supplementary material reports the handwritten, random-parameter and feedback controls alongside the frozen search snapshots.}
+
+\end{revision}
+
+\textbf{Evidence and filtering.} Table~\ref{tab:ablation} maps to three design choices. First, binary feedback removes the localized failure reasons in Section~\ref{sec:evolution}, while removing intermediate events withholds the ordered execution records defined in Section~\ref{sec:problem}. Second, the filter variants remove only temporal checks or retain only terminal-state checks when selecting training records. The latter can admit a wider class of process violations. \rev{All policies are scored by the same full verifier, with native endpoints retained separately. Reason/event removals follow the full search--selection--collection pathway. Filter variants hold the selected harness fixed and change training acceptance. No RFT reuses the Tools configuration.} \rev{The $H_2/H_3/H_4$ mechanism variants in the supplementary material are manually composed release, orientation, and recovery controls, not generated search rounds.}
+
+\begin{revision}
+\textbf{Weight updates.} No RFT retains the frozen SFT student and selected harness. One RFT round shuffles all 160 precollected records, whereas the three-stage condition exposes the same pool in disjoint groups of 54/53/53 with matched token updates. \rev{The primary 50.44\% versus 53.11\% comparison (secondary native rates: 54.44\% versus 57.11\%) evaluates the update schedule on the fixed pool; the paired interval includes zero.} The supplementary material specifies the controls for all six ablations.
+\end{revision}
+\end{bodytext}
+
+
+
+\textbf{From an edit to its execution.} Figure~\ref{fig:evidencechain} separates what the program proposes from what the executor actually does. In this shell-game layout, the round-2 program requests pre-grasp settling; the log records two five-step waits, followed by a grasp and lift. \rev{The images and 31 native hold checks document the resulting grasp-and-lift sequence.} \rev{The round-3 program fails on the same layout, giving a subsequent regression alongside the round-2 recovery.} Other ordering traces expose complementary checks: one native pass persists for only two of 31 hold samples, while another passes the native ordering predicate with the apple below the table. The supplementary material gives their histories and state evidence.
+
+\textbf{Task-level sequences.} The simulation half of Figure~\ref{fig:sim_to_real} places failed and successful executions side by side for cube stacking and shell game. \rev{Each row follows a recorded execution through key manipulations to its last displayed observation.} The stack endpoint concerns the relation between two cubes, while the shell endpoint concerns revealing and lifting the concealed cube. Their task-specific checks complement the command-level view above.
+
+\subsection{Generalization and physical evaluation}
+\begin{bodytext}
+\textbf{Held-out conditions.} \rev{The secondary native-endpoint comparison in Table~\ref{tab:ood} tests both policies with both harnesses.} The tool gain persists for the fixed initial policy under each shift. Longer action sequences remain the hardest for the complete system. \rev{Object and composition splits are defined relative to project demonstrations, search and selection. The four-condition cross reports native endpoints. Long horizon denotes the sequence-length split.}
+\end{bodytext}
+\input{tables/ood}
+
+\begin{bodytext}
+\begin{revision}
+\textbf{Physical feasibility.} Four tasks use twenty reset-matched layouts per task and condition: 80 layouts for each of five conditions, or 400 primary attempts. Full has 35/80 autonomous completions (43.75\%) versus SFT 19/80 (23.75\%). The paired ledger gives 30 gains and 14 losses; the Holm-adjusted comparison is not significant. RFT-Evo versus RFT-H0 and Full versus Tools are also inconclusive. \rev{These paired results characterize physical feasibility.} Table~\ref{tab:physicalfailures} classifies the Full failures by task; the supplementary material gives W/L, confidence intervals, reset protocol and hardware-recording requirements.
+\end{revision}
+\end{bodytext}
+\input{tables/real}
+\input{tables/physical_failures}
+The physical half of Figure~\ref{fig:sim_to_real} shows recorded Piper sequences for drawer closing, can placement, cube removal from a tray, and shell game. Each row follows one execution from its starting arrangement through a key manipulation to a later observation; the small right-hand image provides an additional view of that task. Figure~\ref{fig:ood_real} adds red-object collection, block stacking, and object ordering with several objects on the table. These panels document the physical task settings and visible action sequences.

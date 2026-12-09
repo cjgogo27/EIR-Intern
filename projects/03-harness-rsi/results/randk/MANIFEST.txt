@@ -1,0 +1,18 @@
+pi_rand run manifest, 2026-10-25T21:18:49Z
+stage            sha256                                                            bytes  path
+PREREGISTRATION.md 26eb60f06d4663010267cc11a92635a8aca864177d2e8d8b460af8589a37bceb        14970  PREREGISTRATION.md
+train_randk.py   a954819da31809ae963b60a8eb408ef7b395723be7db563cea4cebe625469a4f        10640  code/train_randk.py
+train_randk.diff f2d6b39790a424baacfce5cc2770f7de44dc0c2183f2fc480c323f1459ef6a88         2545  code/train_randk.diff
+analysis_randk.json 3875d8b1f3d531c7a37e35d0bf78b0e3ddbdec94ea5b9c005fb62f55f632813c        11933  res/analysis_randk.json
+train_summary.json bb8d72264ddde2da7e5bf3e07f44802c66475810880b84350a1b2b080d88a850         1031  res/train_summary.json
+diag_extra.json  a5df7272154808c16c5619626073cfe23bb7a890ae8aacb27d70f79c0703fa4b         1943  res/diag_extra.json
+step_3000.pt     19c666f722ab1b4b0cae4fbb81e0af82754eaed4c69f87711940872a6d57b950   1113890613  ckpt/pi_rand/step_3000.pt
+fig_randk.png    a14a4f8ebaf3fe5964a3a6403410290a7fdc16655e5f5197acf2b474ea73c9bd       152524  res/fig_randk.png
+
+episodes per cell: pi0_k1=100 pi0_k8=100 pi0_k16=100 rand_k1=100 rand_k8=100 rand_k16=100 
+total GPU-hours: 4.06
+
+log note: chain.out / probe.out each had a CR-named twin from a launcher quoting artifact;
+their content was merged into the clean-named file and the twins kept as *.crnamed.
+
+final RESULTS.md sha256: 115da34f37715e83e910e86d300317126215c37bde9a22250fa00aa54b103249  (22195 bytes, 342 lines)

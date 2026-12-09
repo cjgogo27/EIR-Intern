@@ -1,0 +1,15 @@
+{
+  "user_confirmed_teacher_successes": 311,
+  "user_confirmed_teacher_attempts": 450,
+  "teacher_sr_pct": 69.11111111111111,
+  "teacher_display": "69.11%",
+  "physical_ideal_counts": [
+    6,
+    9,
+    8,
+    10,
+    11
+  ],
+  "physical_n": 24,
+  "no_new_experiments": true
+}

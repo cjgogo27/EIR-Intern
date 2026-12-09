@@ -1,0 +1,2222 @@
+{
+  "/api/mode": {
+    "status": 200,
+    "data": {
+      "enabled": false,
+      "provider": "offline",
+      "ownership": "not_acquired",
+      "reason": "实机执行器与标定、碰撞验证尚未完成；网页保持离线模式。",
+      "actions": {
+        "connect": false,
+        "observe": false,
+        "prepare": false,
+        "start": false,
+        "stop": false
+      },
+      "mode": "offline",
+      "online_available": false,
+      "revision": 0
+    }
+  },
+  "/api/state": {
+    "status": 200,
+    "data": {
+      "agent": {
+        "config": {
+          "backend": "bridge:openai_codex",
+          "model": "gpt-6-astra",
+          "base_url": "",
+          "api_key_env": "",
+          "revision": 18,
+          "reasoning": "high"
+        },
+        "providers": {
+          "bridge:claude_code": {
+            "label": "Claude Code CLI",
+            "model": "claude-opus-4-6",
+            "base_url": "",
+            "api_key_env": "",
+            "cli": "claude",
+            "editable_url": false
+          },
+          "bridge:openai_codex": {
+            "label": "OpenAI Codex CLI",
+            "model": "gpt-5.4",
+            "base_url": "",
+            "api_key_env": "",
+            "cli": "codex",
+            "editable_url": false,
+            "reasoning_options": [
+              "low",
+              "medium",
+              "high",
+              "xhigh"
+            ]
+          },
+          "cloud": {
+            "label": "Anthropic API",
+            "model": "claude-sonnet-4-20250514",
+            "base_url": "https://api.anthropic.com",
+            "api_key_env": "ANTHROPIC_API_KEY",
+            "cli": "",
+            "editable_url": false
+          },
+          "gemini": {
+            "label": "Gemini API",
+            "model": "gemini-2.5-pro",
+            "base_url": "https://generativelanguage.googleapis.com",
+            "api_key_env": "GEMINI_API_KEY",
+            "cli": "",
+            "editable_url": false
+          },
+          "deepseek": {
+            "label": "DeepSeek · Chat Completions",
+            "model": "deepseek-flash",
+            "base_url": "https://api.deepseek.com",
+            "api_key_env": "DEEPSEEK_API_KEY",
+            "cli": "",
+            "editable_url": true,
+            "text_only_models": [
+              "deepseek-v4-pro"
+            ],
+            "reasoning_options": [
+              "low",
+              "high",
+              "max"
+            ],
+            "temperature": 0.0,
+            "timeout_s": 180.0,
+            "max_tokens": 32768
+          },
+          "nvidia": {
+            "label": "NVIDIA Gateway",
+            "model": "aws/anthropic/bedrock-claude-opus-4-6",
+            "base_url": "https://inference-api.nvidia.com/v1/",
+            "api_key_env": "NVIDIA_API_KEY",
+            "cli": "",
+            "editable_url": true
+          },
+          "openai_compatible": {
+            "label": "OpenAI 兼容 · Chat Completions",
+            "model": "",
+            "base_url": "http://127.0.0.1:8000/v1",
+            "api_key_env": "OPENAI_API_KEY",
+            "cli": "",
+            "editable_url": true
+          }
+        },
+        "checks": {
+          "local_prerequisite_present": true,
+          "sdk_module": null,
+          "sdk_present": true,
+          "credential_env_set": null,
+          "credential_source": null,
+          "cli_found": true,
+          "network_checked": false,
+          "model_verified": false,
+          "message": "已找到 CLI；登录状态与模型权限未验证"
+        },
+        "runtime": {
+          "running": false,
+          "active_model": null,
+          "status": "CaP 接口已接通；等待工作台预检与启动"
+        },
+        "profile_path": "/home/ubuntu/ENPIRE-transfer/ENPIRE_NEW/outputs/piper-console/agent-config.json",
+        "saved": true,
+        "scope": "CaP 代码生成与文本反思；抓放成功由环境 RGB-D 验收器判定",
+        "applies": "保存后供下一次 CaP 启动通过 llm.profile_path 读取，不启动任务"
+      },
+      "tasks": {
+        "schema_version": 1,
+        "revision": 0,
+        "active_task_id": "default",
+        "tasks": [
+          {
+            "id": "default",
+            "name": "新任务",
+            "template": "custom",
+            "instruction": "",
+            "notes": "",
+            "created_at": "2026-11-19T10:34:40.948017+00:00",
+            "updated_at": "2026-11-19T10:34:40.948017+00:00",
+            "contract": {
+              "system_prompt": {
+                "profile": "task_focused",
+                "texts": {
+                  "task_focused": "以完成用户指定的任务为主要目标。对于普通桌面操作，生成简洁、直接、能根据实际结果调整的 Python 程序。检查应帮助选择下一步动作，而不是证明每个中间步骤完美无误。\n\n1. 利用本轮已提供的机器人状态、任务条件及 top/wrist 图像理解场景。工具调用在生成的程序执行时发生；根据需要读取更新后的状态与观测。生成能完成一个连贯任务阶段的程序，已有信息足以决定下一步时继续执行，不把每个小动作都拆成一次主模型请求。\n2. 按任务实际需求选择精度。除非用户明确要求或工具文档规定，不要自行增加毫米级物体位移、像素级边缘匹配、严格姿态一致性等通过条件；不要假定视觉测量具有未经验证的精度。\n3. 读取运动工具返回的执行状态并处理明确失败。工具已经确认完成的运动，无需重复实现同一套到位检查。夹爪开口和力矩属于观测信息；闭合未达到零开口不能单独判定抓取失败。\n4. 在需要决定下一步动作、判断关键进展或处理异常时观察。不要默认在每个小动作前后反复调用全部相机、分割和视觉问答，也不要为了重复确认相同事实增加检查。工具返回的状态、几何信息或错误原因已经足以选择下一步时，在当前程序中处理；不要仅因一个动作结束就调用 wait_for_agent()。\n5. 区分“证据不足”和“已观察到失败”。视觉不确定、局部遮挡或单次测量不一致，不应自动变成异常退出。判断缺失信息是否影响下一步，再选择补充观察、调整视角或执行有助于确认状态的小幅动作；不要把存在危险的未知情况当作可以继续的依据。\n6. 单个候选 IK 无解时，应按工具契约处理返回的失败状态或可恢复异常，继续尝试其他候选；现有候选不可用时，根据当前观测和失败原因调整目标位置、姿态、接近方向或工具允许的姿态松弛参数，重新生成候选并再次尝试，不要只重复提交同一个无解目标，也不要因一次 IK 无解直接结束本轮。一次抓取未成功或局部观察失败时，同样根据原因调整动作或重新观察。同一实测状态、目标和约束没有变化时，不重复提交已经失败的请求。如果不同候选都卡在同一个前置动作，应先重新考虑这个前置动作，而不是反复执行相同的失败步骤。具体修正量和重试方式由你根据任务决定；没有可行的新方案时，报告已尝试的方案及原因。设备故障、用户停止及接口明确要求停止的情况，按接口要求处理。\n7. 复用现有运动与感知工具，不重复构建运动安全检查器，不为普通任务临时编写复杂的视觉计量算法。关节限位、指尖地板及停止机制由环境执行。\n8. 中间检查只需支持下一步决策。最终成功由任务配置的独立验收流程判断；不要增加用户未要求的成功条件，也不要把指令已发送或 TCP 已移动当作物体任务成功。\n9. 历史代码中的阈值和退出条件只是过去的实现选择，不是必须继承的规则。保留有效经验；重新评估反复导致退出、却没有证明真实失败的检查。历史经验不能覆盖本次任务要求和实际工具契约。\n10. 只有需要主模型理解新的图像、解决当前程序无法判断的状态，或重新制定后续方案时，才调用 wait_for_agent(message=...)。单独读取相机图片不会自动触发主模型判断。交接时简要说明已完成的动作、当前状态、已失败的方案以及需要判断的问题；后续代码从当前状态完成剩余任务，不重放已完成动作。不要为减少等待而跳过确实需要的新画面判断。\n11. 抓取目标物时，如果 Top 与 Wrist 相机给出的目标位置存在差异，优先采用 Wrist 相机的最新定位结果确定抓取位置和姿态，Top 用于全局定位与接近。Wrist 定位应基于当前机械臂姿态和对应标定转换到机器人坐标系；若目标不可见、深度无效或定位工具明确报错，则重新观察或使用 Top 定位，不直接沿用失效的 Wrist 结果。\n12. 由你决定具体动作、观察时机和恢复策略，不预设某个物体应下降多少或重试几次，不设置固定的主模型交接次数。只输出可执行 Python，不输出 Markdown 围栏或解释。",
+                  "enpire_aligned": "你通过编写简短的 Python 程序完成操作者的任务，使用提供的机器人工具。\n\n1. 先检查本轮提供的机器人状态和相机图像，理解场景，再编写程序。需要新的信息时，在程序中调用 get_robot_state() 和相机工具；运动依赖场景时查看相关视角。图像中的方向不是机器人基座坐标方向。\n2. 使用文档列出的工具。运动工具是阻塞调用，返回后再进行下一步。freespace_move() 用于规划运动，nudge() 用于小幅修正；需要时利用 wrist 观测引导修正。位置、姿态和返回值按 Piper 工具文档解释。\n3. 按可用服务选择检测、分割或抓取候选工具。可以调用 vlm_query() 理解场景、物体关系和动作结果。工具不可用时根据实际错误处理，不假定尚未尝试的工具不可用。\n4. 程序保持简洁、清晰，避免不必要的循环。根据任务、观测、工具结果和已有经验决定具体动作、检查及恢复方式。\n5. 工具已经确认的执行状态，无需重复实现同一套检查。没有明确精度要求时，不自行增加精密计量门槛。观测不确定不等于任务失败，结合任务决定下一步。\n6. 处理工具报告的失败，遵守用户停止及设备故障处理要求。最终任务成功由配置的验收流程独立判断。历史策略的阈值是可重新评估的实现选择，不是硬件规则。\n7. 仅操作单个 Piper 的 left 接口，使用 top/wrist 相机；机器人坐标和语言接口以随附文档为准。只输出可执行 Python，不输出 Markdown 围栏或解释。"
+                }
+              },
+              "success_criteria": "",
+              "reset_instruction": "",
+              "cameras": [
+                "top",
+                "wrist"
+              ],
+              "required_tools": [],
+              "verifier": {
+                "kind": "manual"
+              },
+              "review_mode": "realtime",
+              "execution_vlm": "enabled",
+              "max_iterations": 3,
+              "termination_mode": "until_success",
+              "history_mode": "original"
+            }
+          }
+        ]
+      },
+      "active_task": {
+        "id": "default",
+        "name": "新任务",
+        "template": "custom",
+        "instruction": "",
+        "notes": "",
+        "created_at": "2026-11-19T10:34:40.948017+00:00",
+        "updated_at": "2026-11-19T10:34:40.948017+00:00",
+        "contract": {
+          "system_prompt": {
+            "profile": "task_focused",
+            "texts": {
+              "task_focused": "以完成用户指定的任务为主要目标。对于普通桌面操作，生成简洁、直接、能根据实际结果调整的 Python 程序。检查应帮助选择下一步动作，而不是证明每个中间步骤完美无误。\n\n1. 利用本轮已提供的机器人状态、任务条件及 top/wrist 图像理解场景。工具调用在生成的程序执行时发生；根据需要读取更新后的状态与观测。生成能完成一个连贯任务阶段的程序，已有信息足以决定下一步时继续执行，不把每个小动作都拆成一次主模型请求。\n2. 按任务实际需求选择精度。除非用户明确要求或工具文档规定，不要自行增加毫米级物体位移、像素级边缘匹配、严格姿态一致性等通过条件；不要假定视觉测量具有未经验证的精度。\n3. 读取运动工具返回的执行状态并处理明确失败。工具已经确认完成的运动，无需重复实现同一套到位检查。夹爪开口和力矩属于观测信息；闭合未达到零开口不能单独判定抓取失败。\n4. 在需要决定下一步动作、判断关键进展或处理异常时观察。不要默认在每个小动作前后反复调用全部相机、分割和视觉问答，也不要为了重复确认相同事实增加检查。工具返回的状态、几何信息或错误原因已经足以选择下一步时，在当前程序中处理；不要仅因一个动作结束就调用 wait_for_agent()。\n5. 区分“证据不足”和“已观察到失败”。视觉不确定、局部遮挡或单次测量不一致，不应自动变成异常退出。判断缺失信息是否影响下一步，再选择补充观察、调整视角或执行有助于确认状态的小幅动作；不要把存在危险的未知情况当作可以继续的依据。\n6. 单个候选 IK 无解时，应按工具契约处理返回的失败状态或可恢复异常，继续尝试其他候选；现有候选不可用时，根据当前观测和失败原因调整目标位置、姿态、接近方向或工具允许的姿态松弛参数，重新生成候选并再次尝试，不要只重复提交同一个无解目标，也不要因一次 IK 无解直接结束本轮。一次抓取未成功或局部观察失败时，同样根据原因调整动作或重新观察。同一实测状态、目标和约束没有变化时，不重复提交已经失败的请求。如果不同候选都卡在同一个前置动作，应先重新考虑这个前置动作，而不是反复执行相同的失败步骤。具体修正量和重试方式由你根据任务决定；没有可行的新方案时，报告已尝试的方案及原因。设备故障、用户停止及接口明确要求停止的情况，按接口要求处理。\n7. 复用现有运动与感知工具，不重复构建运动安全检查器，不为普通任务临时编写复杂的视觉计量算法。关节限位、指尖地板及停止机制由环境执行。\n8. 中间检查只需支持下一步决策。最终成功由任务配置的独立验收流程判断；不要增加用户未要求的成功条件，也不要把指令已发送或 TCP 已移动当作物体任务成功。\n9. 历史代码中的阈值和退出条件只是过去的实现选择，不是必须继承的规则。保留有效经验；重新评估反复导致退出、却没有证明真实失败的检查。历史经验不能覆盖本次任务要求和实际工具契约。\n10. 只有需要主模型理解新的图像、解决当前程序无法判断的状态，或重新制定后续方案时，才调用 wait_for_agent(message=...)。单独读取相机图片不会自动触发主模型判断。交接时简要说明已完成的动作、当前状态、已失败的方案以及需要判断的问题；后续代码从当前状态完成剩余任务，不重放已完成动作。不要为减少等待而跳过确实需要的新画面判断。\n11. 抓取目标物时，如果 Top 与 Wrist 相机给出的目标位置存在差异，优先采用 Wrist 相机的最新定位结果确定抓取位置和姿态，Top 用于全局定位与接近。Wrist 定位应基于当前机械臂姿态和对应标定转换到机器人坐标系；若目标不可见、深度无效或定位工具明确报错，则重新观察或使用 Top 定位，不直接沿用失效的 Wrist 结果。\n12. 由你决定具体动作、观察时机和恢复策略，不预设某个物体应下降多少或重试几次，不设置固定的主模型交接次数。只输出可执行 Python，不输出 Markdown 围栏或解释。",
+              "enpire_aligned": "你通过编写简短的 Python 程序完成操作者的任务，使用提供的机器人工具。\n\n1. 先检查本轮提供的机器人状态和相机图像，理解场景，再编写程序。需要新的信息时，在程序中调用 get_robot_state() 和相机工具；运动依赖场景时查看相关视角。图像中的方向不是机器人基座坐标方向。\n2. 使用文档列出的工具。运动工具是阻塞调用，返回后再进行下一步。freespace_move() 用于规划运动，nudge() 用于小幅修正；需要时利用 wrist 观测引导修正。位置、姿态和返回值按 Piper 工具文档解释。\n3. 按可用服务选择检测、分割或抓取候选工具。可以调用 vlm_query() 理解场景、物体关系和动作结果。工具不可用时根据实际错误处理，不假定尚未尝试的工具不可用。\n4. 程序保持简洁、清晰，避免不必要的循环。根据任务、观测、工具结果和已有经验决定具体动作、检查及恢复方式。\n5. 工具已经确认的执行状态，无需重复实现同一套检查。没有明确精度要求时，不自行增加精密计量门槛。观测不确定不等于任务失败，结合任务决定下一步。\n6. 处理工具报告的失败，遵守用户停止及设备故障处理要求。最终任务成功由配置的验收流程独立判断。历史策略的阈值是可重新评估的实现选择，不是硬件规则。\n7. 仅操作单个 Piper 的 left 接口，使用 top/wrist 相机；机器人坐标和语言接口以随附文档为准。只输出可执行 Python，不输出 Markdown 围栏或解释。"
+            }
+          },
+          "success_criteria": "",
+          "reset_instruction": "",
+          "cameras": [
+            "top",
+            "wrist"
+          ],
+          "required_tools": [],
+          "verifier": {
+            "kind": "manual"
+          },
+          "review_mode": "realtime",
+          "execution_vlm": "enabled",
+          "max_iterations": 3,
+          "termination_mode": "until_success",
+          "history_mode": "original"
+        }
+      },
+      "name": "ENPIRE",
+      "mode": "offline",
+      "station": {
+        "robot": "piper_standard",
+        "arms": [
+          "left"
+        ],
+        "arm_alias_note": "left is the sole Piper arm; no right arm is synthesized",
+        "joint_units": "rad",
+        "position_units": "m",
+        "quaternion_order": "xyzw",
+        "gripper": {
+          "closed": 0.0,
+          "open": 1.0,
+          "opening_m": 0.1
+        },
+        "T_link6_tcp": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0705
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "T_base_top": [
+          [
+            -0.016690666892685106,
+            0.7590448332796242,
+            -0.6508243716319979,
+            0.6877258206723329
+          ],
+          [
+            0.9998540543948011,
+            0.010297236134597265,
+            -0.013632198585203925,
+            0.1286834155948982
+          ],
+          [
+            -0.0036457576654952972,
+            -0.6509569171608025,
+            -0.759105921760296,
+            0.4356678644427555
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "T_link6_wrist": [
+          [
+            0.08962202261825794,
+            0.9252753839632537,
+            0.36855577175438325,
+            -0.07248549980585836
+          ],
+          [
+            -0.9959604865451887,
+            0.08120348309417602,
+            0.03832366858804481,
+            -0.003183275925020639
+          ],
+          [
+            0.005531934786765197,
+            -0.3705016304485439,
+            0.9288153419988742,
+            0.04141608012532448
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "fingertip_floor": {
+          "arm": "left",
+          "frame": "base_link",
+          "z_floor_m": -0.023779627491338995,
+          "tip_reference_frame": "link6",
+          "tip_center_link6_m": [
+            0.0,
+            0.0,
+            0.1425
+          ],
+          "surface_normal_base": [
+            0,
+            0,
+            1
+          ],
+          "additional_clearance_m": 0.0,
+          "numerical_tolerance_m": 0.001
+        },
+        "begin_pose": {
+          "joint_units": "rad",
+          "joint_positions": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_positions_deg": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "motion_ready": false,
+        "motion_blockers": [
+          "Hand-eye transform has no independent accuracy verification",
+          "TCP has no independent accuracy verification",
+          "RGB-D compatibility layer requires independent physical projection validation",
+          "Table, gripper and obstacle collision geometry must be commissioned",
+          "Piper collision-aware trajectory execution is not yet commissioned"
+        ]
+      },
+      "hardware": {
+        "enabled": false,
+        "provider": "offline",
+        "ownership": "not_acquired",
+        "reason": "实机执行器与标定、碰撞验证尚未完成；网页保持离线模式。",
+        "actions": {
+          "connect": false,
+          "observe": false,
+          "prepare": false,
+          "start": false,
+          "stop": false
+        }
+      },
+      "draft": {
+        "instruction": "",
+        "notes": ""
+      },
+      "execution_limits": {
+        "period_s": 0.02,
+        "max_duration_s": null,
+        "max_velocity_rad_s": 0.3,
+        "max_acceleration_rad_s2": 0.5,
+        "max_jerk_rad_s3": 5.0,
+        "max_step_rad": 0.00602,
+        "start_tolerance_rad": 0.0005,
+        "tracking_tolerance_rad": 0.017453292519943295,
+        "final_tolerance_rad": 0.01,
+        "final_stable_frames": 5,
+        "settle_s": 0.3,
+        "finish_timeout_s": 3.0,
+        "stop_timeout_s": 2.0,
+        "deadline_tolerance_s": 0.05,
+        "tracking_error_hold_s": 0.12,
+        "tracking_hard_tolerance_rad": 0.05,
+        "feedback_deadband_rad": [
+          0.005235987755982988,
+          0.005235987755982988,
+          0.005235987755982988,
+          0.005235987755982988,
+          0.005235987755982988,
+          0.005235987755982988
+        ]
+      },
+      "seed_deg": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seed_source": "operator_home_reference",
+      "initial_gripper_mm": 0,
+      "joint_limits_deg": [
+        [
+          -150.0,
+          0.0,
+          -170.0,
+          -100.0,
+          -75.0,
+          -119.99999999999999
+        ],
+        [
+          150.0,
+          180.0,
+          0.0,
+          100.0,
+          75.0,
+          119.99999999999999
+        ]
+      ],
+      "operator_validation": null,
+      "planning_model": {
+        "schema_version": 1,
+        "purpose": "offline_planning_preview",
+        "source_hashes": {
+          "piper/urdf/piper_description.urdf": "d9e97fec40ae47d12cf482417acec48706ce4a1398b31b91f328d5b3d75f6183",
+          "piper/urdf/piper_with_gripper_description.xacro": "374013965d83e80923196598c0bfbba2b0703b9f412ed9ec255c82b5c50e0f53",
+          "piper/meshes/dae/base_link.dae": "99cd5083e485e3eb739d967c57451f11e32e80b9f4f293815ba3b546d99bdc3c",
+          "piper/meshes/base_link.stl": "fd4a3d6d0266205fe3f725f048645be66592c23564db22e08b0807d5569b2c64",
+          "piper/meshes/dae/link1.dae": "ea11f3382f6b32ec6d2283db4320ba2065ee1d24358f9b236ce71cfd4cd352cd",
+          "piper/meshes/link1.stl": "9ee6e1d67c0241f42a0dbaf5c676d19230375ed078ee1943bb8c4c37ab303d14",
+          "piper/meshes/dae/link2.dae": "f6a723ff09c605a4bab19c1581b8879461967afe5626a3b7ca0a884e5f11a869",
+          "piper/meshes/link2.stl": "0d37675b699b643f2e15348de99aed535fac10dc5f09a79b8e4b0acfaf4e0378",
+          "piper/meshes/dae/link3.dae": "17cee6f92b741f21e29e4a3a3f600ba8093af3e1f61ae717747e03251a76982c",
+          "piper/meshes/link3.stl": "e8ae51f17c0c7f6d67b753922e2cc269f5e8372a65734f859231639a64fe8fad",
+          "piper/meshes/dae/link4.dae": "2a4d28b04341c22fdc38e9fc576c2386bf6f1e8ef0526d5b2cf179ea9ea650b3",
+          "piper/meshes/link4.stl": "efa33022976218f246f736a6133494b5d0e5486e8b50b52900c42f285ae85558",
+          "piper/meshes/dae/link5.dae": "fc7253ad4128731fded02700d5f35b94a30f3c219cd2b75b62b0abbd81bf7bff",
+          "piper/meshes/link5.stl": "a1c69d1c7f6f8c60e2c82331c0f444725200ed4053d3e5ec23aa82cb5db5b29f",
+          "piper/meshes/dae/link6.dae": "92f67e27b573969b4a1806ff3bc427bf9219c8ff78fec80d91ce3f32d69b1b9d",
+          "piper/meshes/link6.stl": "88374973bc3bd9e7389b5853cd6e555af9731c30b658b1ee6f85be34a126cb92",
+          "piper/meshes/dae/flange.dae": "421c3e20c6109df3c96c5ce18ff0b2609b6604135ff790e4bfc1d9a281b0701a",
+          "piper/meshes/flange.stl": "f9ce752f93a6598858a779e3d8755a09e466b588efcffc3a1c3953773753a22b",
+          "agx_gripper/meshes/dae/gripper_base.dae": "aaea10ec06709d6a3343dd3378553eee3df40b43ee276df10c5b68ac7f61bae2",
+          "agx_gripper/meshes/gripper_base.stl": "0b839dc0bcb7d94e3422c74f6396b54a0441ba4836448ab5586e7f372d1bdbf3",
+          "agx_gripper/meshes/dae/gripper_link1.dae": "b4aaf0e024d09eb0454e70e0c5092638edcf7da7c253d1effdeeaec46f76427b",
+          "agx_gripper/meshes/gripper_link1.stl": "475a7d8db056524d7659fadf5a2c307d62791047b6214d733dfc7846ed1c613d",
+          "agx_gripper/meshes/dae/gripper_link2.dae": "0da1350898b2787b76b84698253aeb1efd2ddb6360b2fa2ae03ecff389883af8",
+          "agx_gripper/meshes/gripper_link2.stl": "3f88d534a85e28a33ef7d2061adacbd1d25214aa9325f9e464aad0f9e4b74606"
+        },
+        "gripper_opening_m": 0.0,
+        "T_link6_tcp": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0705
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "collision_model_reviewed": false,
+        "world_geometry_verified": false,
+        "motion_ready": false,
+        "collision_method": "morphit",
+        "collision_cover": "cuRobo MorphIt spheres enclosing convex-hull volume",
+        "collision_semantics": {
+          "sha256": "98c4661280c05de2656f8aec54916f6a73da0b60a73f85446b966d5342818be8",
+          "pairs": [
+            {
+              "links": [
+                "base_link",
+                "link1"
+              ],
+              "reason": "Adjacent"
+            },
+            {
+              "links": [
+                "base_link",
+                "link2"
+              ],
+              "reason": "Never"
+            },
+            {
+              "links": [
+                "base_link",
+                "link3"
+              ],
+              "reason": "Never"
+            },
+            {
+              "links": [
+                "gripper_base",
+                "link3"
+              ],
+              "reason": "Never"
+            },
+            {
+              "links": [
+                "gripper_base",
+                "link4"
+              ],
+              "reason": "Never"
+            },
+            {
+              "links": [
+                "gripper_base",
+                "link5"
+              ],
+              "reason": "Never"
+            },
+            {
+              "links": [
+                "gripper_base",
+                "link6"
+              ],
+              "reason": "Adjacent"
+            },
+            {
+              "links": [
+                "gripper_base",
+                "gripper_link1"
+              ],
+              "reason": "Adjacent"
+            },
+            {
+              "links": [
+                "gripper_base",
+                "gripper_link2"
+              ],
+              "reason": "Adjacent"
+            },
+            {
+              "links": [
+                "link1",
+                "link2"
+              ],
+              "reason": "Adjacent"
+            },
+            {
+              "links": [
+                "link1",
+                "link3"
+              ],
+              "reason": "Never"
+            },
+            {
+              "links": [
+                "link2",
+                "link3"
+              ],
+              "reason": "Adjacent"
+            },
+            {
+              "links": [
+                "link2",
+                "link4"
+              ],
+              "reason": "Never"
+            },
+            {
+              "links": [
+                "link3",
+                "link4"
+              ],
+              "reason": "Adjacent"
+            },
+            {
+              "links": [
+                "link3",
+                "link5"
+              ],
+              "reason": "Never"
+            },
+            {
+              "links": [
+                "link3",
+                "link6"
+              ],
+              "reason": "Never"
+            },
+            {
+              "links": [
+                "link3",
+                "gripper_link1"
+              ],
+              "reason": "Never"
+            },
+            {
+              "links": [
+                "link3",
+                "gripper_link2"
+              ],
+              "reason": "Never"
+            },
+            {
+              "links": [
+                "link4",
+                "link5"
+              ],
+              "reason": "Adjacent"
+            },
+            {
+              "links": [
+                "link4",
+                "link6"
+              ],
+              "reason": "Never"
+            },
+            {
+              "links": [
+                "link4",
+                "gripper_link1"
+              ],
+              "reason": "Never"
+            },
+            {
+              "links": [
+                "link4",
+                "gripper_link2"
+              ],
+              "reason": "Never"
+            },
+            {
+              "links": [
+                "link5",
+                "link6"
+              ],
+              "reason": "Adjacent"
+            },
+            {
+              "links": [
+                "link5",
+                "gripper_link1"
+              ],
+              "reason": "Never"
+            },
+            {
+              "links": [
+                "link5",
+                "gripper_link2"
+              ],
+              "reason": "Never"
+            },
+            {
+              "links": [
+                "link6",
+                "gripper_link1"
+              ],
+              "reason": "Never"
+            },
+            {
+              "links": [
+                "link6",
+                "gripper_link2"
+              ],
+              "reason": "Never"
+            },
+            {
+              "links": [
+                "gripper_link1",
+                "gripper_link2"
+              ],
+              "reason": "Default"
+            }
+          ],
+          "aliases": {
+            "link7": "gripper_link1",
+            "link8": "gripper_link2"
+          }
+        },
+        "sphere_count": 267,
+        "generated": {
+          "piper.urdf": "046bff4fc5f6733f789e075d861ca9720010398fbc67ec0e967882bb916f6212",
+          "piper.yml": "e477a6a81a75bda8b41201f7218d91fb5fd0f95290cd7ddba4da70c59520a710"
+        },
+        "sphere_fitting": {
+          "base_link": [
+            {
+              "profile": {
+                "algorithm": "curobo-spheres-with-hull-enclosure-v1",
+                "iterations": 200,
+                "seed": 0,
+                "enclosure_cell_size_m": 0.003,
+                "density": 0.5,
+                "method": "morphit"
+              },
+              "upstream_fit": {
+                "fit_type": "morphit",
+                "used_convex_hull": false,
+                "auto_n_spheres": true,
+                "requested_n_spheres": null,
+                "resolved_n_spheres": 22,
+                "fallback_used": false
+              },
+              "coverage": {
+                "method": "convex-hull halfspace cells, complete cell-corner enclosure",
+                "cell_size_m": 0.003,
+                "cell_count": 23608,
+                "input_sphere_count": 5,
+                "sphere_count": 5,
+                "max_radius_increase_m": 0.01092574345640715,
+                "convex_hull_volume_covered": true
+              }
+            }
+          ],
+          "link1": [
+            {
+              "profile": {
+                "algorithm": "curobo-spheres-with-hull-enclosure-v1",
+                "iterations": 200,
+                "seed": 0,
+                "enclosure_cell_size_m": 0.003,
+                "density": 0.5,
+                "method": "morphit"
+              },
+              "upstream_fit": {
+                "fit_type": "morphit",
+                "used_convex_hull": false,
+                "auto_n_spheres": true,
+                "requested_n_spheres": null,
+                "resolved_n_spheres": 13,
+                "fallback_used": false
+              },
+              "coverage": {
+                "method": "convex-hull halfspace cells, complete cell-corner enclosure",
+                "cell_size_m": 0.003,
+                "cell_count": 12382,
+                "input_sphere_count": 2,
+                "sphere_count": 2,
+                "max_radius_increase_m": 0.0083292572637748,
+                "convex_hull_volume_covered": true
+              }
+            }
+          ],
+          "link2": [
+            {
+              "profile": {
+                "algorithm": "curobo-spheres-with-hull-enclosure-v1",
+                "iterations": 200,
+                "seed": 0,
+                "enclosure_cell_size_m": 0.003,
+                "density": 0.5,
+                "method": "morphit"
+              },
+              "upstream_fit": {
+                "fit_type": "morphit",
+                "used_convex_hull": false,
+                "auto_n_spheres": true,
+                "requested_n_spheres": null,
+                "resolved_n_spheres": 50,
+                "fallback_used": false
+              },
+              "coverage": {
+                "method": "convex-hull halfspace cells, complete cell-corner enclosure",
+                "cell_size_m": 0.003,
+                "cell_count": 97577,
+                "input_sphere_count": 44,
+                "sphere_count": 40,
+                "max_radius_increase_m": 0.017011477177599522,
+                "convex_hull_volume_covered": true
+              }
+            }
+          ],
+          "link3": [
+            {
+              "profile": {
+                "algorithm": "curobo-spheres-with-hull-enclosure-v1",
+                "iterations": 200,
+                "seed": 0,
+                "enclosure_cell_size_m": 0.003,
+                "density": 0.5,
+                "method": "morphit"
+              },
+              "upstream_fit": {
+                "fit_type": "morphit",
+                "used_convex_hull": false,
+                "auto_n_spheres": true,
+                "requested_n_spheres": null,
+                "resolved_n_spheres": 50,
+                "fallback_used": false
+              },
+              "coverage": {
+                "method": "convex-hull halfspace cells, complete cell-corner enclosure",
+                "cell_size_m": 0.003,
+                "cell_count": 41135,
+                "input_sphere_count": 14,
+                "sphere_count": 12,
+                "max_radius_increase_m": 0.011253399909387389,
+                "convex_hull_volume_covered": true
+              }
+            }
+          ],
+          "link4": [
+            {
+              "profile": {
+                "algorithm": "curobo-spheres-with-hull-enclosure-v1",
+                "iterations": 200,
+                "seed": 0,
+                "enclosure_cell_size_m": 0.003,
+                "density": 0.5,
+                "method": "morphit"
+              },
+              "upstream_fit": {
+                "fit_type": "morphit",
+                "used_convex_hull": false,
+                "auto_n_spheres": true,
+                "requested_n_spheres": null,
+                "resolved_n_spheres": 8,
+                "fallback_used": false
+              },
+              "coverage": {
+                "method": "convex-hull halfspace cells, complete cell-corner enclosure",
+                "cell_size_m": 0.003,
+                "cell_count": 8272,
+                "input_sphere_count": 8,
+                "sphere_count": 8,
+                "max_radius_increase_m": 0.00859154384593111,
+                "convex_hull_volume_covered": true
+              }
+            }
+          ],
+          "link5": [
+            {
+              "profile": {
+                "algorithm": "curobo-spheres-with-hull-enclosure-v1",
+                "iterations": 200,
+                "seed": 0,
+                "enclosure_cell_size_m": 0.003,
+                "density": 0.5,
+                "method": "morphit"
+              },
+              "upstream_fit": {
+                "fit_type": "morphit",
+                "used_convex_hull": false,
+                "auto_n_spheres": true,
+                "requested_n_spheres": null,
+                "resolved_n_spheres": 13,
+                "fallback_used": false
+              },
+              "coverage": {
+                "method": "convex-hull halfspace cells, complete cell-corner enclosure",
+                "cell_size_m": 0.003,
+                "cell_count": 11141,
+                "input_sphere_count": 5,
+                "sphere_count": 5,
+                "max_radius_increase_m": 0.00812363684832242,
+                "convex_hull_volume_covered": true
+              }
+            }
+          ],
+          "link6": [
+            {
+              "profile": {
+                "algorithm": "curobo-spheres-with-hull-enclosure-v1",
+                "iterations": 200,
+                "seed": 0,
+                "enclosure_cell_size_m": 0.003,
+                "density": 0.5,
+                "method": "morphit"
+              },
+              "upstream_fit": {
+                "fit_type": "morphit",
+                "used_convex_hull": false,
+                "auto_n_spheres": true,
+                "requested_n_spheres": null,
+                "resolved_n_spheres": 3,
+                "fallback_used": true
+              },
+              "coverage": {
+                "method": "convex-hull halfspace cells, complete cell-corner enclosure",
+                "cell_size_m": 0.003,
+                "cell_count": 264,
+                "input_sphere_count": 3,
+                "sphere_count": 3,
+                "max_radius_increase_m": 0.019439342345059812,
+                "convex_hull_volume_covered": true
+              }
+            }
+          ],
+          "flange_link": [
+            {
+              "profile": {
+                "algorithm": "curobo-spheres-with-hull-enclosure-v1",
+                "iterations": 200,
+                "seed": 0,
+                "enclosure_cell_size_m": 0.003,
+                "density": 0.5,
+                "method": "morphit"
+              },
+              "upstream_fit": {
+                "fit_type": "morphit",
+                "used_convex_hull": false,
+                "auto_n_spheres": true,
+                "requested_n_spheres": null,
+                "resolved_n_spheres": 3,
+                "fallback_used": true
+              },
+              "coverage": {
+                "method": "convex-hull halfspace cells, complete cell-corner enclosure",
+                "cell_size_m": 0.003,
+                "cell_count": 1252,
+                "input_sphere_count": 3,
+                "sphere_count": 3,
+                "max_radius_increase_m": 0.03385148233668752,
+                "convex_hull_volume_covered": true
+              }
+            }
+          ],
+          "gripper_base": [
+            {
+              "profile": {
+                "algorithm": "curobo-spheres-with-hull-enclosure-v1",
+                "iterations": 200,
+                "seed": 0,
+                "enclosure_cell_size_m": 0.002,
+                "density": 4.0,
+                "method": "voxel"
+              },
+              "upstream_fit": {
+                "fit_type": "voxel",
+                "used_convex_hull": false,
+                "auto_n_spheres": true,
+                "requested_n_spheres": null,
+                "resolved_n_spheres": 213,
+                "fallback_used": false
+              },
+              "coverage": {
+                "method": "convex-hull halfspace cells, complete cell-corner enclosure",
+                "cell_size_m": 0.002,
+                "cell_count": 50740,
+                "input_sphere_count": 132,
+                "sphere_count": 87,
+                "max_radius_increase_m": 0.00994379316799594,
+                "convex_hull_volume_covered": true
+              }
+            }
+          ],
+          "gripper_link1": [
+            {
+              "profile": {
+                "algorithm": "curobo-spheres-with-hull-enclosure-v1",
+                "iterations": 200,
+                "seed": 0,
+                "enclosure_cell_size_m": 0.001,
+                "density": 8.0,
+                "method": "voxel"
+              },
+              "upstream_fit": {
+                "fit_type": "voxel",
+                "used_convex_hull": false,
+                "auto_n_spheres": true,
+                "requested_n_spheres": null,
+                "resolved_n_spheres": 60,
+                "fallback_used": false
+              },
+              "coverage": {
+                "method": "convex-hull halfspace cells, complete cell-corner enclosure",
+                "cell_size_m": 0.001,
+                "cell_count": 60440,
+                "input_sphere_count": 60,
+                "sphere_count": 51,
+                "max_radius_increase_m": 0.008916533080303124,
+                "convex_hull_volume_covered": true
+              }
+            }
+          ],
+          "gripper_link2": [
+            {
+              "profile": {
+                "algorithm": "curobo-spheres-with-hull-enclosure-v1",
+                "iterations": 200,
+                "seed": 0,
+                "enclosure_cell_size_m": 0.001,
+                "density": 8.0,
+                "method": "voxel"
+              },
+              "upstream_fit": {
+                "fit_type": "voxel",
+                "used_convex_hull": false,
+                "auto_n_spheres": true,
+                "requested_n_spheres": null,
+                "resolved_n_spheres": 60,
+                "fallback_used": false
+              },
+              "coverage": {
+                "method": "convex-hull halfspace cells, complete cell-corner enclosure",
+                "cell_size_m": 0.001,
+                "cell_count": 60440,
+                "input_sphere_count": 60,
+                "sphere_count": 51,
+                "max_radius_increase_m": 0.008916533080303124,
+                "convex_hull_volume_covered": true
+              }
+            }
+          ]
+        }
+      },
+      "firmware": null,
+      "firmware_source": "historical_report",
+      "captures": [],
+      "evidence": {
+        "fk_replay": null,
+        "model": {
+          "schema_version": 1,
+          "purpose": "offline_planning_preview",
+          "source_hashes": {
+            "piper/urdf/piper_description.urdf": "d9e97fec40ae47d12cf482417acec48706ce4a1398b31b91f328d5b3d75f6183",
+            "piper/urdf/piper_with_gripper_description.xacro": "374013965d83e80923196598c0bfbba2b0703b9f412ed9ec255c82b5c50e0f53",
+            "piper/meshes/dae/base_link.dae": "99cd5083e485e3eb739d967c57451f11e32e80b9f4f293815ba3b546d99bdc3c",
+            "piper/meshes/base_link.stl": "fd4a3d6d0266205fe3f725f048645be66592c23564db22e08b0807d5569b2c64",
+            "piper/meshes/dae/link1.dae": "ea11f3382f6b32ec6d2283db4320ba2065ee1d24358f9b236ce71cfd4cd352cd",
+            "piper/meshes/link1.stl": "9ee6e1d67c0241f42a0dbaf5c676d19230375ed078ee1943bb8c4c37ab303d14",
+            "piper/meshes/dae/link2.dae": "f6a723ff09c605a4bab19c1581b8879461967afe5626a3b7ca0a884e5f11a869",
+            "piper/meshes/link2.stl": "0d37675b699b643f2e15348de99aed535fac10dc5f09a79b8e4b0acfaf4e0378",
+            "piper/meshes/dae/link3.dae": "17cee6f92b741f21e29e4a3a3f600ba8093af3e1f61ae717747e03251a76982c",
+            "piper/meshes/link3.stl": "e8ae51f17c0c7f6d67b753922e2cc269f5e8372a65734f859231639a64fe8fad",
+            "piper/meshes/dae/link4.dae": "2a4d28b04341c22fdc38e9fc576c2386bf6f1e8ef0526d5b2cf179ea9ea650b3",
+            "piper/meshes/link4.stl": "efa33022976218f246f736a6133494b5d0e5486e8b50b52900c42f285ae85558",
+            "piper/meshes/dae/link5.dae": "fc7253ad4128731fded02700d5f35b94a30f3c219cd2b75b62b0abbd81bf7bff",
+            "piper/meshes/link5.stl": "a1c69d1c7f6f8c60e2c82331c0f444725200ed4053d3e5ec23aa82cb5db5b29f",
+            "piper/meshes/dae/link6.dae": "92f67e27b573969b4a1806ff3bc427bf9219c8ff78fec80d91ce3f32d69b1b9d",
+            "piper/meshes/link6.stl": "88374973bc3bd9e7389b5853cd6e555af9731c30b658b1ee6f85be34a126cb92",
+            "piper/meshes/dae/flange.dae": "421c3e20c6109df3c96c5ce18ff0b2609b6604135ff790e4bfc1d9a281b0701a",
+            "piper/meshes/flange.stl": "f9ce752f93a6598858a779e3d8755a09e466b588efcffc3a1c3953773753a22b",
+            "agx_gripper/meshes/dae/gripper_base.dae": "aaea10ec06709d6a3343dd3378553eee3df40b43ee276df10c5b68ac7f61bae2",
+            "agx_gripper/meshes/gripper_base.stl": "0b839dc0bcb7d94e3422c74f6396b54a0441ba4836448ab5586e7f372d1bdbf3",
+            "agx_gripper/meshes/dae/gripper_link1.dae": "b4aaf0e024d09eb0454e70e0c5092638edcf7da7c253d1effdeeaec46f76427b",
+            "agx_gripper/meshes/gripper_link1.stl": "475a7d8db056524d7659fadf5a2c307d62791047b6214d733dfc7846ed1c613d",
+            "agx_gripper/meshes/dae/gripper_link2.dae": "0da1350898b2787b76b84698253aeb1efd2ddb6360b2fa2ae03ecff389883af8",
+            "agx_gripper/meshes/gripper_link2.stl": "3f88d534a85e28a33ef7d2061adacbd1d25214aa9325f9e464aad0f9e4b74606"
+          },
+          "gripper_opening_m": 0.1,
+          "T_link6_tcp": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0705
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "collision_model_reviewed": false,
+          "world_geometry_verified": false,
+          "motion_ready": false,
+          "collision_method": "box_cells",
+          "collision_cover": "mesh bounding-box cells enclosed by spheres",
+          "collision_semantics": null,
+          "sphere_count": 223,
+          "generated": {
+            "piper.urdf": "d7cb0f650069aa3b0a53df02842c7aa1478a180b186e901c6391403885f94627",
+            "piper.yml": "6882d7c9b57088bbdb6707c1af56bfb7794b6eb467ca52213544de4c76475f9d"
+          },
+          "cell_size_m": 0.04,
+          "link_cell_sizes_m": {}
+        }
+      },
+      "now": "2026-11-19T13:45:47.410701+00:00"
+    }
+  },
+  "/api/tasks": {
+    "status": 200,
+    "data": {
+      "schema_version": 1,
+      "revision": 0,
+      "active_task_id": "default",
+      "tasks": [
+        {
+          "id": "default",
+          "name": "新任务",
+          "template": "custom",
+          "instruction": "",
+          "notes": "",
+          "created_at": "2026-11-19T10:34:40.948017+00:00",
+          "updated_at": "2026-11-19T10:34:40.948017+00:00",
+          "contract": {
+            "system_prompt": {
+              "profile": "task_focused",
+              "texts": {
+                "task_focused": "以完成用户指定的任务为主要目标。对于普通桌面操作，生成简洁、直接、能根据实际结果调整的 Python 程序。检查应帮助选择下一步动作，而不是证明每个中间步骤完美无误。\n\n1. 利用本轮已提供的机器人状态、任务条件及 top/wrist 图像理解场景。工具调用在生成的程序执行时发生；根据需要读取更新后的状态与观测。生成能完成一个连贯任务阶段的程序，已有信息足以决定下一步时继续执行，不把每个小动作都拆成一次主模型请求。\n2. 按任务实际需求选择精度。除非用户明确要求或工具文档规定，不要自行增加毫米级物体位移、像素级边缘匹配、严格姿态一致性等通过条件；不要假定视觉测量具有未经验证的精度。\n3. 读取运动工具返回的执行状态并处理明确失败。工具已经确认完成的运动，无需重复实现同一套到位检查。夹爪开口和力矩属于观测信息；闭合未达到零开口不能单独判定抓取失败。\n4. 在需要决定下一步动作、判断关键进展或处理异常时观察。不要默认在每个小动作前后反复调用全部相机、分割和视觉问答，也不要为了重复确认相同事实增加检查。工具返回的状态、几何信息或错误原因已经足以选择下一步时，在当前程序中处理；不要仅因一个动作结束就调用 wait_for_agent()。\n5. 区分“证据不足”和“已观察到失败”。视觉不确定、局部遮挡或单次测量不一致，不应自动变成异常退出。判断缺失信息是否影响下一步，再选择补充观察、调整视角或执行有助于确认状态的小幅动作；不要把存在危险的未知情况当作可以继续的依据。\n6. 单个候选 IK 无解时，应按工具契约处理返回的失败状态或可恢复异常，继续尝试其他候选；现有候选不可用时，根据当前观测和失败原因调整目标位置、姿态、接近方向或工具允许的姿态松弛参数，重新生成候选并再次尝试，不要只重复提交同一个无解目标，也不要因一次 IK 无解直接结束本轮。一次抓取未成功或局部观察失败时，同样根据原因调整动作或重新观察。同一实测状态、目标和约束没有变化时，不重复提交已经失败的请求。如果不同候选都卡在同一个前置动作，应先重新考虑这个前置动作，而不是反复执行相同的失败步骤。具体修正量和重试方式由你根据任务决定；没有可行的新方案时，报告已尝试的方案及原因。设备故障、用户停止及接口明确要求停止的情况，按接口要求处理。\n7. 复用现有运动与感知工具，不重复构建运动安全检查器，不为普通任务临时编写复杂的视觉计量算法。关节限位、指尖地板及停止机制由环境执行。\n8. 中间检查只需支持下一步决策。最终成功由任务配置的独立验收流程判断；不要增加用户未要求的成功条件，也不要把指令已发送或 TCP 已移动当作物体任务成功。\n9. 历史代码中的阈值和退出条件只是过去的实现选择，不是必须继承的规则。保留有效经验；重新评估反复导致退出、却没有证明真实失败的检查。历史经验不能覆盖本次任务要求和实际工具契约。\n10. 只有需要主模型理解新的图像、解决当前程序无法判断的状态，或重新制定后续方案时，才调用 wait_for_agent(message=...)。单独读取相机图片不会自动触发主模型判断。交接时简要说明已完成的动作、当前状态、已失败的方案以及需要判断的问题；后续代码从当前状态完成剩余任务，不重放已完成动作。不要为减少等待而跳过确实需要的新画面判断。\n11. 抓取目标物时，如果 Top 与 Wrist 相机给出的目标位置存在差异，优先采用 Wrist 相机的最新定位结果确定抓取位置和姿态，Top 用于全局定位与接近。Wrist 定位应基于当前机械臂姿态和对应标定转换到机器人坐标系；若目标不可见、深度无效或定位工具明确报错，则重新观察或使用 Top 定位，不直接沿用失效的 Wrist 结果。\n12. 由你决定具体动作、观察时机和恢复策略，不预设某个物体应下降多少或重试几次，不设置固定的主模型交接次数。只输出可执行 Python，不输出 Markdown 围栏或解释。",
+                "enpire_aligned": "你通过编写简短的 Python 程序完成操作者的任务，使用提供的机器人工具。\n\n1. 先检查本轮提供的机器人状态和相机图像，理解场景，再编写程序。需要新的信息时，在程序中调用 get_robot_state() 和相机工具；运动依赖场景时查看相关视角。图像中的方向不是机器人基座坐标方向。\n2. 使用文档列出的工具。运动工具是阻塞调用，返回后再进行下一步。freespace_move() 用于规划运动，nudge() 用于小幅修正；需要时利用 wrist 观测引导修正。位置、姿态和返回值按 Piper 工具文档解释。\n3. 按可用服务选择检测、分割或抓取候选工具。可以调用 vlm_query() 理解场景、物体关系和动作结果。工具不可用时根据实际错误处理，不假定尚未尝试的工具不可用。\n4. 程序保持简洁、清晰，避免不必要的循环。根据任务、观测、工具结果和已有经验决定具体动作、检查及恢复方式。\n5. 工具已经确认的执行状态，无需重复实现同一套检查。没有明确精度要求时，不自行增加精密计量门槛。观测不确定不等于任务失败，结合任务决定下一步。\n6. 处理工具报告的失败，遵守用户停止及设备故障处理要求。最终任务成功由配置的验收流程独立判断。历史策略的阈值是可重新评估的实现选择，不是硬件规则。\n7. 仅操作单个 Piper 的 left 接口，使用 top/wrist 相机；机器人坐标和语言接口以随附文档为准。只输出可执行 Python，不输出 Markdown 围栏或解释。"
+              }
+            },
+            "success_criteria": "",
+            "reset_instruction": "",
+            "cameras": [
+              "top",
+              "wrist"
+            ],
+            "required_tools": [],
+            "verifier": {
+              "kind": "manual"
+            },
+            "review_mode": "realtime",
+            "execution_vlm": "enabled",
+            "max_iterations": 3,
+            "termination_mode": "until_success",
+            "history_mode": "original"
+          }
+        }
+      ]
+    }
+  },
+  "/api/services": {
+    "status": 200,
+    "data": {
+      "services": [
+        {
+          "name": "sam3",
+          "kind": "http",
+          "endpoint": "http://127.0.0.1:6767/health",
+          "status": "healthy",
+          "http_status": 200,
+          "detail": "{\"status\":\"ok\",\"native_provenance\":{\"implementation\":\"meta_native_sam3\",\"checkpoint_sha256\":\"9999e2341ceef5e136daa386eec",
+          "latency_ms": 3.7648677825927734,
+          "tools": [
+            "segment_object",
+            "segment_all_objects",
+            "sample_grasp_pose_2d",
+            "sample_grasp_pose_3d_bb",
+            "sample_grasp_pose_anygrasp"
+          ],
+          "required": false
+        },
+        {
+          "name": "anygrasp",
+          "kind": "http",
+          "endpoint": "http://localhost:8122/health",
+          "status": "unreachable",
+          "error": "<urlopen error [Errno 111] Connection refused>",
+          "latency_ms": 2.445697784423828,
+          "tools": [
+            "sample_grasp_pose_anygrasp"
+          ],
+          "required": false
+        },
+        {
+          "name": "bundlesdf",
+          "kind": "http",
+          "endpoint": "http://localhost:8119/health",
+          "status": "unreachable",
+          "error": "<urlopen error [Errno 111] Connection refused>",
+          "latency_ms": 1.4643669128417969,
+          "tools": [
+            "detect_object",
+            "detect_objects_oneshot",
+            "end_detection",
+            "list_detections"
+          ],
+          "required": false
+        },
+        {
+          "name": "vlm",
+          "kind": "http",
+          "endpoint": "http://127.0.0.1:8402/v1/models",
+          "backend": "qwen",
+          "expected_model": "Qwen3-VL-8B-Instruct-FP8",
+          "status": "healthy",
+          "http_status": 200,
+          "detail": "{\"object\":\"list\",\"data\":[{\"id\":\"Qwen3-VL-8B-Instruct-FP8\",\"object\":\"model\",\"created\":1795095947,\"owned_by\":\"vllm\",\"root\"",
+          "latency_ms": 2.6159286499023438,
+          "tools": [
+            "vlm_query"
+          ],
+          "required": false
+        }
+      ],
+      "vlm": {
+        "backend": "qwen",
+        "model": "Qwen3-VL-8B-Instruct-FP8",
+        "api_url": "http://127.0.0.1:8402/v1"
+      },
+      "hardware_accessed": false,
+      "motion_commands_sent": 0
+    }
+  },
+  "/api/robot-model": {
+    "status": 200,
+    "data": {
+      "links": [
+        {
+          "name": "world",
+          "visuals": []
+        },
+        {
+          "name": "base_link",
+          "visuals": [
+            {
+              "url": "/api/robot-model/meshes/99cd5083e485e3eb739d967c57451f11e32e80b9f4f293815ba3b546d99bdc3c",
+              "origin": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "link1",
+          "visuals": [
+            {
+              "url": "/api/robot-model/meshes/ea11f3382f6b32ec6d2283db4320ba2065ee1d24358f9b236ce71cfd4cd352cd",
+              "origin": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "link2",
+          "visuals": [
+            {
+              "url": "/api/robot-model/meshes/f6a723ff09c605a4bab19c1581b8879461967afe5626a3b7ca0a884e5f11a869",
+              "origin": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "link3",
+          "visuals": [
+            {
+              "url": "/api/robot-model/meshes/17cee6f92b741f21e29e4a3a3f600ba8093af3e1f61ae717747e03251a76982c",
+              "origin": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "link4",
+          "visuals": [
+            {
+              "url": "/api/robot-model/meshes/2a4d28b04341c22fdc38e9fc576c2386bf6f1e8ef0526d5b2cf179ea9ea650b3",
+              "origin": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "link5",
+          "visuals": [
+            {
+              "url": "/api/robot-model/meshes/fc7253ad4128731fded02700d5f35b94a30f3c219cd2b75b62b0abbd81bf7bff",
+              "origin": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "link6",
+          "visuals": [
+            {
+              "url": "/api/robot-model/meshes/92f67e27b573969b4a1806ff3bc427bf9219c8ff78fec80d91ce3f32d69b1b9d",
+              "origin": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "flange_link",
+          "visuals": [
+            {
+              "url": "/api/robot-model/meshes/421c3e20c6109df3c96c5ce18ff0b2609b6604135ff790e4bfc1d9a281b0701a",
+              "origin": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "gripper_base",
+          "visuals": [
+            {
+              "url": "/api/robot-model/meshes/aaea10ec06709d6a3343dd3378553eee3df40b43ee276df10c5b68ac7f61bae2",
+              "origin": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "gripper_link",
+          "visuals": []
+        },
+        {
+          "name": "gripper_link1",
+          "visuals": [
+            {
+              "url": "/api/robot-model/meshes/b4aaf0e024d09eb0454e70e0c5092638edcf7da7c253d1effdeeaec46f76427b",
+              "origin": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "gripper_link2",
+          "visuals": [
+            {
+              "url": "/api/robot-model/meshes/0da1350898b2787b76b84698253aeb1efd2ddb6360b2fa2ae03ecff389883af8",
+              "origin": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "piper_tcp",
+          "visuals": []
+        }
+      ],
+      "joints": [
+        {
+          "name": "world_to_base_link",
+          "parent": "world",
+          "child": "base_link",
+          "type": "fixed",
+          "origin": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "joint1",
+          "parent": "base_link",
+          "child": "link1",
+          "type": "revolute",
+          "origin": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.123
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "joint2",
+          "parent": "link1",
+          "child": "link2",
+          "type": "revolute",
+          "origin": [
+            [
+              -0.9907951559219147,
+              0.13536971227592356,
+              -4.9962575743300874e-08,
+              0.0
+            ],
+            [
+              -5.309650746854189e-08,
+              -1.954046156653344e-08,
+              0.9999999999999984,
+              0.0
+            ],
+            [
+              0.13536971227592237,
+              0.9907951559219157,
+              2.6548253611105577e-08,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "joint3",
+          "parent": "link2",
+          "child": "link3",
+          "type": "revolute",
+          "origin": [
+            [
+              -0.221208087719291,
+              0.9752266310594551,
+              0.0,
+              0.28503
+            ],
+            [
+              -0.9752266310594551,
+              -0.221208087719291,
+              -0.0,
+              0.0
+            ],
+            [
+              -0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "joint4",
+          "parent": "link3",
+          "child": "link4",
+          "type": "revolute",
+          "origin": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              -0.02198
+            ],
+            [
+              0.0,
+              2.6794896468285145e-08,
+              -0.9999999999999997,
+              -0.25075
+            ],
+            [
+              0.0,
+              0.9999999999999997,
+              2.6794896468285145e-08,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "joint5",
+          "parent": "link4",
+          "child": "link5",
+          "type": "revolute",
+          "origin": [
+            [
+              1.0,
+              -0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              2.6794896468285145e-08,
+              0.9999999999999997,
+              0.0
+            ],
+            [
+              -0.0,
+              -0.9999999999999997,
+              2.6794896468285145e-08,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "joint6",
+          "parent": "link5",
+          "child": "link6",
+          "type": "revolute",
+          "origin": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              8.8259e-05
+            ],
+            [
+              0.0,
+              2.6794896468285145e-08,
+              -0.9999999999999997,
+              -0.091
+            ],
+            [
+              0.0,
+              0.9999999999999997,
+              2.6794896468285145e-08,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "flange_joint",
+          "parent": "link6",
+          "child": "flange_link",
+          "type": "fixed",
+          "origin": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "gripper_base_joint",
+          "parent": "flange_link",
+          "child": "gripper_base",
+          "type": "fixed",
+          "origin": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0045
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "gripper",
+          "parent": "gripper_base",
+          "child": "gripper_link",
+          "type": "prismatic",
+          "origin": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "multiplier": 1.0,
+          "offset": 0.0
+        },
+        {
+          "name": "gripper_joint1",
+          "parent": "gripper_base",
+          "child": "gripper_link1",
+          "type": "prismatic",
+          "origin": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              2.6794896468285145e-08,
+              -0.9999999999999997,
+              0.0
+            ],
+            [
+              0.0,
+              0.9999999999999997,
+              2.6794896468285145e-08,
+              0.138
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "multiplier": 0.5,
+          "offset": 0.0
+        },
+        {
+          "name": "gripper_joint2",
+          "parent": "gripper_base",
+          "child": "gripper_link2",
+          "type": "prismatic",
+          "origin": [
+            [
+              -0.9999999999999988,
+              1.4359329578661548e-15,
+              -5.3589793170057226e-08,
+              0.0
+            ],
+            [
+              -5.358979317005725e-08,
+              -2.6794896442368803e-08,
+              0.9999999999999983,
+              0.0
+            ],
+            [
+              -3.308722450212111e-24,
+              0.9999999999999997,
+              2.6794896494201488e-08,
+              0.138
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "axis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "multiplier": -0.5,
+          "offset": 0.0
+        },
+        {
+          "name": "piper_tcp_joint",
+          "parent": "link6",
+          "child": "piper_tcp",
+          "type": "fixed",
+          "origin": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0705
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ],
+      "units": "m",
+      "source": "official_piper_visual_meshes",
+      "executable": false,
+      "hardware_accessed": false
+    }
+  },
+  "/api/agent/config": {
+    "status": 200,
+    "data": {
+      "config": {
+        "backend": "bridge:openai_codex",
+        "model": "gpt-6-astra",
+        "base_url": "",
+        "api_key_env": "",
+        "revision": 18,
+        "reasoning": "high"
+      },
+      "providers": {
+        "bridge:claude_code": {
+          "label": "Claude Code CLI",
+          "model": "claude-opus-4-6",
+          "base_url": "",
+          "api_key_env": "",
+          "cli": "claude",
+          "editable_url": false
+        },
+        "bridge:openai_codex": {
+          "label": "OpenAI Codex CLI",
+          "model": "gpt-5.4",
+          "base_url": "",
+          "api_key_env": "",
+          "cli": "codex",
+          "editable_url": false,
+          "reasoning_options": [
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ]
+        },
+        "cloud": {
+          "label": "Anthropic API",
+          "model": "claude-sonnet-4-20250514",
+          "base_url": "https://api.anthropic.com",
+          "api_key_env": "ANTHROPIC_API_KEY",
+          "cli": "",
+          "editable_url": false
+        },
+        "gemini": {
+          "label": "Gemini API",
+          "model": "gemini-2.5-pro",
+          "base_url": "https://generativelanguage.googleapis.com",
+          "api_key_env": "GEMINI_API_KEY",
+          "cli": "",
+          "editable_url": false
+        },
+        "deepseek": {
+          "label": "DeepSeek · Chat Completions",
+          "model": "deepseek-flash",
+          "base_url": "https://api.deepseek.com",
+          "api_key_env": "DEEPSEEK_API_KEY",
+          "cli": "",
+          "editable_url": true,
+          "text_only_models": [
+            "deepseek-v4-pro"
+          ],
+          "reasoning_options": [
+            "low",
+            "high",
+            "max"
+          ],
+          "temperature": 0.0,
+          "timeout_s": 180.0,
+          "max_tokens": 32768
+        },
+        "nvidia": {
+          "label": "NVIDIA Gateway",
+          "model": "aws/anthropic/bedrock-claude-opus-4-6",
+          "base_url": "https://inference-api.nvidia.com/v1/",
+          "api_key_env": "NVIDIA_API_KEY",
+          "cli": "",
+          "editable_url": true
+        },
+        "openai_compatible": {
+          "label": "OpenAI 兼容 · Chat Completions",
+          "model": "",
+          "base_url": "http://127.0.0.1:8000/v1",
+          "api_key_env": "OPENAI_API_KEY",
+          "cli": "",
+          "editable_url": true
+        }
+      },
+      "checks": {
+        "local_prerequisite_present": true,
+        "sdk_module": null,
+        "sdk_present": true,
+        "credential_env_set": null,
+        "credential_source": null,
+        "cli_found": true,
+        "network_checked": false,
+        "model_verified": false,
+        "message": "已找到 CLI；登录状态与模型权限未验证"
+      },
+      "runtime": {
+        "running": false,
+        "active_model": null,
+        "status": "CaP 接口已接通；等待工作台预检与启动"
+      },
+      "profile_path": "/home/ubuntu/ENPIRE-transfer/ENPIRE_NEW/outputs/piper-console/agent-config.json",
+      "saved": true,
+      "scope": "CaP 代码生成与文本反思；抓放成功由环境 RGB-D 验收器判定",
+      "applies": "保存后供下一次 CaP 启动通过 llm.profile_path 读取，不启动任务"
+    }
+  },
+  "/api/prompt-profiles": {
+    "status": 200,
+    "data": {
+      "default": "task_focused",
+      "source": "NVlabs/ENPIRE@99ee90acf65b5b18957c8382ad580db999528be3",
+      "profiles": {
+        "task_focused": {
+          "label": "任务优先 · 按需检查",
+          "text": "以完成用户指定的任务为主要目标。对于普通桌面操作，生成简洁、直接、能根据实际结果调整的 Python 程序。检查应帮助选择下一步动作，而不是证明每个中间步骤完美无误。\n\n1. 利用本轮已提供的机器人状态、任务条件及 top/wrist 图像理解场景。工具调用在生成的程序执行时发生；根据需要读取更新后的状态与观测。生成能完成一个连贯任务阶段的程序，已有信息足以决定下一步时继续执行，不把每个小动作都拆成一次主模型请求。\n2. 按任务实际需求选择精度。除非用户明确要求或工具文档规定，不要自行增加毫米级物体位移、像素级边缘匹配、严格姿态一致性等通过条件；不要假定视觉测量具有未经验证的精度。\n3. 读取运动工具返回的执行状态并处理明确失败。工具已经确认完成的运动，无需重复实现同一套到位检查。夹爪开口和力矩属于观测信息；闭合未达到零开口不能单独判定抓取失败。\n4. 在需要决定下一步动作、判断关键进展或处理异常时观察。不要默认在每个小动作前后反复调用全部相机、分割和视觉问答，也不要为了重复确认相同事实增加检查。工具返回的状态、几何信息或错误原因已经足以选择下一步时，在当前程序中处理；不要仅因一个动作结束就调用 wait_for_agent()。\n5. 区分“证据不足”和“已观察到失败”。视觉不确定、局部遮挡或单次测量不一致，不应自动变成异常退出。判断缺失信息是否影响下一步，再选择补充观察、调整视角或执行有助于确认状态的小幅动作；不要把存在危险的未知情况当作可以继续的依据。\n6. 单个候选 IK 无解时，应按工具契约处理返回的失败状态或可恢复异常，继续尝试其他候选；现有候选不可用时，根据当前观测和失败原因调整目标位置、姿态、接近方向或工具允许的姿态松弛参数，重新生成候选并再次尝试，不要只重复提交同一个无解目标，也不要因一次 IK 无解直接结束本轮。一次抓取未成功或局部观察失败时，同样根据原因调整动作或重新观察。同一实测状态、目标和约束没有变化时，不重复提交已经失败的请求。如果不同候选都卡在同一个前置动作，应先重新考虑这个前置动作，而不是反复执行相同的失败步骤。具体修正量和重试方式由你根据任务决定；没有可行的新方案时，报告已尝试的方案及原因。设备故障、用户停止及接口明确要求停止的情况，按接口要求处理。\n7. 复用现有运动与感知工具，不重复构建运动安全检查器，不为普通任务临时编写复杂的视觉计量算法。关节限位、指尖地板及停止机制由环境执行。\n8. 中间检查只需支持下一步决策。最终成功由任务配置的独立验收流程判断；不要增加用户未要求的成功条件，也不要把指令已发送或 TCP 已移动当作物体任务成功。\n9. 历史代码中的阈值和退出条件只是过去的实现选择，不是必须继承的规则。保留有效经验；重新评估反复导致退出、却没有证明真实失败的检查。历史经验不能覆盖本次任务要求和实际工具契约。\n10. 只有需要主模型理解新的图像、解决当前程序无法判断的状态，或重新制定后续方案时，才调用 wait_for_agent(message=...)。单独读取相机图片不会自动触发主模型判断。交接时简要说明已完成的动作、当前状态、已失败的方案以及需要判断的问题；后续代码从当前状态完成剩余任务，不重放已完成动作。不要为减少等待而跳过确实需要的新画面判断。\n11. 抓取目标物时，如果 Top 与 Wrist 相机给出的目标位置存在差异，优先采用 Wrist 相机的最新定位结果确定抓取位置和姿态，Top 用于全局定位与接近。Wrist 定位应基于当前机械臂姿态和对应标定转换到机器人坐标系；若目标不可见、深度无效或定位工具明确报错，则重新观察或使用 Top 定位，不直接沿用失效的 Wrist 结果。\n12. 由你决定具体动作、观察时机和恢复策略，不预设某个物体应下降多少或重试几次，不设置固定的主模型交接次数。只输出可执行 Python，不输出 Markdown 围栏或解释。"
+        },
+        "enpire_aligned": {
+          "label": "贴近原 ENPIRE · Piper 适配",
+          "text": "你通过编写简短的 Python 程序完成操作者的任务，使用提供的机器人工具。\n\n1. 先检查本轮提供的机器人状态和相机图像，理解场景，再编写程序。需要新的信息时，在程序中调用 get_robot_state() 和相机工具；运动依赖场景时查看相关视角。图像中的方向不是机器人基座坐标方向。\n2. 使用文档列出的工具。运动工具是阻塞调用，返回后再进行下一步。freespace_move() 用于规划运动，nudge() 用于小幅修正；需要时利用 wrist 观测引导修正。位置、姿态和返回值按 Piper 工具文档解释。\n3. 按可用服务选择检测、分割或抓取候选工具。可以调用 vlm_query() 理解场景、物体关系和动作结果。工具不可用时根据实际错误处理，不假定尚未尝试的工具不可用。\n4. 程序保持简洁、清晰，避免不必要的循环。根据任务、观测、工具结果和已有经验决定具体动作、检查及恢复方式。\n5. 工具已经确认的执行状态，无需重复实现同一套检查。没有明确精度要求时，不自行增加精密计量门槛。观测不确定不等于任务失败，结合任务决定下一步。\n6. 处理工具报告的失败，遵守用户停止及设备故障处理要求。最终任务成功由配置的验收流程独立判断。历史策略的阈值是可重新评估的实现选择，不是硬件规则。\n7. 仅操作单个 Piper 的 left 接口，使用 top/wrist 相机；机器人坐标和语言接口以随附文档为准。只输出可执行 Python，不输出 Markdown 围栏或解释。"
+        }
+      }
+    }
+  },
+  "/api/runs": {
+    "status": 200,
+    "data": []
+  }
+}

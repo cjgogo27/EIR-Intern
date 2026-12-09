@@ -1,0 +1,368 @@
+{
+  "archive": "/data7t-root/alice/cjtest/piper_storage_20261017_v1/archive/snapshots",
+  "batches": {
+    "piper_seven_official16_20261017_v1": {
+      "model": "gpt-6-astra",
+      "ledger_sha256": "90f0be39f7f9a1b2421f1778153ee2f80af49cfcc4bfe3b10a4ee57a8f32afc3",
+      "spec_sha256": "0c2454ff9c0ab5ee76fc8f7a4b3cfc2df9f79fe90f0137aa30df84e5e23aef8f",
+      "task_kind_status_outcome_counts": [
+        [
+          "apple_juice_order",
+          "base",
+          "recorded",
+          "pass",
+          3
+        ],
+        [
+          "apple_juice_order",
+          "branch",
+          "error",
+          "missing",
+          6
+        ],
+        [
+          "apple_juice_order",
+          "branch",
+          "recorded",
+          "fail",
+          6
+        ],
+        [
+          "apple_juice_order",
+          "branch",
+          "recorded",
+          "pass",
+          18
+        ],
+        [
+          "can_in_bin",
+          "branch",
+          "error",
+          "missing",
+          4
+        ],
+        [
+          "can_in_bin",
+          "branch",
+          "recorded",
+          "fail",
+          3
+        ],
+        [
+          "can_in_bin",
+          "branch",
+          "recorded",
+          "pass",
+          3
+        ],
+        [
+          "close_drawer",
+          "base",
+          "recorded",
+          "fail",
+          6
+        ],
+        [
+          "close_drawer",
+          "base",
+          "recorded",
+          "pass",
+          24
+        ],
+        [
+          "red_objects_in_basket",
+          "base",
+          "recorded",
+          "fail",
+          4
+        ],
+        [
+          "red_objects_in_basket",
+          "base",
+          "recorded",
+          "pass",
+          20
+        ],
+        [
+          "red_objects_in_basket",
+          "branch",
+          "error",
+          "missing",
+          7
+        ],
+        [
+          "red_objects_in_basket",
+          "branch",
+          "recorded",
+          "fail",
+          10
+        ],
+        [
+          "red_objects_in_basket",
+          "branch",
+          "recorded",
+          "pass",
+          13
+        ],
+        [
+          "remove_cube_from_tray",
+          "base",
+          "recorded",
+          "fail",
+          3
+        ],
+        [
+          "remove_cube_from_tray",
+          "base",
+          "recorded",
+          "pass",
+          27
+        ],
+        [
+          "remove_cube_from_tray",
+          "branch",
+          "error",
+          "missing",
+          4
+        ],
+        [
+          "remove_cube_from_tray",
+          "branch",
+          "recorded",
+          "fail",
+          5
+        ],
+        [
+          "remove_cube_from_tray",
+          "branch",
+          "recorded",
+          "pass",
+          21
+        ],
+        [
+          "shell_game",
+          "base",
+          "recorded",
+          "fail",
+          8
+        ],
+        [
+          "shell_game",
+          "base",
+          "recorded",
+          "pass",
+          21
+        ],
+        [
+          "shell_game",
+          "branch",
+          "error",
+          "missing",
+          9
+        ],
+        [
+          "shell_game",
+          "branch",
+          "recorded",
+          "fail",
+          20
+        ]
+      ]
+    },
+    "piper_seven_official16_20261017_v2": {
+      "model": "gpt-6-astra",
+      "ledger_sha256": "7a4c9f3772e7f4bd6fc930aae3dda8fa8a22a234c42270806f9ddee2a8946ab6",
+      "spec_sha256": "8e6f42ed273c964d904a3db9b1336166cc1658d6c6eec7a72cbe7182ee7b0b18",
+      "task_kind_status_outcome_counts": [
+        [
+          "apple_juice_order",
+          "base",
+          "recorded",
+          "fail",
+          1
+        ],
+        [
+          "apple_juice_order",
+          "base",
+          "recorded",
+          "pass",
+          2
+        ],
+        [
+          "apple_juice_order",
+          "branch",
+          "error",
+          "missing",
+          8
+        ],
+        [
+          "apple_juice_order",
+          "branch",
+          "recorded",
+          "fail",
+          2
+        ],
+        [
+          "apple_juice_order",
+          "branch",
+          "recorded",
+          "pass",
+          9
+        ],
+        [
+          "close_drawer",
+          "base",
+          "recorded",
+          "fail",
+          1
+        ],
+        [
+          "close_drawer",
+          "base",
+          "recorded",
+          "pass",
+          18
+        ],
+        [
+          "red_objects_in_basket",
+          "branch",
+          "error",
+          "missing",
+          4
+        ],
+        [
+          "red_objects_in_basket",
+          "branch",
+          "recorded",
+          "fail",
+          7
+        ],
+        [
+          "red_objects_in_basket",
+          "branch",
+          "recorded",
+          "pass",
+          8
+        ],
+        [
+          "remove_cube_from_tray",
+          "base",
+          "recorded",
+          "fail",
+          1
+        ],
+        [
+          "remove_cube_from_tray",
+          "base",
+          "recorded",
+          "pass",
+          18
+        ],
+        [
+          "remove_cube_from_tray",
+          "branch",
+          "error",
+          "missing",
+          6
+        ],
+        [
+          "remove_cube_from_tray",
+          "branch",
+          "recorded",
+          "fail",
+          6
+        ],
+        [
+          "remove_cube_from_tray",
+          "branch",
+          "recorded",
+          "pass",
+          6
+        ],
+        [
+          "shell_game",
+          "base",
+          "recorded",
+          "fail",
+          8
+        ],
+        [
+          "shell_game",
+          "base",
+          "recorded",
+          "pass",
+          11
+        ],
+        [
+          "shell_game",
+          "branch",
+          "error",
+          "missing",
+          13
+        ],
+        [
+          "shell_game",
+          "branch",
+          "recorded",
+          "fail",
+          5
+        ],
+        [
+          "shell_game",
+          "branch",
+          "recorded",
+          "pass",
+          1
+        ]
+      ]
+    }
+  },
+  "early_inventory": {
+    "file": "/data7t-root/alice/cjtest/piper_storage_20261017_v1/archive/evidence/seven_official_inventory_20261017.json",
+    "sha256": "e34b5afdd87524cfa6496f8731dba3c9fa0f1410713fd9f2803686e9b41804a3",
+    "stats": {
+      "apple_juice_order": {
+        "attempts": 426,
+        "recorded": 283,
+        "original_success": 146,
+        "success_complete": 141
+      },
+      "push_basket": {
+        "attempts": 377,
+        "recorded": 326,
+        "original_success": 157,
+        "success_complete": 154
+      },
+      "red_objects_in_basket": {
+        "attempts": 431,
+        "recorded": 279,
+        "original_success": 126,
+        "success_complete": 122
+      },
+      "can_in_bin": {
+        "attempts": 521,
+        "recorded": 380,
+        "original_success": 279,
+        "success_complete": 278
+      },
+      "close_drawer": {
+        "attempts": 95,
+        "recorded": 83,
+        "original_success": 24,
+        "success_complete": 22
+      },
+      "remove_cube_from_tray": {
+        "attempts": 137,
+        "recorded": 95,
+        "original_success": 89,
+        "success_complete": 87
+      },
+      "shell_game": {
+        "attempts": 72,
+        "recorded": 68,
+        "original_success": 2,
+        "success_complete": 2
+      }
+    }
+  }
+}

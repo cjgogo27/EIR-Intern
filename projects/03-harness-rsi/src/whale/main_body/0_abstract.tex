@@ -1,0 +1,20 @@
+\begin{abstract}
+Agent performance depends jointly on the model parameters and the executable harness code that manages context and control flow.
+Optimizing either component in isolation can leave the system bottlenecked by its frozen counterpart: weight updates can change which harness is effective, while harness updates can change which model capabilities are exposed.
+Existing joint-adaptation methods optimize weights and textual prompts but leave the broader harness fixed.
+We propose \textbf{W}eight-\textbf{H}arness \textbf{A}lternating \textbf{LE}arning (\textbf{\method{}}), a simple recipe that alternates two phases: updating the model under the current harness, then searching for a better harness under the updated model.
+We instantiate these two phases with online rejection-sampling fine-tuning and Meta-Harness~\citep{lee2026metaharness}, respectively.
+When to switch is a key design choice: to separate real improvements from noise without over-optimizing against a changing counterpart, \method{} uses either fixed phase durations or an adaptive patience rule over training signals.
+Using Qwen3.5-2B/4B agents across three domains (search question answering, mathematical reasoning, and chess puzzles), \method{} outperforms weight-only, harness-only, and Fast--Slow Training~\citep{tiwari2026fst} by 4.15--24.38 percentage points in best \meanatk{} accuracy.
+Either component can be the bottleneck: harness search matches peak weight-only accuracy with far fewer rollouts in SearchQA, but improves math accuracy only after a weight update.
+Small interleaved updates also outperform stagewise weight-then-harness optimization in accuracy and rollout cost.
+\ifarxiv\ The code is available at \url{https://github.com/krafton-ai/WHALE}.\fi
+\end{abstract}
+
+
+
+% A controlled schedule study shows that small alternating steps reach higher accuracy with fewer rollouts than stagewise optimization. We find that phases that are too short can select noisy updates, whereas longer phases lose accuracy, consistent with over-optimization against a frozen counterpart.
+% Adaptive \method{} stops each phase using training-signal patience, exceeding the main fixed schedule in both studied domains without selecting fixed per-cycle budgets.
+% We further run a controlled, budget-matched study of the alternation schedule, spanning a stagewise schedule, five fixed alternating schedules, and an adaptive schedule. Together the experiments yield six findings: (1) \method{} consistently outperforms single-component updates across domains; (2) domains divide into harness-dominant and model-dominant regimes, with harness search the more rollout-efficient lever for capabilities that both operators can improve; (3) a small weight update can unlock an otherwise ineffective harness search; (4) one large pass per component is dominated by small alternating steps in both accuracy and rollout cost; (5) the same small-step schedule is strongest in both regimes, since per-cycle budgets must lie between noisy and over-optimized choices; and (6) a per-phase patience rule on training signals finds this interval automatically, and the resulting adaptive \method{} matches or exceeds the fixed schedules.
+%%YL.8.26: 6 points was a lot for an abstract
+

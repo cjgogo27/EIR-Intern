@@ -1,0 +1,84 @@
+{
+  "duck": "piper-grip-check",
+  "run_name": null,
+  "command": [
+    "quackd",
+    "run",
+    "piper-grip-check",
+    "--robot",
+    "piper:mock",
+    "--llm",
+    "openai:gpt-6-astra",
+    "--base-url",
+    "https://api.jucodex.com/v1"
+  ],
+  "version": "0.13.0",
+  "outcome": "success",
+  "reason": "In the reported mock-firmware state, the arm began holding nothing, confirmed by full gripper closure to 0/100 and a matching second state reading, and the gripper was then reopened to 100/100.",
+  "steps": 4,
+  "llm_calls": 6,
+  "elapsed_s": 0.8,
+  "started_at": "2026-09-24T08:37:51.702Z",
+  "ended_at": "2026-09-24T08:38:17.624Z",
+  "wall_s": 25.922,
+  "connect_s": 0.001,
+  "llm_latency_s": 25.864,
+  "usage": {
+    "input_tokens": 19202,
+    "output_tokens": 256,
+    "reasoning_tokens": 0,
+    "cache_read_tokens": 2432,
+    "cache_write_tokens": 0
+  },
+  "price": {
+    "input": 10.0,
+    "output": 50.0,
+    "cache_read": 1.0,
+    "cache_write": 12.5,
+    "unit": "USD per million tokens",
+    "source": "catalogue",
+    "checked": "2026-09-23"
+  },
+  "cost_usd": 0.182932,
+  "provider": "openai",
+  "model": "gpt-6-astra",
+  "transport": "mock",
+  "robot": "piper-01",
+  "dry_run": false,
+  "final_state": {
+    "t": 0.7999999999999999,
+    "x": null,
+    "y": null,
+    "theta": null,
+    "policy": "idle",
+    "posture": "unknown",
+    "fallen": false,
+    "battery_percent": null,
+    "holding": false,
+    "extras": {
+      "joints": {
+        "joint1": 0.0,
+        "joint2": 0.0,
+        "joint3": 0.0,
+        "joint4": 0.0,
+        "joint5": 0.0,
+        "joint6": 0.0,
+        "gripper": 100.0
+      },
+      "torque": true,
+      "temperature_c": {
+        "joint1": 31,
+        "joint2": 31,
+        "joint3": 31,
+        "joint4": 31,
+        "joint5": 31,
+        "joint6": 31,
+        "gripper": 31
+      },
+      "firmware": "mock",
+      "speed_rate": 10,
+      "step_deg": 4.0
+    }
+  },
+  "log_dropped": 0
+}

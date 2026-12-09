@@ -1,0 +1,27 @@
+\section{Experiments}
+\label{sec:experiments}
+
+Our experiments ask whether alternating weight updates with full-harness search outperforms optimizing either component alone, and whether full-harness search offers gains beyond prompt-only adaptation.
+We test these questions across three tool-using domains, using shared initializations and matched update budgets within each domain to isolate the effect of joint adaptation.
+
+\subsection{Domains and Data}
+\label{sec:experimental-settings}
+
+\paragraph{SearchQA.}
+Following Search-R1~\citep{jin2025searchr1}, the weight-update training dataset $\mathcal{D}_{\mathrm{weight}}$ contains 18,946 questions: 14,801 from HotpotQA~\citep{yang2018hotpotqa} and 4,145 from Natural Questions~\citep{kwiatkowski2019naturalquestions}. The harness-search training dataset $\mathcal{D}_{\mathrm{harness}}$ comprises 256 questions, 200 from HotpotQA and 56 from Natural Questions, matching the $\mathcal{D}_{\mathrm{weight}}$ distribution. The test dataset $\mathcal{D}_{\mathrm{test}}$ contains 700 questions, with 100 each from 2WikiMultiHopQA~\citep{ho2020twowiki}, Bamboogle~\citep{press2023compositionality}, HotpotQA, MuSiQue~\citep{trivedi2022musique}, Natural Questions, PopQA~\citep{mallen2023popqa}, and TriviaQA~\citep{joshi2017triviaqa}. Natural Questions, PopQA, and TriviaQA are single-hop, whereas HotpotQA, 2WikiMultiHopQA, MuSiQue, and Bamboogle are multi-hop~\citep{jin2025searchr1}. The retrieval environment answers an agent's query with the top-$k$ nearest documents from the Wikipedia 2018 corpus~\citep{karpukhin2020dpr}, indexed using FAISS~\citep{johnson2017faiss}.
+
+\paragraph{Mathematical Reasoning.}
+The weight-update training dataset $\mathcal{D}_{\mathrm{weight}}$ contains 17,917 problems from DAPO-Math-17K~\citep{yu2025dapo}. The harness-search training dataset $\mathcal{D}_{\mathrm{harness}}$ contains 256 problems randomly selected from DAPO-Math-17K. The test dataset $\mathcal{D}_{\mathrm{test}}$ comprises AIME 2024~\citep{maxwelljia2024aime} and AIME 2025~\citep{yentinglin2025aime} problems. Following ReTool~\citep{feng2025retool}, the agent may write Python programs for intermediate computation; a CPU environment executes them and returns their output or error text as the tool response.
+
+\paragraph{Chess Puzzles.}
+All three datasets are derived from the Lichess open puzzle database~\citep{lichess2026database}. $\mathcal{D}_{\mathrm{weight}}$, $\mathcal{D}_{\mathrm{harness}}$, and $\mathcal{D}_{\mathrm{test}}$ hold 16,384, 256, and another 256 puzzles, mutually disjoint. The agent generates chess moves in Universal Chess Interface (UCI) notation and passes them to an environment that maintains the board state. An incorrect legal move terminates the rollout immediately, whereas an illegal move terminates it after the permitted retry is exhausted. After a correct nonterminal move, the environment returns the puzzle's predefined fixed opponent reply as the tool response. A correct terminal move completes the reference solution sequence and ends the rollout.
+
+Appendix~\ref{app:implementation} specifies each domain's harness-search space, initial harness $h_0$ and binary verifier $R$. In every domain, the harness search may modify the system and user prompts, the formatting of tool inputs and outputs, the feedback returned after a tool call, and the stopping criteria and turn allocation, while the model, datasets, verifier, environment transition rules, and reference answers stay fixed. The verifier $R(x,\tau)\in\{0,1\}$ is a sparse trajectory-level reward: intermediate steps receive no reward, and $R(x,\tau)=1$ only when the terminal task outcome is correct.
+
+\subsection{Evaluation Setup}
+
+SearchQA and Math use Qwen3.5-2B; Chess Puzzles use Qwen3.5-4B~\citep{qwen2026qwen35}. Every method starts from the same domain-specific $(\theta_0,h_0)$, specified in Appendix~\ref{app:harness-space}. Weight-only holds $h=h_0$ and trains for 4, 6, and 4 epochs in SearchQA, Math, and Chess Puzzles; harness-only holds $\theta=\theta_0$ and runs 40, 60, and 40 harness-search iterations; \method{} alternates the two under $(E,I)=(0.6,6)$. 
+All rollouts use a sampling temperature of 1.0, top-$p$ of 1.0, and top-$k$ of 20. The response lengths are 8,192, 8,192, and 16,384 tokens for SearchQA, Math, and Chess Puzzles, respectively. The weight update samples $G=8$ trajectories per prompt, the harness search 1 rollout per candidate--example pair, and test evaluation 8 trajectories per example, reported as \meanatk{}.
+
+Adaptive \method{} keeps this configuration but replaces the fixed budgets with the patience rule of Section~\ref{sec:method}: the weight-update phase uses a minimum phase length, patience, and averaging window of 0.2 epochs each, and the harness-search phase runs at least 6 iterations and stops after 2 iterations without a new best training score.
+FST~\citep{tiwari2026fst} adapts prompts alongside weights. We run it as a prompt-restricted control, using the update methods and schedule of \method{} but with harness search confined to the system and user prompts of $h_0$, thereby isolating search expressivity. The single-component baselines receive budgets matching the cumulative budgets of the \method{} and FST runs; Table~\ref{tab:principal-config} in Appendix~\ref{app:implementation} shows details for all configurations.

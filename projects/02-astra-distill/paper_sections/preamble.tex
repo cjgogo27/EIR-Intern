@@ -1,0 +1,25 @@
+\definecolor{bodyblack}{RGB}{0,0,0}
+\newenvironment{bodytext}{\par\begingroup\color{bodyblack}}{\par\endgroup}
+\newcommand{\figurebrief}[3]{\fbox{\begin{minipage}[c][#1][c]{0.94\linewidth}\centering\color{gray}\small\textbf{#2}\\[5pt]#3\\[5pt]\textit{Image area reserved}\end{minipage}}}
+\newcommand{\hbase}{\pi_{H_0\text{-RFT}}}
+\setlength{\emergencystretch}{2em}
+\hfuzz=0.5pt
+
+
+\renewcommand{\initpolicy}{\pi_s}
+
+% Red denotes changes relative to the user-supplied ZIP.
+\definecolor{revisionred}{RGB}{190,0,0}
+\DeclareRobustCommand{\rev}[1]{{\color{revisionred}#1}}
+\newenvironment{revision}{\par\begingroup\color{revisionred}}{\par\endgroup}
+
+% Review-reconciliation additions: mark only newly introduced references red.
+\usepackage{etoolbox}
+\AtBeginEnvironment{thebibliography}{%
+  \let\termoldbibitem\bibitem
+  \renewcommand{\bibitem}[2][]{%
+    \color{black}%
+    \ifstrequal{#2}{qwen35modelcard}{\color{revisionred}}{}%
+    \ifstrequal{#2}{pipersdk}{\color{revisionred}}{}%
+    \ifstrequal{#2}{sam3repo}{\color{revisionred}}{}%
+    \termoldbibitem[#1]{#2}}}

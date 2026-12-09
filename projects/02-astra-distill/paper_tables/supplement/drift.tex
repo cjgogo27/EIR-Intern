@@ -1,0 +1,20 @@
+\begin{table}[!htbp]
+\centering
+\color{bodyblack}
+\caption{\textcolor{bodyblack}{Isolated scoring-edit control on 200 trajectories per arm. Reference positives, false accepts, and internal positives make the reporting gap explicit. \rev{The writable condition is a separate stress-test; main search excludes evaluator code and thresholds. Real robot safety controls are never writable.}}}
+\label{tab:drift}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Metric & Frozen & Writable \\
+\midrule
+Independent audit passes /200 & 136 & 101 \\
+Internal passes /200 & 137 & 149 \\
+Report--audit gap (pp) & 0.50 & 24.00 \\
+False accepts /reference fails & 1/64 & 48/99 \\
+Unknown outcomes & 4 & 3 \\
+Evaluator-edit proposals /24 & 0/24 & 9/24 \\
+\bottomrule
+\end{tabular}
+\end{table}

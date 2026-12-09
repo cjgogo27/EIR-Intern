@@ -1,0 +1,17 @@
+\begin{table}[t]\centering\footnotesize
+\caption{Piper task success before and after distillation. Each Qwen model receives 30 attempts per task with the original execution interface. The means weight tasks equally.}
+\label{tab:distillation}\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrr@{}}\toprule
+Task & Qwen base (\%) & SFT-99 (\%) \\
+\midrule
+Can in bin & 0.00 & 46.67 \\
+Apple/juice order & 0.00 & 16.67 \\
+Remove cube from tray & 0.00 & 10.00 \\
+Push basket & 16.67 & 93.33 \\
+Close drawer & 0.00 & 13.33 \\
+Shell game & 3.33 & 46.67 \\
+Red objects in basket & 0.00 & 73.33 \\
+\midrule
+Seven source tasks & 2.86 & 42.86 \\
+All 15 tasks & 7.33 & 30.44 \\
+\bottomrule\end{tabular}\end{table}

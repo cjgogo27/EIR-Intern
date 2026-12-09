@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-20",
+  "timezone": "Asia/Shanghai",
+  "sources_sha256": {
+    "机器人运控启动与 Motion Stream 使用说明.pdf": "dd4ec7509b1f6a7f1739e221ce5090008f08bfa771c51a111435d5126c01485a",
+    "通信-MotionStream接口.pdf": "2e90de9e3c2e7551226660a09e5f3b30a2936704ccff48144b058eaba04557e4"
+  },
+  "robot": "天行者二号 / EHR21G Half",
+  "scope": "owned simulation only; bounded commissioning probes, not task execution",
+  "layout": "ehr21g_21",
+  "unit_tests_passed": 10,
+  "mode_sequence": [
+    1,
+    2,
+    10,
+    1
+  ],
+  "arm": {
+    "requested_delta_deg": 1,
+    "actual_range_deg": 0.7962885740726323,
+    "return_error_deg": -0.3651877073516187,
+    "frames_sent": 321,
+    "stop_acknowledged": true
+  },
+  "gripper": {
+    "requested_opening_delta": 0.03,
+    "actual_min": 0.498122590324612,
+    "actual_max": 0.5271093509690341,
+    "frames_sent": 322,
+    "stop_acknowledged": true
+  },
+  "pause_resume_verified": true,
+  "repeat_session_verified": true,
+  "explicit_stop_verified": true,
+  "invalid_commands_rejected_without_extra_frames": true,
+  "hardware_accessed": false,
+  "simulation_stopped_after_validation": true,
+  "browser_validation": "CUA inventory and localhost navigation timed out; static JavaScript syntax and HTTP endpoints checked",
+  "remaining": [
+    "grasp TCP transforms",
+    "general collision-aware trajectory execution",
+    "embedded simulation rendering",
+    "virtual cameras",
+    "task scenes"
+  ]
+}

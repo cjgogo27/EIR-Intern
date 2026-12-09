@@ -1,0 +1,25 @@
+% Frozen 30-pair evidence SHA-256 9abe96403ea5836e02410e96c0091c037c95094e481a81e9bcfb8bc1ec95ea63
+\begin{table}[t]
+\centering
+\caption{Verified outcomes on 30 matched source scenes. Each harness ran once per scene with the same student. Costs summarize the 30 completed episodes per harness.}
+\label{tab:sourcepilot}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Task or metric & Original $H_0$ & Candidate $H_3$ \\
+\midrule
+Place can in bin & 6/10 & 5/10 \\
+Remove cube from tray & 0/10 & 0/10 \\
+Place red objects in basket & 8/10 & 8/10 \\
+Pooled verified success & 14/30 & 13/30 \\
+95\% Wilson interval (\%) & 30.2--63.9 & 27.4--60.8 \\
+\midrule
+Mean actions per episode & 13.70 & 12.20 \\
+Mean model calls per episode & 14.37 & 13.07 \\
+Mean episode time (s) & 343.5 & 399.3 \\
+Median peak contact depth (mm) & 0.99 & 0.80 \\
+Maximum contact depth (mm) & 8.19 & 11.97 \\
+\bottomrule
+\end{tabular}
+\end{table}

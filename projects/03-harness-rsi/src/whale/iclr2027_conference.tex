@@ -1,0 +1,127 @@
+\PassOptionsToPackage{table}{xcolor}
+\documentclass{article}
+\usepackage{iclr2027_conference,times}
+
+\input{math_commands.tex}
+
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{microtype}
+\usepackage{multirow}
+\usepackage{placeins}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+% trajectory blocks: one colour per message role
+\newtcolorbox{trajsys}{colback=gray!6,colframe=gray!55,boxrule=0.4pt,arc=1pt,
+  left=4pt,right=4pt,top=2pt,bottom=2pt,before skip=4pt,after skip=2pt,
+  title={\scriptsize\bfseries SYSTEM PROMPT},fonttitle=\scriptsize,
+  coltitle=black,colbacktitle=gray!18,boxrule=0.4pt}
+\newtcolorbox{trajusr}{colback=blue!5,colframe=blue!40,boxrule=0.4pt,arc=1pt,
+  left=4pt,right=4pt,top=2pt,bottom=2pt,before skip=4pt,after skip=2pt,
+  title={\scriptsize\bfseries USER PROMPT},fonttitle=\scriptsize,
+  coltitle=black,colbacktitle=blue!14}
+\newtcolorbox{trajasst}{colback=green!5,colframe=green!45!black,boxrule=0.4pt,
+  arc=1pt,left=4pt,right=4pt,top=2pt,bottom=2pt,before skip=4pt,after skip=2pt,
+  title={\scriptsize\bfseries MODEL RESPONSE},fonttitle=\scriptsize,
+  coltitle=black,colbacktitle=green!16}
+\newtcolorbox{trajcall}{colback=orange!7,colframe=orange!65!black,boxrule=0.4pt,
+  arc=1pt,left=4pt,right=4pt,top=2pt,bottom=2pt,before skip=4pt,after skip=2pt,
+  title={\scriptsize\bfseries TOOL CALL},fonttitle=\scriptsize,
+  coltitle=black,colbacktitle=orange!22}
+\newtcolorbox{trajresp}{colback=violet!5,colframe=violet!50,boxrule=0.4pt,
+  arc=1pt,left=4pt,right=4pt,top=2pt,bottom=2pt,before skip=4pt,after skip=2pt,
+  title={\scriptsize\bfseries TOOL RESPONSE},fonttitle=\scriptsize,
+  coltitle=black,colbacktitle=violet!16}
+
+\newtcolorbox{trajenv}{colback=violet!5,colframe=violet!50,boxrule=0.4pt,
+  arc=1pt,left=4pt,right=4pt,top=2pt,bottom=2pt,before skip=4pt,after skip=2pt,
+  title={\scriptsize\bfseries ENVIRONMENT RESPONSE},fonttitle=\scriptsize,
+  coltitle=black,colbacktitle=violet!16}
+
+\newtcolorbox{findingbox}{colback=blue!4,colframe=blue!30!gray,boxrule=0.5pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,before skip=9pt,after skip=0pt}
+\usepackage{fvextra}
+\usepackage{hyperref}
+\usepackage{url}
+
+\title{
+  % WHALE: Weight-Harness Alternating Learning
+  WHALE: A Simple Recipe for Joint Harness--Weight Optimization
+}
+
+% For the anonymous submission, comment out \iclrfinalcopy below instead.
+\author{Haechan Kim$^{1,2}$, Yoonho Lee$^{3}$, Gisang Lee$^{1}$, Chelsea Finn$^{3}$, Kangwook Lee$^{1}$ \\
+$^{1}$KRAFTON, $^{2}$KAIST, $^{3}$Stanford University \\
+\texttt{kim.haechan@kaist.ac.kr}}
+
+\newcommand{\method}{WHALE}
+\newcommand{\meanatk}{\ensuremath{\operatorname{mean@8}}}
+
+% ---- variant switch ------------------------------------------------
+% \arxivtrue  : arXiv preprint -- authors shown, no venue banner, and
+%               Algorithm 1, Table 2 and Figure 6 sit in the main body.
+% \arxivfalse : anonymous ICLR submission -- those three move to the
+%               appendix and the title block is anonymised.
+\newif\ifarxiv
+\arxivtrue
+\ifarxiv
+  \iclrfinalcopy
+  \newcommand{\atapp}[1]{}
+  \newcommand{\herowidth}{0.95\textwidth}
+\else
+  \newcommand{\atapp}[1]{ in Appendix~\ref{#1}}
+  \newcommand{\herowidth}{0.84\textwidth}
+\fi
+
+\begin{document}
+
+% one paragraph gap everywhere: run-in headings use \parskip like ordinary paragraphs
+\makeatletter
+\def\paragraph{\@startsection{paragraph}{4}{\z@}{0pt}{-1em}{\normalsize\bf}}
+\makeatother
+
+% tighter float and caption spacing
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{6pt}
+\setlength{\belowcaptionskip}{0pt}
+
+
+\maketitle
+% the arXiv preprint carries no venue banner in the running head
+\ifarxiv\lhead{}\fi
+
+\input{main_body/0_abstract}
+
+\begin{figure*}[!ht]
+\centering
+\vspace{-1mm}
+\includegraphics[width=\herowidth]{figures/hero_overview_v2.pdf}
+\caption{Overview of \method{}.
+\textbf{(a)} Weight-only and harness-only adaptation move along a single axis of $J(\theta,h)$, whereas alternating updates allow both components to co-adapt.
+\textbf{(b)} Our simple joint harness--weight optimization recipe outperforms single-component updates across three diverse domains, as well as joint prompt--weight optimization.
+}
+\label{fig:hero}
+\end{figure*}
+
+\input{main_body/1_introduction}
+\input{main_body/2_related_work}
+\input{main_body/3_preliminaries}
+\input{main_body/3_method}
+\input{main_body/4_experiments}
+\input{main_body/5_results}
+\input{main_body/7_conclusion}
+\input{main_body/8_acknowledgements}
+
+\clearpage
+\bibliography{iclr2027_conference}
+\bibliographystyle{iclr2027_conference}
+
+\clearpage
+\appendix
+\input{main_body/appendix}
+
+\end{document}

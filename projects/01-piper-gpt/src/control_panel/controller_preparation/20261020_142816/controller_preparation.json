@@ -1,0 +1,1827 @@
+[
+  {
+    "type": "before",
+    "data": {
+      "joints_rad": [
+        0.0,
+        1.420541,
+        -0.521801,
+        0.022427,
+        0.928655,
+        -1.651151
+      ],
+      "joints_deg": [
+        0.0,
+        81.391,
+        -29.897,
+        1.285,
+        53.208,
+        -94.604
+      ],
+      "gripper_m": 0.0,
+      "ee_xyz_mm": [
+        169.122,
+        1.634,
+        151.577
+      ],
+      "ee_rpy_deg": [
+        170.391,
+        1.657,
+        -86.392
+      ],
+      "enabled": true,
+      "ctrl_mode": 2,
+      "arm_status": 0,
+      "motion_status": 0,
+      "err_code": 0,
+      "timestamp": 1792477699.133704,
+      "raw": {
+        "enable_vector": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "frame_ages_s": [
+          0.001,
+          0.002,
+          0.002,
+          0.001
+        ]
+      }
+    },
+    "at_unix": 1792477699.1359441
+  },
+  {
+    "type": "end_teaching_sent",
+    "data": {},
+    "at_unix": 1792477699.3368118
+  },
+  {
+    "type": "supported_controller_resume_sent",
+    "data": {},
+    "at_unix": 1792477699.4379823
+  },
+  {
+    "type": "reset_transition_feedback",
+    "data": {
+      "joints_rad": [
+        0.0,
+        1.420541,
+        -0.521801,
+        0.022427,
+        0.928655,
+        -1.651151
+      ],
+      "joints_deg": [
+        0.0,
+        81.391,
+        -29.897,
+        1.285,
+        53.208,
+        -94.604
+      ],
+      "gripper_m": 0.0,
+      "ee_xyz_mm": [
+        169.122,
+        1.634,
+        151.577
+      ],
+      "ee_rpy_deg": [
+        170.391,
+        1.657,
+        -86.392
+      ],
+      "enabled": true,
+      "ctrl_mode": 2,
+      "arm_status": 0,
+      "motion_status": 0,
+      "err_code": 0,
+      "timestamp": 1792477699.433695,
+      "raw": {
+        "enable_vector": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "frame_ages_s": [
+          0.004,
+          0.004,
+          0.005,
+          0.004
+        ]
+      }
+    },
+    "at_unix": 1792477699.4386766
+  },
+  {
+    "type": "reset_transition_feedback",
+    "data": {
+      "joints_rad": [
+        0.0,
+        1.420541,
+        -0.521801,
+        0.022427,
+        0.928655,
+        -1.651151
+      ],
+      "joints_deg": [
+        0.0,
+        81.391,
+        -29.897,
+        1.285,
+        53.208,
+        -94.604
+      ],
+      "gripper_m": 0.0,
+      "ee_xyz_mm": [
+        169.122,
+        1.634,
+        151.577
+      ],
+      "ee_rpy_deg": [
+        170.391,
+        1.657,
+        -86.392
+      ],
+      "enabled": true,
+      "ctrl_mode": 0,
+      "arm_status": 0,
+      "motion_status": 0,
+      "err_code": 0,
+      "timestamp": 1792477699.458717,
+      "raw": {
+        "enable_vector": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "frame_ages_s": [
+          0.002,
+          0.002,
+          0.003,
+          0.002
+        ]
+      }
+    },
+    "at_unix": 1792477699.461518
+  },
+  {
+    "type": "reset_transition_feedback",
+    "data": {
+      "joints_rad": [
+        0.0,
+        1.420541,
+        -0.521801,
+        0.022427,
+        0.928655,
+        -1.651151
+      ],
+      "joints_deg": [
+        0.0,
+        81.391,
+        -29.897,
+        1.285,
+        53.208,
+        -94.604
+      ],
+      "gripper_m": 0.0,
+      "ee_xyz_mm": [
+        169.122,
+        1.634,
+        151.577
+      ],
+      "ee_rpy_deg": [
+        170.391,
+        1.657,
+        -86.392
+      ],
+      "enabled": true,
+      "ctrl_mode": 0,
+      "arm_status": 0,
+      "motion_status": 0,
+      "err_code": 0,
+      "timestamp": 1792477699.478718,
+      "raw": {
+        "enable_vector": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "frame_ages_s": [
+          0.002,
+          0.003,
+          0.003,
+          0.002
+        ]
+      }
+    },
+    "at_unix": 1792477699.4819102
+  },
+  {
+    "type": "reset_transition_feedback",
+    "data": {
+      "joints_rad": [
+        0.0,
+        1.420541,
+        -0.521801,
+        0.022427,
+        0.928655,
+        -1.651151
+      ],
+      "joints_deg": [
+        0.0,
+        81.391,
+        -29.897,
+        1.285,
+        53.208,
+        -94.604
+      ],
+      "gripper_m": 0.0,
+      "ee_xyz_mm": [
+        169.122,
+        1.634,
+        151.577
+      ],
+      "ee_rpy_deg": [
+        170.391,
+        1.657,
+        -86.392
+      ],
+      "enabled": true,
+      "ctrl_mode": 0,
+      "arm_status": 0,
+      "motion_status": 0,
+      "err_code": 0,
+      "timestamp": 1792477699.4987247,
+      "raw": {
+        "enable_vector": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "frame_ages_s": [
+          0.003,
+          0.003,
+          0.004,
+          0.003
+        ]
+      }
+    },
+    "at_unix": 1792477699.502594
+  },
+  {
+    "type": "reset_transition_feedback",
+    "data": {
+      "joints_rad": [
+        0.0,
+        1.420541,
+        -0.521801,
+        0.022427,
+        0.928655,
+        -1.651151
+      ],
+      "joints_deg": [
+        0.0,
+        81.391,
+        -29.897,
+        1.285,
+        53.208,
+        -94.604
+      ],
+      "gripper_m": 0.0,
+      "ee_xyz_mm": [
+        169.122,
+        1.634,
+        151.577
+      ],
+      "ee_rpy_deg": [
+        170.391,
+        1.657,
+        -86.392
+      ],
+      "enabled": true,
+      "ctrl_mode": 0,
+      "arm_status": 0,
+      "motion_status": 0,
+      "err_code": 0,
+      "timestamp": 1792477699.5187237,
+      "raw": {
+        "enable_vector": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "frame_ages_s": [
+          0.004,
+          0.005,
+          0.005,
+          0.004
+        ]
+      }
+    },
+    "at_unix": 1792477699.5237534
+  },
+  {
+    "type": "reset_transition_feedback",
+    "data": {
+      "joints_rad": [
+        0.0,
+        1.420541,
+        -0.521801,
+        0.022427,
+        0.928655,
+        -1.651151
+      ],
+      "joints_deg": [
+        0.0,
+        81.391,
+        -29.897,
+        1.285,
+        53.208,
+        -94.604
+      ],
+      "gripper_m": 0.0,
+      "ee_xyz_mm": [
+        169.122,
+        1.634,
+        151.577
+      ],
+      "ee_rpy_deg": [
+        170.391,
+        1.657,
+        -86.392
+      ],
+      "enabled": true,
+      "ctrl_mode": 0,
+      "arm_status": 0,
+      "motion_status": 0,
+      "err_code": 0,
+      "timestamp": 1792477699.543725,
+      "raw": {
+        "enable_vector": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "frame_ages_s": [
+          0.001,
+          0.001,
+          0.002,
+          0.001
+        ]
+      }
+    },
+    "at_unix": 1792477699.545531
+  },
+  {
+    "type": "reset_transition_feedback",
+    "data": {
+      "joints_rad": [
+        0.0,
+        1.420541,
+        -0.521801,
+        0.022427,
+        0.928655,
+        -1.651151
+      ],
+      "joints_deg": [
+        0.0,
+        81.391,
+        -29.897,
+        1.285,
+        53.208,
+        -94.604
+      ],
+      "gripper_m": 0.0,
+      "ee_xyz_mm": [
+        169.122,
+        1.634,
+        151.577
+      ],
+      "ee_rpy_deg": [
+        170.391,
+        1.657,
+        -86.392
+      ],
+      "enabled": true,
+      "ctrl_mode": 0,
+      "arm_status": 0,
+      "motion_status": 0,
+      "err_code": 0,
+      "timestamp": 1792477699.5637255,
+      "raw": {
+        "enable_vector": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "frame_ages_s": [
+          0.002,
+          0.003,
+          0.003,
+          0.002
+        ]
+      }
+    },
+    "at_unix": 1792477699.5670671
+  },
+  {
+    "type": "reset_transition_feedback",
+    "data": {
+      "joints_rad": [
+        0.0,
+        1.420541,
+        -0.521801,
+        0.022427,
+        0.928655,
+        -1.651151
+      ],
+      "joints_deg": [
+        0.0,
+        81.391,
+        -29.897,
+        1.285,
+        53.208,
+        -94.604
+      ],
+      "gripper_m": 0.0,
+      "ee_xyz_mm": [
+        169.122,
+        1.634,
+        151.577
+      ],
+      "ee_rpy_deg": [
+        170.391,
+        1.657,
+        -86.392
+      ],
+      "enabled": true,
+      "ctrl_mode": 0,
+      "arm_status": 0,
+      "motion_status": 0,
+      "err_code": 0,
+      "timestamp": 1792477699.5837007,
+      "raw": {
+        "enable_vector": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "frame_ages_s": [
+          0.004,
+          0.004,
+          0.005,
+          0.004
+        ]
+      }
+    },
+    "at_unix": 1792477699.5886908
+  },
+  {
+    "type": "reset_transition_feedback",
+    "data": {
+      "joints_rad": [
+        0.0,
+        1.420541,
+        -0.521801,
+        0.022427,
+        0.928655,
+        -1.651151
+      ],
+      "joints_deg": [
+        0.0,
+        81.391,
+        -29.897,
+        1.285,
+        53.208,
+        -94.604
+      ],
+      "gripper_m": 0.0,
+      "ee_xyz_mm": [
+        169.122,
+        1.634,
+        151.577
+      ],
+      "ee_rpy_deg": [
+        170.391,
+        1.657,
+        -86.392
+      ],
+      "enabled": true,
+      "ctrl_mode": 0,
+      "arm_status": 0,
+      "motion_status": 0,
+      "err_code": 0,
+      "timestamp": 1792477699.6087286,
+      "raw": {
+        "enable_vector": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "frame_ages_s": [
+          0.001,
+          0.002,
+          0.002,
+          0.001
+        ]
+      }
+    },
+    "at_unix": 1792477699.6108506
+  },
+  {
+    "type": "reset_transition_feedback",
+    "data": {
+      "joints_rad": [
+        0.0,
+        1.420541,
+        -0.521801,
+        0.022427,
+        0.928655,
+        -1.651151
+      ],
+      "joints_deg": [
+        0.0,
+        81.391,
+        -29.897,
+        1.285,
+        53.208,
+        -94.604
+      ],
+      "gripper_m": 0.0,
+      "ee_xyz_mm": [
+        169.122,
+        1.634,
+        151.577
+      ],
+      "ee_rpy_deg": [
+        170.391,
+        1.657,
+        -86.392
+      ],
+      "enabled": true,
+      "ctrl_mode": 0,
+      "arm_status": 0,
+      "motion_status": 0,
+      "err_code": 0,
+      "timestamp": 1792477699.628729,
+      "raw": {
+        "enable_vector": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "frame_ages_s": [
+          0.003,
+          0.003,
+          0.004,
+          0.003
+        ]
+      }
+    },
+    "at_unix": 1792477699.6326969
+  },
+  {
+    "type": "reset_transition_feedback",
+    "data": {
+      "joints_rad": [
+        0.0,
+        1.420541,
+        -0.521801,
+        0.022427,
+        0.928655,
+        -1.651151
+      ],
+      "joints_deg": [
+        0.0,
+        81.391,
+        -29.897,
+        1.285,
+        53.208,
+        -94.604
+      ],
+      "gripper_m": 0.0,
+      "ee_xyz_mm": [
+        169.122,
+        1.634,
+        151.577
+      ],
+      "ee_rpy_deg": [
+        170.391,
+        1.657,
+        -86.392
+      ],
+      "enabled": true,
+      "ctrl_mode": 0,
+      "arm_status": 0,
+      "motion_status": 0,
+      "err_code": 0,
+      "timestamp": 1792477699.653729,
+      "raw": {
+        "enable_vector": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "frame_ages_s": [
+          0.0,
+          0.001,
+          0.001,
+          0.0
+        ]
+      }
+    },
+    "at_unix": 1792477699.6548896
+  },
+  {
+    "type": "reset_transition_feedback",
+    "data": {
+      "joints_rad": [
+        0.0,
+        1.420541,
+        -0.521801,
+        0.022427,
+        0.928655,
+        -1.651151
+      ],
+      "joints_deg": [
+        0.0,
+        81.391,
+        -29.897,
+        1.285,
+        53.208,
+        -94.604
+      ],
+      "gripper_m": 0.0,
+      "ee_xyz_mm": [
+        169.122,
+        1.634,
+        151.577
+      ],
+      "ee_rpy_deg": [
+        170.391,
+        1.657,
+        -86.392
+      ],
+      "enabled": true,
+      "ctrl_mode": 0,
+      "arm_status": 0,
+      "motion_status": 0,
+      "err_code": 0,
+      "timestamp": 1792477699.6737046,
+      "raw": {
+        "enable_vector": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "frame_ages_s": [
+          0.003,
+          0.003,
+          0.003,
+          0.002
+        ]
+      }
+    },
+    "at_unix": 1792477699.6771417
+  },
+  {
+    "type": "reset_transition_feedback",
+    "data": {
+      "joints_rad": [
+        0.0,
+        1.420541,
+        -0.521801,
+        0.022427,
+        0.928655,
+        -1.651151
+      ],
+      "joints_deg": [
+        0.0,
+        81.391,
+        -29.897,
+        1.285,
+        53.208,
+        -94.604
+      ],
+      "gripper_m": 0.0,
+      "ee_xyz_mm": [
+        169.122,
+        1.634,
+        151.577
+      ],
+      "ee_rpy_deg": [
+        170.391,
+        1.657,
+        -86.392
+      ],
+      "enabled": true,
+      "ctrl_mode": 0,
+      "arm_status": 0,
+      "motion_status": 0,
+      "err_code": 0,
+      "timestamp": 1792477699.694076,
+      "raw": {
+        "enable_vector": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "frame_ages_s": [
+          0.005,
+          0.005,
+          0.0,
+          0.004
+        ]
+      }
+    },
+    "at_unix": 1792477699.699118
+  },
+  {
+    "type": "reset_transition_feedback",
+    "data": {
+      "joints_rad": [
+        0.0,
+        1.420541,
+        -0.521801,
+        0.022427,
+        0.928655,
+        -1.651151
+      ],
+      "joints_deg": [
+        0.0,
+        81.391,
+        -29.897,
+        1.285,
+        53.208,
+        -94.604
+      ],
+      "gripper_m": 0.0,
+      "ee_xyz_mm": [
+        169.122,
+        1.634,
+        151.577
+      ],
+      "ee_rpy_deg": [
+        170.391,
+        1.657,
+        -86.392
+      ],
+      "enabled": true,
+      "ctrl_mode": 0,
+      "arm_status": 0,
+      "motion_status": 0,
+      "err_code": 0,
+      "timestamp": 1792477699.7187061,
+      "raw": {
+        "enable_vector": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "frame_ages_s": [
+          0.002,
+          0.002,
+          0.003,
+          0.002
+        ]
+      }
+    },
+    "at_unix": 1792477699.7215872
+  },
+  {
+    "type": "reset_transition_feedback",
+    "data": {
+      "joints_rad": [
+        0.0,
+        1.420541,
+        -0.521801,
+        0.022427,
+        0.928655,
+        -1.651151
+      ],
+      "joints_deg": [
+        0.0,
+        81.391,
+        -29.897,
+        1.285,
+        53.208,
+        -94.604
+      ],
+      "gripper_m": 0.0,
+      "ee_xyz_mm": [
+        169.122,
+        1.634,
+        151.577
+      ],
+      "ee_rpy_deg": [
+        170.391,
+        1.657,
+        -86.392
+      ],
+      "enabled": true,
+      "ctrl_mode": 0,
+      "arm_status": 0,
+      "motion_status": 0,
+      "err_code": 0,
+      "timestamp": 1792477699.7387073,
+      "raw": {
+        "enable_vector": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "frame_ages_s": [
+          0.004,
+          0.004,
+          0.005,
+          0.004
+        ]
+      }
+    },
+    "at_unix": 1792477699.7435281
+  },
+  {
+    "type": "reset_transition_feedback",
+    "data": {
+      "joints_rad": [
+        0.0,
+        1.420541,
+        -0.521801,
+        0.022427,
+        0.928655,
+        -1.651151
+      ],
+      "joints_deg": [
+        0.0,
+        81.391,
+        -29.897,
+        1.285,
+        53.208,
+        -94.604
+      ],
+      "gripper_m": 0.0,
+      "ee_xyz_mm": [
+        169.122,
+        1.634,
+        151.577
+      ],
+      "ee_rpy_deg": [
+        170.391,
+        1.657,
+        -86.392
+      ],
+      "enabled": true,
+      "ctrl_mode": 0,
+      "arm_status": 0,
+      "motion_status": 0,
+      "err_code": 0,
+      "timestamp": 1792477699.7637331,
+      "raw": {
+        "enable_vector": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "frame_ages_s": [
+          0.002,
+          0.002,
+          0.003,
+          0.002
+        ]
+      }
+    },
+    "at_unix": 1792477699.7665088
+  },
+  {
+    "type": "reset_transition_feedback",
+    "data": {
+      "joints_rad": [
+        0.0,
+        1.420541,
+        -0.521801,
+        0.022427,
+        0.928655,
+        -1.651151
+      ],
+      "joints_deg": [
+        0.0,
+        81.391,
+        -29.897,
+        1.285,
+        53.208,
+        -94.604
+      ],
+      "gripper_m": 0.0,
+      "ee_xyz_mm": [
+        169.122,
+        1.634,
+        151.577
+      ],
+      "ee_rpy_deg": [
+        170.391,
+        1.657,
+        -86.392
+      ],
+      "enabled": true,
+      "ctrl_mode": 0,
+      "arm_status": 0,
+      "motion_status": 0,
+      "err_code": 0,
+      "timestamp": 1792477699.7837107,
+      "raw": {
+        "enable_vector": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "frame_ages_s": [
+          0.004,
+          0.005,
+          0.005,
+          0.004
+        ]
+      }
+    },
+    "at_unix": 1792477699.7889295
+  },
+  {
+    "type": "reset_transition_feedback",
+    "data": {
+      "joints_rad": [
+        0.0,
+        1.420541,
+        -0.521801,
+        0.022427,
+        0.928655,
+        -1.651151
+      ],
+      "joints_deg": [
+        0.0,
+        81.391,
+        -29.897,
+        1.285,
+        53.208,
+        -94.604
+      ],
+      "gripper_m": 0.0,
+      "ee_xyz_mm": [
+        169.122,
+        1.634,
+        151.577
+      ],
+      "ee_rpy_deg": [
+        170.391,
+        1.657,
+        -86.392
+      ],
+      "enabled": true,
+      "ctrl_mode": 0,
+      "arm_status": 0,
+      "motion_status": 0,
+      "err_code": 0,
+      "timestamp": 1792477699.8087087,
+      "raw": {
+        "enable_vector": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "frame_ages_s": [
+          0.003,
+          0.003,
+          0.003,
+          0.003
+        ]
+      }
+    },
+    "at_unix": 1792477699.8122513
+  },
+  {
+    "type": "reset_transition_feedback",
+    "data": {
+      "joints_rad": [
+        0.0,
+        1.420541,
+        -0.521801,
+        0.022427,
+        0.928655,
+        -1.651151
+      ],
+      "joints_deg": [
+        0.0,
+        81.391,
+        -29.897,
+        1.285,
+        53.208,
+        -94.604
+      ],
+      "gripper_m": 0.0,
+      "ee_xyz_mm": [
+        169.122,
+        1.634,
+        151.577
+      ],
+      "ee_rpy_deg": [
+        170.391,
+        1.657,
+        -86.392
+      ],
+      "enabled": true,
+      "ctrl_mode": 0,
+      "arm_status": 0,
+      "motion_status": 0,
+      "err_code": 0,
+      "timestamp": 1792477699.8295562,
+      "raw": {
+        "enable_vector": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "frame_ages_s": [
+          0.001,
+          0.001,
+          0.002,
+          0.006
+        ]
+      }
+    },
+    "at_unix": 1792477699.8355086
+  },
+  {
+    "type": "reset_transition_feedback",
+    "data": {
+      "joints_rad": [
+        0.0,
+        1.420541,
+        -0.521801,
+        0.022427,
+        0.928655,
+        -1.651151
+      ],
+      "joints_deg": [
+        0.0,
+        81.391,
+        -29.897,
+        1.285,
+        53.208,
+        -94.604
+      ],
+      "gripper_m": 0.0,
+      "ee_xyz_mm": [
+        169.122,
+        1.634,
+        151.577
+      ],
+      "ee_rpy_deg": [
+        170.391,
+        1.657,
+        -86.392
+      ],
+      "enabled": true,
+      "ctrl_mode": 0,
+      "arm_status": 0,
+      "motion_status": 0,
+      "err_code": 0,
+      "timestamp": 1792477699.8537097,
+      "raw": {
+        "enable_vector": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "frame_ages_s": [
+          0.004,
+          0.004,
+          0.005,
+          0.004
+        ]
+      }
+    },
+    "at_unix": 1792477699.8582664
+  },
+  {
+    "type": "reset_transition_feedback",
+    "data": {
+      "joints_rad": [
+        0.0,
+        1.420541,
+        -0.521801,
+        0.022427,
+        0.928655,
+        -1.651151
+      ],
+      "joints_deg": [
+        0.0,
+        81.391,
+        -29.897,
+        1.285,
+        53.208,
+        -94.604
+      ],
+      "gripper_m": 0.0,
+      "ee_xyz_mm": [
+        169.122,
+        1.634,
+        151.577
+      ],
+      "ee_rpy_deg": [
+        170.391,
+        1.657,
+        -86.392
+      ],
+      "enabled": true,
+      "ctrl_mode": 0,
+      "arm_status": 0,
+      "motion_status": 0,
+      "err_code": 0,
+      "timestamp": 1792477699.8744311,
+      "raw": {
+        "enable_vector": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "frame_ages_s": [
+          0.004,
+          0.0,
+          0.0,
+          0.004
+        ]
+      }
+    },
+    "at_unix": 1792477699.8789108
+  },
+  {
+    "type": "reset_transition_feedback",
+    "data": {
+      "joints_rad": [
+        0.0,
+        1.420541,
+        -0.521801,
+        0.022427,
+        0.928655,
+        -1.651151
+      ],
+      "joints_deg": [
+        0.0,
+        81.391,
+        -29.897,
+        1.285,
+        53.208,
+        -94.604
+      ],
+      "gripper_m": 0.0,
+      "ee_xyz_mm": [
+        169.122,
+        1.634,
+        151.577
+      ],
+      "ee_rpy_deg": [
+        170.391,
+        1.657,
+        -86.392
+      ],
+      "enabled": true,
+      "ctrl_mode": 0,
+      "arm_status": 0,
+      "motion_status": 0,
+      "err_code": 0,
+      "timestamp": 1792477699.8945549,
+      "raw": {
+        "enable_vector": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "frame_ages_s": [
+          0.0,
+          0.0,
+          0.001,
+          0.005
+        ]
+      }
+    },
+    "at_unix": 1792477699.8996081
+  },
+  {
+    "type": "reset_transition_feedback",
+    "data": {
+      "joints_rad": [
+        0.0,
+        1.420541,
+        -0.521801,
+        0.022427,
+        0.928655,
+        -1.651151
+      ],
+      "joints_deg": [
+        0.0,
+        81.391,
+        -29.897,
+        1.285,
+        53.208,
+        -94.604
+      ],
+      "gripper_m": 0.0,
+      "ee_xyz_mm": [
+        169.122,
+        1.634,
+        151.577
+      ],
+      "ee_rpy_deg": [
+        170.391,
+        1.657,
+        -86.392
+      ],
+      "enabled": true,
+      "ctrl_mode": 0,
+      "arm_status": 0,
+      "motion_status": 0,
+      "err_code": 0,
+      "timestamp": 1792477699.9187107,
+      "raw": {
+        "enable_vector": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "frame_ages_s": [
+          0.001,
+          0.001,
+          0.002,
+          0.001
+        ]
+      }
+    },
+    "at_unix": 1792477699.9203331
+  },
+  {
+    "type": "reset_transition_feedback",
+    "data": {
+      "joints_rad": [
+        0.0,
+        1.420541,
+        -0.521801,
+        0.022427,
+        0.928655,
+        -1.651151
+      ],
+      "joints_deg": [
+        0.0,
+        81.391,
+        -29.897,
+        1.285,
+        53.208,
+        -94.604
+      ],
+      "gripper_m": 0.0,
+      "ee_xyz_mm": [
+        169.122,
+        1.634,
+        151.577
+      ],
+      "ee_rpy_deg": [
+        170.391,
+        1.657,
+        -86.392
+      ],
+      "enabled": true,
+      "ctrl_mode": 0,
+      "arm_status": 5,
+      "motion_status": 0,
+      "err_code": 1,
+      "timestamp": 1792477699.9387128,
+      "raw": {
+        "enable_vector": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "frame_ages_s": [
+          0.002,
+          0.002,
+          0.002,
+          0.001
+        ]
+      }
+    },
+    "at_unix": 1792477699.9411721
+  },
+  {
+    "type": "reset_transition_feedback",
+    "data": {
+      "joints_rad": [
+        0.0,
+        1.420541,
+        -0.521801,
+        0.022427,
+        0.928655,
+        -1.651151
+      ],
+      "joints_deg": [
+        0.0,
+        81.391,
+        -29.897,
+        1.285,
+        53.208,
+        -94.604
+      ],
+      "gripper_m": 0.0,
+      "ee_xyz_mm": [
+        169.122,
+        1.634,
+        151.577
+      ],
+      "ee_rpy_deg": [
+        170.391,
+        1.657,
+        -86.392
+      ],
+      "enabled": true,
+      "ctrl_mode": 0,
+      "arm_status": 5,
+      "motion_status": 0,
+      "err_code": 63,
+      "timestamp": 1792477699.958715,
+      "raw": {
+        "enable_vector": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "frame_ages_s": [
+          0.004,
+          0.005,
+          0.005,
+          0.004
+        ]
+      }
+    },
+    "at_unix": 1792477699.9638357
+  },
+  {
+    "type": "reset_transition_feedback",
+    "data": {
+      "joints_rad": [
+        0.0,
+        1.420541,
+        -0.521801,
+        0.022427,
+        0.928655,
+        -1.651151
+      ],
+      "joints_deg": [
+        0.0,
+        81.391,
+        -29.897,
+        1.285,
+        53.208,
+        -94.604
+      ],
+      "gripper_m": 0.0,
+      "ee_xyz_mm": [
+        169.122,
+        1.634,
+        151.577
+      ],
+      "ee_rpy_deg": [
+        170.391,
+        1.657,
+        -86.392
+      ],
+      "enabled": true,
+      "ctrl_mode": 0,
+      "arm_status": 5,
+      "motion_status": 0,
+      "err_code": 63,
+      "timestamp": 1792477699.9837184,
+      "raw": {
+        "enable_vector": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "frame_ages_s": [
+          0.003,
+          0.003,
+          0.004,
+          0.003
+        ]
+      }
+    },
+    "at_unix": 1792477699.9873807
+  },
+  {
+    "type": "reset_transition_feedback",
+    "data": {
+      "joints_rad": [
+        0.0,
+        1.420541,
+        -0.521801,
+        0.022427,
+        0.928655,
+        -1.651151
+      ],
+      "joints_deg": [
+        0.0,
+        81.391,
+        -29.897,
+        1.285,
+        53.208,
+        -94.604
+      ],
+      "gripper_m": 0.0,
+      "ee_xyz_mm": [
+        169.122,
+        1.634,
+        151.577
+      ],
+      "ee_rpy_deg": [
+        170.391,
+        1.657,
+        -86.392
+      ],
+      "enabled": true,
+      "ctrl_mode": 0,
+      "arm_status": 5,
+      "motion_status": 0,
+      "err_code": 63,
+      "timestamp": 1792477700.0087187,
+      "raw": {
+        "enable_vector": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "frame_ages_s": [
+          0.003,
+          0.003,
+          0.003,
+          0.003
+        ]
+      }
+    },
+    "at_unix": 1792477700.0123692
+  },
+  {
+    "type": "reset_transition_feedback",
+    "data": {
+      "joints_rad": [
+        0.038624,
+        -0.03653,
+        0.046164,
+        -0.213035,
+        -0.227085,
+        -0.032289
+      ],
+      "joints_deg": [
+        2.213,
+        -2.093,
+        2.645,
+        -12.206,
+        -13.011,
+        -1.85
+      ],
+      "gripper_m": 0.0,
+      "ee_xyz_mm": [
+        51.3,
+        6.318,
+        219.445
+      ],
+      "ee_rpy_deg": [
+        -39.225,
+        67.619,
+        -36.369
+      ],
+      "enabled": true,
+      "ctrl_mode": 0,
+      "arm_status": 0,
+      "motion_status": 0,
+      "err_code": 0,
+      "timestamp": 1792477700.0337195,
+      "raw": {
+        "enable_vector": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "frame_ages_s": [
+          0.003,
+          0.004,
+          0.004,
+          0.003
+        ]
+      }
+    },
+    "at_unix": 1792477700.0380514
+  },
+  {
+    "type": "reset_transition_feedback",
+    "data": {
+      "joints_rad": [
+        0.038362,
+        -0.03625,
+        0.045867,
+        -0.208078,
+        -0.221814,
+        -0.032062
+      ],
+      "joints_deg": [
+        2.198,
+        -2.077,
+        2.628,
+        -11.922,
+        -12.709,
+        -1.837
+      ],
+      "gripper_m": 0.0,
+      "ee_xyz_mm": [
+        51.457,
+        6.113,
+        219.1
+      ],
+      "ee_rpy_deg": [
+        -39.09,
+        68.037,
+        -36.297
+      ],
+      "enabled": true,
+      "ctrl_mode": 0,
+      "arm_status": 0,
+      "motion_status": 0,
+      "err_code": 0,
+      "timestamp": 1792477700.058769,
+      "raw": {
+        "enable_vector": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "frame_ages_s": [
+          0.004,
+          0.005,
+          0.005,
+          0.004
+        ]
+      }
+    },
+    "at_unix": 1792477700.0638463
+  },
+  {
+    "type": "reset_transition_feedback",
+    "data": {
+      "joints_rad": [
+        0.038362,
+        -0.03625,
+        0.045867,
+        -0.208078,
+        -0.221814,
+        -0.032062
+      ],
+      "joints_deg": [
+        2.198,
+        -2.077,
+        2.628,
+        -11.922,
+        -12.709,
+        -1.837
+      ],
+      "gripper_m": 0.0,
+      "ee_xyz_mm": [
+        51.457,
+        6.113,
+        219.1
+      ],
+      "ee_rpy_deg": [
+        -39.09,
+        68.037,
+        -36.297
+      ],
+      "enabled": true,
+      "ctrl_mode": 0,
+      "arm_status": 0,
+      "motion_status": 0,
+      "err_code": 0,
+      "timestamp": 1792477700.0837207,
+      "raw": {
+        "enable_vector": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "frame_ages_s": [
+          0.003,
+          0.003,
+          0.004,
+          0.003
+        ]
+      }
+    },
+    "at_unix": 1792477700.0875592
+  },
+  {
+    "type": "reset_transition_feedback",
+    "data": {
+      "joints_rad": [
+        0.038362,
+        -0.03625,
+        0.045867,
+        -0.208078,
+        -0.221814,
+        -0.032062
+      ],
+      "joints_deg": [
+        2.198,
+        -2.077,
+        2.628,
+        -11.922,
+        -12.709,
+        -1.837
+      ],
+      "gripper_m": 0.0,
+      "ee_xyz_mm": [
+        51.457,
+        6.113,
+        219.1
+      ],
+      "ee_rpy_deg": [
+        -39.09,
+        68.037,
+        -36.297
+      ],
+      "enabled": true,
+      "ctrl_mode": 0,
+      "arm_status": 0,
+      "motion_status": 0,
+      "err_code": 0,
+      "timestamp": 1792477700.1087182,
+      "raw": {
+        "enable_vector": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "frame_ages_s": [
+          0.003,
+          0.004,
+          0.004,
+          0.003
+        ]
+      }
+    },
+    "at_unix": 1792477700.1128435
+  },
+  {
+    "type": "reset_transition_feedback",
+    "data": {
+      "joints_rad": [
+        0.038362,
+        -0.03625,
+        0.045867,
+        -0.208078,
+        -0.221814,
+        -0.032062
+      ],
+      "joints_deg": [
+        2.198,
+        -2.077,
+        2.628,
+        -11.922,
+        -12.709,
+        -1.837
+      ],
+      "gripper_m": 0.0,
+      "ee_xyz_mm": [
+        51.457,
+        6.113,
+        219.1
+      ],
+      "ee_rpy_deg": [
+        -39.09,
+        68.037,
+        -36.297
+      ],
+      "enabled": false,
+      "ctrl_mode": 0,
+      "arm_status": 0,
+      "motion_status": 0,
+      "err_code": 0,
+      "timestamp": 1792477700.133723,
+      "raw": {
+        "enable_vector": [
+          false,
+          false,
+          false,
+          true,
+          false,
+          false
+        ],
+        "frame_ages_s": [
+          0.002,
+          0.002,
+          0.002,
+          0.001
+        ]
+      }
+    },
+    "at_unix": 1792477700.1361222
+  }
+]

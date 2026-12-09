@@ -1,0 +1,105 @@
+{
+  "version": "v13b",
+  "total": 2268,
+  "main": 1554,
+  "branch": 714,
+  "taskCount": 16,
+  "perTask": {
+    "apple_juice_order": {
+      "main": 115,
+      "branch": 78,
+      "total": 193
+    },
+    "bread_near_lemon": {
+      "main": 160,
+      "branch": 24,
+      "total": 184
+    },
+    "can_in_bin": {
+      "main": 56,
+      "branch": 144,
+      "total": 200
+    },
+    "close_drawer": {
+      "main": 190,
+      "branch": 10,
+      "total": 200
+    },
+    "cube_stack": {
+      "main": 86,
+      "branch": 60,
+      "total": 146
+    },
+    "cube_under_cup": {
+      "main": 87,
+      "branch": 60,
+      "total": 147
+    },
+    "hotdog_near_donut": {
+      "main": 38,
+      "branch": 23,
+      "total": 61
+    },
+    "milk_near_cup": {
+      "main": 31,
+      "branch": 11,
+      "total": 42
+    },
+    "open_drawer": {
+      "main": 200,
+      "branch": 0,
+      "total": 200
+    },
+    "pick_up_orange": {
+      "main": 63,
+      "branch": 71,
+      "total": 134
+    },
+    "push_basket": {
+      "main": 75,
+      "branch": 7,
+      "total": 82
+    },
+    "push_cereal": {
+      "main": 114,
+      "branch": 8,
+      "total": 122
+    },
+    "red_objects_in_basket": {
+      "main": 134,
+      "branch": 66,
+      "total": 200
+    },
+    "remove_cube_from_tray": {
+      "main": 108,
+      "branch": 92,
+      "total": 200
+    },
+    "shell_game": {
+      "main": 54,
+      "branch": 19,
+      "total": 73
+    },
+    "tomato_in_bowl": {
+      "main": 43,
+      "branch": 41,
+      "total": 84
+    }
+  },
+  "removed": 124,
+  "removedMain": 53,
+  "removedBranch": 71,
+  "seed": 13,
+  "capPerTask": 200,
+  "sourceRecordsUnchanged": true,
+  "physicalClearanceStillNeedsReview": [
+    "05-24__push_cereal__trial_0308"
+  ],
+  "packagedUniqueImages": 15397,
+  "originalUniqueImagePaths": 16354,
+  "imageReferences": 17563,
+  "imageBytes": 3599803342,
+  "trainingSha256": "dd33b7c53016905570d48ad0bfcedc9cd9a8aae9a2add1fcb00718ca4028a26f",
+  "normalizedSha256": "42509593750f345fd5363de2b2619b774fd1d8d4016bebcc00e9f2357b2e4fcd",
+  "runtimeImagePathBase": "Guava repository root (or guava_v13b_data root before copying)"
+}

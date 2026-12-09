@@ -1,0 +1,30 @@
+{
+  "sourceVersion": "v13b",
+  "sourceTrainingSha256": "7821e935d2f07fae0f69833219459e87403b3b5d104f8405c159bd6d4245895e",
+  "sourceNormalizedSha256": "22266bb59b9ed58cfd5cc46e700c9fe8f46136d5eb60d4101d327396b847f8e9",
+  "sourceManifestSha256": "31482e3ab0e6bf11040437707f486cfd2b9a04442d2778f3431d60c1a67ba99d",
+  "transformations": [
+    "Rewrite top-level image paths to data/version-13b/images/<prefix>/<SHA256>.png",
+    "Store byte-identical image files once when source file bytes match",
+    "Include compact episode manifest; complete per-record metadata retained"
+  ],
+  "messagesReasoningActionsLabelsLossFlagsAndMetadataUnchanged": true,
+  "sourceUnchanged": true,
+  "priorQC": {
+    "passed": true,
+    "episodes": 2268,
+    "uniqueIds": 2268,
+    "removedIds": 124,
+    "byteIdenticalSubset": true,
+    "exportMatches": true,
+    "capAndGroupPolicyChecked": true,
+    "orderIndependentSelectionChecked": true,
+    "imagePathsExist": true,
+    "newTextOrImages": false,
+    "sourceQualityInherited": true,
+    "scope": "Subset/integrity/export/group-count checks; prior QC inherited for byte-identical records. No new simulator replay or full image decode."
+  },
+  "physicalClearanceStillNeedsReview": [
+    "05-24__push_cereal__trial_0308"
+  ]
+}

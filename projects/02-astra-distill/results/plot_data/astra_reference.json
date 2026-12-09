@@ -1,0 +1,24 @@
+{
+  "later_teacher": {
+    "model": "GPT-6 Astra",
+    "approximate_reported_mean_sr_pct": 63,
+    "scope": "Later collection after execution-tool fixes, as reported by project author.",
+    "attempt_count": null,
+    "task_weights": null,
+    "per_task_sr_pct": null,
+    "matched_student_test": false
+  },
+  "ledger_crosscheck": {
+    "audit_file": "astra_collection_audit.json",
+    "successes": 223,
+    "all_attempts": 380,
+    "with_native_verdict": 319,
+    "tasks_represented": 6,
+    "relationship_to_reported_estimate": "Exact batch window for estimated 63% unspecified. These two batches are reported separately."
+  },
+  "earlier_inventory": {
+    "file": "/data7t-root/alice/cjtest/piper_storage_20261017_v1/archive/evidence/seven_official_inventory_20261017.json",
+    "sha256": "e34b5afdd87524cfa6496f8731dba3c9fa0f1410713fd9f2803686e9b41804a3",
+    "use": "Archive context only. Early rates are not task ceilings."
+  }
+}

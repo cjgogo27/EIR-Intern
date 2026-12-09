@@ -1,0 +1,18 @@
+\begin{table*}[t]\centering\color{revisionred}
+\caption{\rev{Native-positive / full-verifier-nonpass disagreement on the same 450-scene schedule. Causes are mutually exclusive by the listed precedence: workspace, hold, order/process, then missing evidence. These are verifier disagreements, not a gold-reference false-positive rate.}}
+\label{tab:nativedisagreement}\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Condition & Native $N$ & Verified $V$ & Workspace & Hold & Order/process & Unknown & Gap /450\\\midrule
+Base & 33 & 29 & 1 & 1 & 1 & 1 & 0.89\% \\
+
+SFT & 150 & 130 & 4 & 7 & 5 & 4 & 4.44\% \\
+
+Tools & 204 & 185 & 3 & 7 & 5 & 4 & 4.22\% \\
+
+RFT-H0 & 195 & 177 & 3 & 6 & 5 & 4 & 4.00\% \\
+
+RFT-Evo & 227 & 209 & 2 & 7 & 5 & 4 & 4.00\% \\
+
+Full & 257 & 239 & 2 & 7 & 5 & 4 & 4.00\% \\
+\bottomrule\end{tabular}
+\end{table*}

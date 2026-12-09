@@ -1,0 +1,41 @@
+======================================================================================================================
+THE THREE NUMBERS  (paired episode-for-episode; n = episodes the re-run actually covered)
+======================================================================================================================
+  HARNESS  archive base -> re-run base         n=303  148 vs 148  delta   +0.00 pp  p=1         b=12  c=12  CI [-3.30, +3.30]
+  TREAT    re-run base -> OFT arm              n=303  148 vs 177  delta   +9.57 pp  p=0.0141    b=80  c=51  CI [+2.31, +16.83]
+  REPORTED archive base -> OFT arm             n=303  148 vs 177  delta   +9.57 pp  p=0.0141    b=80  c=51  CI [+2.31, +16.83]
+
+  clean subset: tasks 1,2,4,5,6,7,9 (contiguous-reproducible)
+  HARNESS  archive base -> re-run base         n=226  119 vs 119  delta   +0.00 pp  p=1         b=0   c=0   CI [+0.00, +0.00]
+  TREAT    re-run base -> OFT arm              n=226  119 vs 154  delta  +15.49 pp  p=0.000562  b=67  c=32  CI [+7.08, +23.89]
+  REPORTED archive base -> OFT arm             n=226  119 vs 154  delta  +15.49 pp  p=0.000562  b=67  c=32  CI [+7.08, +23.89]
+
+  excluded subset: tasks 3 and 8 (need contiguous runs; my driver resumed mid-task)
+  HARNESS  archive base -> re-run base         n=77    29 vs 29   delta   +0.00 pp  p=1         b=12  c=12  CI [-11.69, +12.99]
+  TREAT    re-run base -> OFT arm              n=77    29 vs 23   delta   -7.79 pp  p=0.377     b=13  c=19  CI [-22.08, +6.49]
+  REPORTED archive base -> OFT arm             n=77    29 vs 23   delta   -7.79 pp  p=0.377     b=13  c=19  CI [-22.08, +6.49]
+
+======================================================================================================================
+PER-TASK TABLE - RE-RUN BASELINE (OFT harness, --ab_arm base)
+======================================================================================================================
+  task    n  arch  rerun   oft  rerun-arch  oft-rerun  succ_flips  step_mismatch
+     0    7     5      5     5          +0         +0           0              0
+     1   50    35     35    48          +0        +13           0              0
+     2   34    20     20    31          +0        +11           0              0
+     3   27    14     13    13          -1         +0           7             14  *needs contiguous run*
+     4   50    16     16    28          +0        +12           0              0
+     5   11    10     10     8          +0         -2           0              0
+     6   50    21     21    13          +0         -8           0              0
+     7   21    11     11    20          +0         +9           0              0
+     8   50    15     16    10          +1         -6          17             23  *needs contiguous run*
+     9    3     1      1     1          +0         +0           0              0
+   ALL  303   148    148   177          +0        +29          24             37
+
+======================================================================================================================
+TERMINATION / STEP-LIMIT DISTRIBUTION (identical step semantics check)
+======================================================================================================================
+  ARCHIVE base   n=303 max=530 failures=155 all_at_530=True max_failure=530 over_530=0
+  RERUN base     n=303 max=530 failures=155 all_at_530=True max_failure=530 over_530=0
+  OFT arm        n=303 max=530 failures=126 all_at_530=True max_failure=530 over_530=0
+
+wrote stats_final.json

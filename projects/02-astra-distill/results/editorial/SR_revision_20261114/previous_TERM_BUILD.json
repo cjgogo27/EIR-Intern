@@ -1,0 +1,32 @@
+{
+  "main": {
+    "pages": 11,
+    "no_unresolved_refs_or_overflow": true,
+    "distillation_table_page": 6,
+    "pdf_sha256": "b02c7db9ccf2c0ec717c1720b38cbb321fcf932fd424f8df7dfbec9359516c91"
+  },
+  "main2": {
+    "pages": 11,
+    "no_unresolved_refs_or_overflow": true,
+    "experiments_and_primary_table_page": 7,
+    "method_subsections": 5,
+    "experiment_subsections": 4,
+    "method_ends_on_page": 6,
+    "introduction_figure_page": 1,
+    "reference_count": 39,
+    "distillation_table_page": 7,
+    "pdf_sha256": "86ddcda477d52aa8fd62dc1e15954aefbfa27c6b23d7ed523be1e36015f412f3",
+    "review_date": "2026-11-14"
+  },
+  "supplement": {
+    "pages": 4,
+    "no_unresolved_refs_or_overflow": true,
+    "pdf_sha256": "e34badc562cdb0c4ee4ed9075271da26a061f8ae1d7cc1740a5537183f1acb4c"
+  },
+  "supplement2": {
+    "pages": 15,
+    "no_unresolved_refs_or_overflow": true,
+    "distillation_table_page": 6,
+    "pdf_sha256": "32a9e2dfd48d5abc10af1ddffd562e995507d94d77605f3d2a9ab47f585ac08b"
+  }
+}

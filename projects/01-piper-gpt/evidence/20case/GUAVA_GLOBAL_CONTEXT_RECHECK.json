@@ -1,0 +1,18 @@
+{
+  "initial_case_discovery_index_incomplete": {
+    "pairs": 448,
+    "baseline": 141,
+    "finetuned": 123,
+    "wins": 48,
+    "losses": 66
+  },
+  "complete_audit_sha256": "fb6389009bd7eae944651cf03223e55a511a07707931dce27ebf2a64d9207bcb",
+  "complete_audit_recomputed": {
+    "n": 450,
+    "baseline": 143,
+    "finetuned": 124,
+    "wins": 48,
+    "losses": 67
+  },
+  "scope": "Complete audit rows re-aggregated; no rerun of the 450 scenes."
+}

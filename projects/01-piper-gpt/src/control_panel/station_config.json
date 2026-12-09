@@ -1,0 +1,91 @@
+{
+  "can_interface": "can_follower",
+  "speed_percent": 5,
+  "gripper_effort_raw": 600,
+  "joint_limits_rad": [
+    [
+      -2.6179938779914944,
+      2.6179938779914944
+    ],
+    [
+      0.0,
+      3.141592653589793
+    ],
+    [
+      -2.9670597283903604,
+      0.0
+    ],
+    [
+      -1.7453292519943295,
+      1.7453292519943295
+    ],
+    [
+      -1.2217304763960306,
+      1.2217304763960306
+    ],
+    [
+      -2.0943951023931953,
+      2.0943951023931953
+    ]
+  ],
+  "tcp_offset_m": [
+    0.0,
+    0.0,
+    0.0655
+  ],
+  "tip_offset_m": [
+    0.0,
+    0.0,
+    0.14250000000000002
+  ],
+  "gripper_max_width_m": 0.1,
+  "tip_geometry_verified": true,
+  "top_camera_uid_prefix": "1-6.1.4-",
+  "wrist_camera_uid_prefix": "1-13.1.4-",
+  "sdk_library": "/home/ehr123/guava_piper_real/third_party/orbbec_v1.10.37_proxy/extracted/OrbbecSDK_v1.10.37/SDK/lib/libOrbbecSDK.so.1.10.37",
+  "can_lock_path": "/home/ehr123/guava_piper_real/runs/can0_trial.lock",
+  "preparation_root": "/home/ehr123/guava_piper_real",
+  "legacy_vendor_root": "/home/ehr123/guava_piper_real/control_panel_collection_20261018/hardware/vendor",
+  "astra_transport_root": "/home/ehr123/guava_piper_real/control_panel_collection_20261018/reference/runtime",
+  "urdf_path": "/home/ehr123/guava_piper_real/control_panel_collection_20261018/hardware/vendor/assets/piper_description.urdf",
+  "body_bounds_path": "/home/ehr123/guava_piper_real/control_panel_collection_20261018/hardware/vendor/real_deploy/assets/piper_obstacle_bounds.json",
+  "sam_url": "http://127.0.0.1:18219",
+  "execution_profile": "collector_relaxed",
+  "orientation_budget_deg": 15.0,
+  "z_floor_mm": 20.0,
+  "z_floor_provenance": {
+    "method": "teach-mode contact measurement + 12 mm clearance",
+    "measured_plane_base": [
+      -0.045482,
+      -0.056685,
+      0.022859
+    ],
+    "measured_tilt_deg": 4.16,
+    "points": 47286,
+    "rms_mm": 3.76,
+    "delta_vs_calibrated_mm": {
+      "at_0.20_0.00": 0.59,
+      "at_0.30_0.00": -0.88,
+      "at_0.35_0.10": -2.32
+    },
+    "margin_above_measured_plane_mm": 20.0,
+    "todo": "contact test to verify tip_offset_m=142.5 mm before lowering below 12 mm",
+    "contact_measured": true,
+    "tip_contact_offset_mm": 135.7,
+    "model_tip_offset_mm": 142.5,
+    "model_overestimate_mm": 6.8,
+    "uncertainty_mm": 3.0,
+    "note": "raised 12 -> 20 mm on 2026-10-20 because the table plane model shows ~6 mm local error under the gripper"
+  },
+  "tip_contact_offset_mm": 142.5,
+  "execution_profile_note": "show-harness safety model; name kept for the running panel, switch to show_harness after restart",
+  "divergence_resync_deg": 8.0,
+  "divergence_max_resyncs": 3,
+  "table_plane_refit": [
+    -0.03991013765131272,
+    -0.056912875009591156,
+    0.004666323519383394
+  ],
+  "table_plane_refit_note": "full-field fit slopes anchored to the locally measured table height around the target object (2026-10-20); used by the tip-floor check",
+  "tip_contact_offset_note": "restored 2026-10-20: the 135.7 value was compensating a table-plane error, not a finger-length error"
+}

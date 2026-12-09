@@ -1,0 +1,32 @@
+{
+  "action_index": 13,
+  "provider_call": 13,
+  "conversation_index": 25,
+  "emitted_call": {
+    "name": "grasp",
+    "arguments": {
+      "target_name": "red cube"
+    }
+  },
+  "recorded_action": {
+    "provider_call": 13,
+    "tool": "grasp",
+    "arguments": {
+      "target_name": "red cube"
+    },
+    "result": "{\"closure\": \"possible_contact\", \"grasp_confirmed\": false, \"gripper_width_m\": 0.03214, \"next_check\": \"Lift and inspect whether the intended object follows.\", \"grasp_center\": [0.25897646744707453, 0.21298134643513222, 0.050035004551058054], \"suggested_clearance_lift\": [0.25897646744707453, 0.21298134643513222, 0.09852230469584518], \"clearance_margin_m\": 0.02, \"contact_mode\": \"CAD fingertip\", \"tip_offset_from_middle_pad_m\": 0.03323891100000001, \"contact_tracking_error_m\": 0.0001106808159849041}",
+    "ok": true,
+    "seconds": 8.166096687316895,
+    "start_sim_time": 68.95000000002071,
+    "end_sim_time": 84.54999999998435
+  },
+  "before_path": "r6_DC_Full_s2_2_892001_r2/episodes/candidate/shell_game_892001_EVOLVED/native/images/trial_0000_message0025_image00.png",
+  "after_path": "r6_DC_Full_s2_2_892001_r2/episodes/candidate/shell_game_892001_EVOLVED/native/images/trial_0000_message0027_image00.png",
+  "alignment": "Nearest original image-bearing conversation messages before and after an exactly matched emitted tool name/arguments; internal multiple calls may share this interval.",
+  "before_sha256": "2c7e77d0cd3a8f5a51c204d969bf01aebc920ace56a43099bcbe44ea3da45662",
+  "after_sha256": "ab728375209f21372ee69106398b7824fb0b1f6f00c6b10dbc62454fdfc3c12d",
+  "case": "C05",
+  "variant": "Full_s2_r2",
+  "source_index_sha256": "6aa9469f45f0fb36975ea5139e7e03740abbcf3dff4a9b8d9a7db1c7009e5915",
+  "scope": "Recorded model-call interval; internal commands may share the interval. Not a full-verifier or training-eligibility audit."
+}

@@ -1,0 +1,208 @@
+﻿E:\EIR intern\guava\Piper_dataset_20261015\piper_parallel_scaling_v1\episodes\apple_juice_order\000\physical_state.jsonl.gz
+E:\EIR intern\guava\Piper_dataset_20261015\piper_parallel_scaling_v1\episodes\apple_juice_order\001\physical_state.jsonl.gz
+E:\EIR intern\guava\Piper_dataset_20261015\piper_parallel_scaling_v1\episodes\apple_juice_order\002\physical_state.jsonl.gz
+E:\EIR intern\guava\Piper_dataset_20261015\piper_parallel_scaling_v1\episodes\apple_juice_order\003\physical_state.jsonl.gz
+E:\EIR intern\guava\Piper_dataset_20261015\piper_parallel_scaling_v1\episodes\close_drawer\000\physical_state.jsonl.gz
+E:\EIR intern\guava\Piper_dataset_20261015\piper_parallel_scaling_v1\episodes\close_drawer\001\physical_state.jsonl.gz
+E:\EIR intern\guava\Piper_dataset_20261015\piper_parallel_scaling_v1\episodes\close_drawer\002\physical_state.jsonl.gz
+E:\EIR intern\guava\Piper_dataset_20261015\piper_parallel_scaling_v1\episodes\close_drawer\003\physical_state.jsonl.gz
+E:\EIR intern\guava\Piper_dataset_20261015\piper_parallel_scaling_v1\episodes\push_basket\000\physical_state.jsonl.gz
+E:\EIR intern\guava\Piper_dataset_20261015\piper_parallel_scaling_v1\episodes\push_basket\001\physical_state.jsonl.gz
+E:\EIR intern\guava\Piper_dataset_20261015\piper_parallel_scaling_v1\episodes\push_basket\002\physical_state.jsonl.gz
+E:\EIR intern\guava\Piper_dataset_20261015\piper_parallel_scaling_v1\episodes\push_basket\003\physical_state.jsonl.gz
+E:\EIR intern\guava\Piper_dataset_20261015\piper_parallel_scaling_v1\episodes\remove_cube_from_tray\000\physical_state.jsonl.gz
+E:\EIR intern\guava\Piper_dataset_20261015\piper_parallel_scaling_v1\episodes\remove_cube_from_tray\001\physical_state.jsonl.gz
+E:\EIR intern\guava\Piper_dataset_20261015\piper_parallel_scaling_v1\episodes\remove_cube_from_tray\002\physical_state.jsonl.gz
+E:\EIR intern\guava\Piper_dataset_20261015\piper_parallel_scaling_v1\episodes\remove_cube_from_tray\003\physical_state.jsonl.gz
+E:\EIR intern\guava\Piper_dataset_20261015\piper_parallel_scaling_v1\episodes\can_in_bin\000\physical_state.jsonl.gz
+E:\EIR intern\guava\Piper_dataset_20261015\piper_parallel_scaling_v1\episodes\can_in_bin\001\physical_state.jsonl.gz
+E:\EIR intern\guava\Piper_dataset_20261015\piper_parallel_scaling_v1\episodes\can_in_bin\002\physical_state.jsonl.gz
+E:\EIR intern\guava\Piper_dataset_20261015\piper_parallel_scaling_v1\episodes\can_in_bin\003\physical_state.jsonl.gz
+E:\EIR intern\guava\Piper_dataset_20261015\piper_parallel_scaling_v1\episodes\red_objects_in_basket\000\physical_state.jsonl.gz
+E:\EIR intern\guava\Piper_dataset_20261015\piper_parallel_scaling_v1\episodes\red_objects_in_basket\001\physical_state.jsonl.gz
+E:\EIR intern\guava\Piper_dataset_20261015\piper_parallel_scaling_v1\episodes\red_objects_in_basket\002\physical_state.jsonl.gz
+E:\EIR intern\guava\Piper_dataset_20261015\piper_parallel_scaling_v1\episodes\red_objects_in_basket\003\physical_state.jsonl.gz
+E:\EIR intern\guava\Piper_dataset_20261015\piper_parallel_scaling_v1\episodes\shell_game\000\physical_state.jsonl.gz
+E:\EIR intern\guava\Piper_dataset_20261015\piper_parallel_scaling_v1\episodes\shell_game\001\physical_state.jsonl.gz
+E:\EIR intern\guava\Piper_dataset_20261015\piper_parallel_scaling_v1\episodes\shell_game\002\physical_state.jsonl.gz
+E:\EIR intern\guava\Piper_单条轨迹与最简README_apple_juice_order_20261017\0000000_base_apple_juice_order\physical_state.jsonl.gz
+E:\EIR intern\_traj_inspect\0000000_base_apple_juice_order\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_complex_tasks_20261031\jobs\C01\episodes\exploratory\apple_juice_order_871001_H0\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_complex_tasks_20261031\jobs\C01\episodes\exploratory\apple_juice_order_871001_H3\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_complex_tasks_20261031\jobs\C02\episodes\exploratory\shell_game_872001_H0\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_complex_tasks_20261031\jobs\C02\episodes\exploratory\shell_game_872001_H3\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_complex_tasks_20261031\jobs\C03\episodes\exploratory\apple_juice_order_871002_H0\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_complex_tasks_20261031\jobs\C03\episodes\exploratory\apple_juice_order_871002_H3\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_complex_tasks_20261031\jobs\C04\episodes\exploratory\shell_game_872002_H0\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_complex_tasks_20261031\jobs\C04\episodes\exploratory\shell_game_872002_H3\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_complex_tasks_20261031\jobs\C05\episodes\exploratory\apple_juice_order_871003_H0\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_complex_tasks_20261031\jobs\C05\episodes\exploratory\apple_juice_order_871003_H3\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_complex_tasks_20261031\jobs\C06\episodes\exploratory\shell_game_872003_H0\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_complex_tasks_20261031\jobs\C06\episodes\exploratory\shell_game_872003_H3\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_complex_tasks_20261031\jobs\C07\episodes\exploratory\apple_juice_order_871004_H0\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_complex_tasks_20261031\jobs\C07\episodes\exploratory\apple_juice_order_871004_H3\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_complex_tasks_20261031\jobs\C08\episodes\exploratory\shell_game_872004_H0\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_complex_tasks_20261031\jobs\C08\episodes\exploratory\shell_game_872004_H3\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_table_completion_20261101\jobs\T01\episodes\exploratory\apple_juice_order_871001_H2\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_table_completion_20261101\jobs\T01\episodes\exploratory\apple_juice_order_871001_H4\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_table_completion_20261101\jobs\T01\preflight\preflight_a\apple_juice_order_871001_H0\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_table_completion_20261101\jobs\T01\preflight\preflight_b\apple_juice_order_871001_H3\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_table_completion_20261101\jobs\T01_retry1\episodes\exploratory\apple_juice_order_871001_H2\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_table_completion_20261101\jobs\T02_r2\episodes\exploratory\apple_juice_order_871001_H0\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_table_completion_20261101\jobs\T03_r2\episodes\exploratory\shell_game_872001_H0\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_table_completion_20261101\jobs\T04_r2\episodes\exploratory\shell_game_872001_H2\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_table_completion_20261101\jobs\T04_r2\episodes\exploratory\shell_game_872001_H4\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_table_completion_20261101\jobs\T05_r2\episodes\exploratory\apple_juice_order_871002_H0\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_table_completion_20261101\jobs\T06_r2\episodes\exploratory\apple_juice_order_871002_H2\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_table_completion_20261101\jobs\T06_r2\episodes\exploratory\apple_juice_order_871002_H4\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_table_completion_20261101\jobs\T07_r2\episodes\exploratory\shell_game_872002_H2\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_table_completion_20261101\jobs\T07_r2\episodes\exploratory\shell_game_872002_H4\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_table_completion_20261101\jobs\T08_r2\episodes\exploratory\shell_game_872002_H0\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_table_completion_20261101\jobs\T09_r2\episodes\exploratory\apple_juice_order_871003_H2\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_table_completion_20261101\jobs\T09_r2\episodes\exploratory\apple_juice_order_871003_H4\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_table_completion_20261101\jobs\T10_r2\episodes\exploratory\apple_juice_order_871003_H0\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_table_completion_20261101\jobs\T11_r2\episodes\exploratory\shell_game_872003_H0\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_table_completion_20261101\jobs\T12_r2\episodes\exploratory\shell_game_872003_H2\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_table_completion_20261101\jobs\T12_r2\episodes\exploratory\shell_game_872003_H4\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_table_completion_20261101\jobs\T13_r2\episodes\exploratory\apple_juice_order_871004_H0\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_table_completion_20261101\jobs\T14_r2\episodes\exploratory\apple_juice_order_871004_H2\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_table_completion_20261101\jobs\T14_r2\episodes\exploratory\apple_juice_order_871004_H4\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_table_completion_20261101\jobs\T15_r2\episodes\exploratory\shell_game_872004_H2\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_table_completion_20261101\jobs\T15_r2\episodes\exploratory\shell_game_872004_H4\physical_state.jsonl.gz
+E:\CVPR\table_completion_20261101\evidence_final\piper_table_completion_20261101\jobs\T16_r2\episodes\exploratory\shell_game_872004_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720003\episodes\motion\can_in_bin_1720003_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720003\episodes\text\can_in_bin_1720003_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720003\episodes\H0\can_in_bin_1720003_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720003\episodes\visual\can_in_bin_1720003_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720102\episodes\text\shell_game_1720102_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720102\episodes\motion\shell_game_1720102_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720102\episodes\ground\shell_game_1720102_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720102\episodes\visual\shell_game_1720102_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720302\episodes\visual\cube_stack_reverse_1720302_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720302\episodes\random\cube_stack_reverse_1720302_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720302\episodes\motion\cube_stack_reverse_1720302_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720302\episodes\text\cube_stack_reverse_1720302_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720103\episodes\random\shell_game_1720103_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720103\episodes\motion\shell_game_1720103_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720103\episodes\visual\shell_game_1720103_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720103\episodes\text\shell_game_1720103_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720203\episodes\ground\apple_juice_order_1720203_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720203\episodes\visual\apple_juice_order_1720203_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720203\episodes\text\apple_juice_order_1720203_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720203\episodes\motion\apple_juice_order_1720203_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720202\episodes\text\apple_juice_order_1720202_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720202\episodes\H0\apple_juice_order_1720202_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720202\episodes\visual\apple_juice_order_1720202_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720202\episodes\motion\apple_juice_order_1720202_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720101\episodes\H0\shell_game_1720101_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720101\episodes\visual\shell_game_1720101_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720101\episodes\motion\shell_game_1720101_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720101\episodes\text\shell_game_1720101_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720201\episodes\random\apple_juice_order_1720201_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720201\episodes\motion\apple_juice_order_1720201_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720201\episodes\visual\apple_juice_order_1720201_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720201\episodes\text\apple_juice_order_1720201_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720001\episodes\H0\can_in_bin_1720001_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720001\episodes\visual\can_in_bin_1720001_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720001\episodes\text\can_in_bin_1720001_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720001\episodes\motion\can_in_bin_1720001_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720200\episodes\random\apple_juice_order_1720200_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720200\episodes\visual\apple_juice_order_1720200_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720200\episodes\motion\apple_juice_order_1720200_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720200\episodes\text\apple_juice_order_1720200_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720303\episodes\text\cube_stack_reverse_1720303_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720303\episodes\visual\cube_stack_reverse_1720303_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720303\episodes\motion\cube_stack_reverse_1720303_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720303\episodes\H0\cube_stack_reverse_1720303_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720000\episodes\ground\can_in_bin_1720000_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720000\episodes\visual\can_in_bin_1720000_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720000\episodes\motion\can_in_bin_1720000_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720000\episodes\text\can_in_bin_1720000_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720100\episodes\H0\shell_game_1720100_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720100\episodes\visual\shell_game_1720100_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720100\episodes\text\shell_game_1720100_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720100\episodes\motion\shell_game_1720100_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720301\episodes\motion\cube_stack_reverse_1720301_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720301\episodes\text\cube_stack_reverse_1720301_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720301\episodes\H0\cube_stack_reverse_1720301_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720301\episodes\visual\cube_stack_reverse_1720301_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720300\episodes\H0\cube_stack_reverse_1720300_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720300\episodes\visual\cube_stack_reverse_1720300_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720300\episodes\motion\cube_stack_reverse_1720300_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720300\episodes\text\cube_stack_reverse_1720300_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720002\episodes\text\can_in_bin_1720002_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720002\episodes\visual\can_in_bin_1720002_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720002\episodes\H0\can_in_bin_1720002_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\stage3_visual_lane_20261103\monitoring\final\jobs\test_1720002\episodes\motion\can_in_bin_1720002_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44000000\episodes\H0\can_in_bin_44000000_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44000001\episodes\H0\can_in_bin_44000001_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44000002\episodes\H0\can_in_bin_44000002_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44000003\episodes\H0\can_in_bin_44000003_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44000004\episodes\H0\can_in_bin_44000004_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44000005\episodes\H0\can_in_bin_44000005_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44000006\episodes\H0\can_in_bin_44000006_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44000007\episodes\H0\can_in_bin_44000007_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44000008\episodes\H0\can_in_bin_44000008_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44000009\episodes\H0\can_in_bin_44000009_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44000010\episodes\H0\can_in_bin_44000010_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44000011\episodes\H0\can_in_bin_44000011_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44000012\episodes\H0\can_in_bin_44000012_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44000013\episodes\H0\can_in_bin_44000013_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44000014\episodes\H0\can_in_bin_44000014_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44000015\episodes\H0\can_in_bin_44000015_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44001000\episodes\H0\shell_game_44001000_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44001001\episodes\H0\shell_game_44001001_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44001002\episodes\H0\shell_game_44001002_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44001003\episodes\H0\shell_game_44001003_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44001004\episodes\H0\shell_game_44001004_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44001005\episodes\H0\shell_game_44001005_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44001006\episodes\H0\shell_game_44001006_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44001007\episodes\H0\shell_game_44001007_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44001008\episodes\H0\shell_game_44001008_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44001009\episodes\H0\shell_game_44001009_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44001010\episodes\H0\shell_game_44001010_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44001011\episodes\H0\shell_game_44001011_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44001012\episodes\H0\shell_game_44001012_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44001013\episodes\H0\shell_game_44001013_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44001014\episodes\H0\shell_game_44001014_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44001015\episodes\H0\shell_game_44001015_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44002000\episodes\H0\apple_juice_order_44002000_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44002001\episodes\H0\apple_juice_order_44002001_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44002002\episodes\H0\apple_juice_order_44002002_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44002003\episodes\H0\apple_juice_order_44002003_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44002004\episodes\H0\apple_juice_order_44002004_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44002005\episodes\H0\apple_juice_order_44002005_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44002006\episodes\H0\apple_juice_order_44002006_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44002007\episodes\H0\apple_juice_order_44002007_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44002008\episodes\H0\apple_juice_order_44002008_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44002009\episodes\H0\apple_juice_order_44002009_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44002010\episodes\H0\apple_juice_order_44002010_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44002011\episodes\H0\apple_juice_order_44002011_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44002012\episodes\H0\apple_juice_order_44002012_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44002013\episodes\H0\apple_juice_order_44002013_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44002014\episodes\H0\apple_juice_order_44002014_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44002015\episodes\H0\apple_juice_order_44002015_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44003000\episodes\H0\cube_stack_reverse_44003000_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44003001\episodes\H0\cube_stack_reverse_44003001_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44003002\episodes\H0\cube_stack_reverse_44003002_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44003003\episodes\H0\cube_stack_reverse_44003003_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44003004\episodes\H0\cube_stack_reverse_44003004_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44003005\episodes\H0\cube_stack_reverse_44003005_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44003006\episodes\H0\cube_stack_reverse_44003006_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44003007\episodes\H0\cube_stack_reverse_44003007_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44003008\episodes\H0\cube_stack_reverse_44003008_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44003009\episodes\H0\cube_stack_reverse_44003009_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44003010\episodes\H0\cube_stack_reverse_44003010_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44003011\episodes\H0\cube_stack_reverse_44003011_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44003012\episodes\H0\cube_stack_reverse_44003012_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44003013\episodes\H0\cube_stack_reverse_44003013_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44003014\episodes\H0\cube_stack_reverse_44003014_H0\physical_state.jsonl.gz
+E:\CVPR\reason_step_rft_20261101\whale_robot_20261104\final\jobs\cold_44003015\episodes\H0\cube_stack_reverse_44003015_H0\physical_state.jsonl.gz
+E:\CVPR\cvpr2027_comparison_v4_20261108\verified_cases\source\jobs\r6_E_final_891303_r2\episodes\H0\apple_juice_order_891303_H0\physical_state.jsonl.gz
+E:\CVPR\cvpr2027_comparison_v4_20261108\verified_cases\source\jobs\r6_E_final_891303_r2\episodes\Full_s2\apple_juice_order_891303_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\cvpr2027_comparison_v4_20261108\verified_cases\source\jobs\r6_E_final_892304_r2\episodes\Full_s2\shell_game_892304_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\cvpr2027_comparison_v4_20261108\verified_cases\source\jobs\r6_E_final_892304_r2\episodes\NoReason_s1\shell_game_892304_H0\physical_state.jsonl.gz
+E:\CVPR\cvpr2027_comparison_v4_20261108\verified_cases\source\jobs\r6_E_final_894301_r2\episodes\NoReason_s2\cube_stack_reverse_894301_EVOLVED\physical_state.jsonl.gz
+E:\CVPR\cvpr2027_comparison_v4_20261108\verified_cases\source\jobs\r6_E_final_894301_r2\episodes\Full_s1\cube_stack_reverse_894301_H0\physical_state.jsonl.gz
+E:\CVPR\cvpr2027_comparison_v4_20261108\verified_cases\source\jobs\r6_E_final_893303_r2\episodes\H0\can_in_bin_893303_H0\physical_state.jsonl.gz
+E:\CVPR\cvpr2027_comparison_v4_20261108\verified_cases\source\jobs\r6_E_final_893303_r2\episodes\NoReason_s2\can_in_bin_893303_EVOLVED\physical_state.jsonl.gz

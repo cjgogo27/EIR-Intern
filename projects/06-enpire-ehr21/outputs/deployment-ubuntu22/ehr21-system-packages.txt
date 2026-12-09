@@ -1,0 +1,5 @@
+libassimp5:amd64	5.2.2~ds0-1
+liboctomap1.9:amd64	1.9.7+dfsg-3
+ros-humble-desktop	0.10.0-1jammy.20261110.141738
+ros-humble-realtime-tools	2.15.1-1jammy.20261110.103541
+ros-humble-ros2-control	2.54.4-1jammy.20261110.132950

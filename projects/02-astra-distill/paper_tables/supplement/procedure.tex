@@ -1,0 +1,19 @@
+\par\medskip\noindent
+\begin{minipage}{\columnwidth}
+\small\setlength{\tabcolsep}{3pt}\hrule\smallskip
+\textbf{Procedure 1: TERM optimization and evaluation}\\[2pt]
+\textbf{Inputs:} teacher records, original harness $\hzero$, fixed predicates, disjoint scene splits, and search/update budgets.\\
+\begin{tabular}{@{}p{.05\linewidth}p{.91\linewidth}@{}}
+1 & Distill $\initpolicy$ using recorded assistant targets.\\
+2 & Initialize the incumbent to $\hzero$ and collect development diagnoses.\\
+3 & Propose code edits from the incumbent and accumulated evidence.\\
+4 & Execute candidate and incumbent from matched development states.\\
+5 & Retain gains, regressions, and costs; accept only an improving candidate. Repeat within the proposal budget.\\
+6 & Select and freeze $\hstar$ before collecting training data.\\
+7 & Collect with $\initpolicy$ under both harnesses; verify, attribute, and task-match the retained records.\\
+8 & Train $\pi_{\rm orig}$ and $\finalpolicy$ with matched update budgets.\\
+9 & Evaluate SFT, Tools, RFT-H0, RFT-Evo, and Full on the frozen test scenes.\\
+\end{tabular}\\[2pt]
+\textbf{Outputs:} frozen policies and harnesses, paired outcomes, and the data-source comparison under $\hzero$.
+\smallskip\hrule
+\end{minipage}\par\medskip

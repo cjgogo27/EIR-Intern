@@ -1,0 +1,368 @@
+{
+  "source_root": "/home/eir/cjfrank/piper_staged/20261013_v1/src",
+  "job_root": "/home/eir/cjfrank/piper_staged/20261013_v1/evidence/job_piper_review_replacement_20261017_v1",
+  "files": {
+    "source/guava/collection/__init__.py": {
+      "bytes": 8,
+      "sha256": "65c4e6f7de5407c877a1bdb06b19236995ae1551320dd8bdd63b0bc58205246a",
+      "collection_freeze_verified": false
+    },
+    "source/guava/collection/perturbation.py": {
+      "bytes": 4151,
+      "sha256": "4bd3b53873110aec07d503735921cf8e3ab6c7a1814266ebc1cb2c970cdca9c7",
+      "collection_freeze_verified": false
+    },
+    "source/guava/collection/safe_checkpoint.py": {
+      "bytes": 2660,
+      "sha256": "ee17f7f01f6e5ada855b41980c3fe3f644cf1e63da590cee6febb49c76ef70ac",
+      "collection_freeze_verified": false
+    },
+    "source/guava/collection/checkpoint.py": {
+      "bytes": 5618,
+      "sha256": "de1474f441f6c132f40251300bc74dae8fc34bf6c19729ab3de9d7eed9da5ba5",
+      "collection_freeze_verified": false
+    },
+    "source/guava/collection/reasoning.py": {
+      "bytes": 1499,
+      "sha256": "b2ecafeb83ebf2458070da8abd5aa315913d9b5f447e13707b9142b9d97c88ec",
+      "collection_freeze_verified": false
+    },
+    "source/guava/collection/runner.py": {
+      "bytes": 3782,
+      "sha256": "815481da8621239965c332e6f545964b457aab61285f76a93a9bf5702f289881",
+      "collection_freeze_verified": false
+    },
+    "source/guava/collection/system_prompt.txt": {
+      "bytes": 9180,
+      "sha256": "bcd61867839fa69dd9102916e6c400496c813dad7cb124f315c00e528e758bd1",
+      "collection_freeze_verified": false
+    },
+    "source/guava/collection/trial.py": {
+      "bytes": 3364,
+      "sha256": "0361dd39c97a2987a985102aaa61758d030f452ea44cadc39cf04b4346e7fa0a",
+      "collection_freeze_verified": false
+    },
+    "source/guava/collection/branch.py": {
+      "bytes": 16161,
+      "sha256": "04b647dc1edbc90ee998e03d851e224c1953c493314d93fba1c7c69f8834073f",
+      "collection_freeze_verified": false
+    },
+    "source/guava/collection/snapshot.py": {
+      "bytes": 6210,
+      "sha256": "10ef49435b8b0237a2ad2d3a4f55a40d159b7d0fd5ca1a76e4b45ffa00e8f813",
+      "collection_freeze_verified": false
+    },
+    "source/guava/collection/rollout.py": {
+      "bytes": 9441,
+      "sha256": "f758c7a3e8b23e45d48f5aac89e019cf6c5f4f5b307bcc56e09b4056e09ba56b",
+      "collection_freeze_verified": false
+    },
+    "source/guava/collection/piper_system_prompt.txt": {
+      "bytes": 9538,
+      "sha256": "6afb7146ac5822f94ba26187d1ed6cd37b21f9a39e99a33f0565db10a95bdf0d",
+      "collection_freeze_verified": false
+    },
+    "source/guava/collection/trajectory.py": {
+      "bytes": 12060,
+      "sha256": "3e5cf0afe18bdbd1fd67776052b29439e061300121dc8e88cad6610acc58199e",
+      "collection_freeze_verified": false
+    },
+    "source/guava/tools/__init__.py": {
+      "bytes": 8,
+      "sha256": "65c4e6f7de5407c877a1bdb06b19236995ae1551320dd8bdd63b0bc58205246a",
+      "collection_freeze_verified": false
+    },
+    "source/guava/tools/tools.py": {
+      "bytes": 46752,
+      "sha256": "14fb3b63e7627cdb1f00c474a176237f96b8d730d18dd9303b87731e633a7925",
+      "collection_freeze_verified": false
+    },
+    "source/guava/tools/coordinate_frame.py": {
+      "bytes": 3408,
+      "sha256": "e1ab00ffc940d611eebcab21d9e811ab9fbd4a1abe047d24fd7732a4ab28f03c",
+      "collection_freeze_verified": false
+    },
+    "source/guava/tools/piper_tools.py": {
+      "bytes": 9083,
+      "sha256": "857b5b7dc56ac0a03c2d84bd038cd5dfde505257633d2b989d43e6fe8ead0615",
+      "collection_freeze_verified": false
+    },
+    "source/guava/tools/model_contract.py": {
+      "bytes": 1597,
+      "sha256": "0e444a1a472dd0b7f2f9ba1522f3a31e7c4aa7c137d7f51ae9742de99981655f",
+      "collection_freeze_verified": false
+    },
+    "source/guava/tools/schema.py": {
+      "bytes": 2376,
+      "sha256": "4d34acc674cf37e9230d7997d28ae3cc22bcfde696d7b974f4764f3fec5d3414",
+      "collection_freeze_verified": false
+    },
+    "source/guava/llm/__init__.py": {
+      "bytes": 8,
+      "sha256": "65c4e6f7de5407c877a1bdb06b19236995ae1551320dd8bdd63b0bc58205246a",
+      "collection_freeze_verified": false
+    },
+    "source/guava/llm/providers/__init__.py": {
+      "bytes": 488,
+      "sha256": "ec5be79aac9c731792756880e095cf2f26920a11d733d5cbbe27a771e0376134",
+      "collection_freeze_verified": false
+    },
+    "source/guava/llm/providers/openai_compat.py": {
+      "bytes": 3322,
+      "sha256": "16f80cba1bd5266ef10953828c7b3fb59e815f6d693ce7c00d655c1acf18d8af",
+      "collection_freeze_verified": false
+    },
+    "source/guava/llm/providers/google.py": {
+      "bytes": 3094,
+      "sha256": "f0daa85a1c14ffd8f85f2caacffdcce214af30c66038c9d653b2995a8dd6db51",
+      "collection_freeze_verified": false
+    },
+    "source/guava/llm/providers/anthropic.py": {
+      "bytes": 2142,
+      "sha256": "de84a0fdf95dbb6dadee497a08c735c628c1ce30dc2ed9a3963dd9853fef98b7",
+      "collection_freeze_verified": false
+    },
+    "source/guava/llm/providers/output_error.py": {
+      "bytes": 248,
+      "sha256": "ed55104537cf501f2fd39dfea676a68ae413271283bdd6493a2a702f9fd8cd74",
+      "collection_freeze_verified": false
+    },
+    "source/guava/llm/providers/responses.py": {
+      "bytes": 5021,
+      "sha256": "3bfcf404bd6049da5f590dd7b0c887e9ae56a8ec55409d36d237905438ca0388",
+      "collection_freeze_verified": false
+    },
+    "source/guava/llm/client.py": {
+      "bytes": 6149,
+      "sha256": "07ddeb473b391f4287d552c803cd2769e19e00ad10fb906c5ced8504876ef6dd",
+      "collection_freeze_verified": false
+    },
+    "source/guava/llm/provider_settings.py": {
+      "bytes": 895,
+      "sha256": "787903feb6f0b60763ab1f5e2f635f1f75f0bece1d87226c4a80ac243d8e9435",
+      "collection_freeze_verified": false
+    },
+    "source/guava/robot/__init__.py": {
+      "bytes": 8,
+      "sha256": "65c4e6f7de5407c877a1bdb06b19236995ae1551320dd8bdd63b0bc58205246a",
+      "collection_freeze_verified": false
+    },
+    "source/guava/robot/piper_motion.py": {
+      "bytes": 2177,
+      "sha256": "ea35a4c6ba45496ceca79c7e83f1bcd8a394cef6ad8c557817892d1d2a897acf",
+      "collection_freeze_verified": false
+    },
+    "source/guava/robot/ik/__init__.py": {
+      "bytes": 345,
+      "sha256": "a7c907d1399f687ee8778f47b2b894d119dbf1daea815a038ec0f013bcf7b0ea",
+      "collection_freeze_verified": false
+    },
+    "source/guava/robot/ik/ik_pose.py": {
+      "bytes": 36519,
+      "sha256": "5e2ae0be305fde4f00f787b852aad117e7552a35be6b20759f2d57e199b5c867",
+      "collection_freeze_verified": false
+    },
+    "source/guava/robot/arm.py": {
+      "bytes": 26499,
+      "sha256": "26ef6e3f2c64145e02954ea5e145c9ca16272be931c74a08967c0e701b52af99",
+      "collection_freeze_verified": false
+    },
+    "source/guava/perception/sam3.py": {
+      "bytes": 5037,
+      "sha256": "16f434a9665b8d52f4b29657ef45d945cd1cf1842e089c9fa7e668cd20b9b553",
+      "collection_freeze_verified": false
+    },
+    "source/guava/perception/__init__.py": {
+      "bytes": 9060,
+      "sha256": "20b7bfeb473b7387dd7e72608e3562fc94b90f8d12b750ac4ce95a3a2c0e2d98",
+      "collection_freeze_verified": false
+    },
+    "source/guava/perception/gt.py": {
+      "bytes": 2972,
+      "sha256": "afc1ae0fa5b605b989f61965bd6e4063fb452335aea9b7a8bfb056b1b30acf9f",
+      "collection_freeze_verified": false
+    },
+    "source/guava/perception/graspgen.py": {
+      "bytes": 4620,
+      "sha256": "73318bca63e9d917c7fa86ad0c41db89f19938e7da2d16800262906aab7eb01a",
+      "collection_freeze_verified": false
+    },
+    "source/guava/__init__.py": {
+      "bytes": 8,
+      "sha256": "65c4e6f7de5407c877a1bdb06b19236995ae1551320dd8bdd63b0bc58205246a",
+      "collection_freeze_verified": false
+    },
+    "source/guava/config.py": {
+      "bytes": 12068,
+      "sha256": "f8fc0d3d15e9531d802c347a433134dadc3ab4e872e9fcffe838951be2653860",
+      "collection_freeze_verified": false
+    },
+    "runtime/three_task_runtime.py": {
+      "bytes": 11329,
+      "sha256": "d5ef022ffe1bf5b594b9ad13366aa0003c6b018c319f54c9820fcc642c112e63",
+      "collection_freeze_verified": true
+    },
+    "runtime/motion_contract_apple_v34.py": {
+      "bytes": 2992,
+      "sha256": "b2e82a95389d95253d61ed4dba1113f6f5e0335e6c8ac4c4ec364307d545f3a6",
+      "collection_freeze_verified": true
+    },
+    "runtime/manager.py": {
+      "bytes": 13551,
+      "sha256": "5371a94a6f7286df111df58ddefb1114a06c453d1bdccb91e5a3f3f9c4112c1a",
+      "collection_freeze_verified": true
+    },
+    "runtime/drawer_observation.py": {
+      "bytes": 680,
+      "sha256": "e994b6b057a4cd4b50f2d05a1487d49055fc3d46ddc4f01c3999ddc2cd43b72d",
+      "collection_freeze_verified": true
+    },
+    "runtime/quota.py": {
+      "bytes": 1766,
+      "sha256": "9ab0f6e626e64e459f19816f9cc07cce9e59bab59246e7f26929c649f6aac151",
+      "collection_freeze_verified": true
+    },
+    "runtime/tray_tip_feedback_v26.py": {
+      "bytes": 3226,
+      "sha256": "e2729def32b7065ee5ce0451d2ccb8af7dd8cc5f510397d878a8a2c6cd3350fb",
+      "collection_freeze_verified": true
+    },
+    "runtime/geometry_cadhull_v22.py": {
+      "bytes": 609,
+      "sha256": "d3a07bb2a719a5aba8929d563fb033f27fc82de6f91f27c092bd17322336cb66",
+      "collection_freeze_verified": true
+    },
+    "runtime/contact_path_v33.py": {
+      "bytes": 1750,
+      "sha256": "ca031c47a00a09632857da6701be5338ddc951bbff8043bc0d40dbe52f492435",
+      "collection_freeze_verified": true
+    },
+    "runtime/quality_runtime.py": {
+      "bytes": 5712,
+      "sha256": "c7347fa2b79438be2cffad1ae7a28f6d29810355223fe88501617bb8609b1e02",
+      "collection_freeze_verified": true
+    },
+    "runtime/motion_contract_tray_v26.py": {
+      "bytes": 2974,
+      "sha256": "7aa3f6d31d9512dc1f48e619b612694025aeb9b18a1e3e07c0e0d4a2f44b1921",
+      "collection_freeze_verified": true
+    },
+    "runtime/single_view_runtime.py": {
+      "bytes": 2768,
+      "sha256": "ff1d185670422009482ee3525f6f5968a74b290ab7619a42f641d7d253e885bb",
+      "collection_freeze_verified": true
+    },
+    "runtime/feedback_contract.py": {
+      "bytes": 1987,
+      "sha256": "04270d69ca1788851a97ab86a91d36bc21a4e4561cadf6dbd9a3f0324facecd8",
+      "collection_freeze_verified": true
+    },
+    "runtime/worker.py": {
+      "bytes": 12306,
+      "sha256": "58dd293e21f308bdf0e7e1e8f439b8bf1ee7f4113106f6d50bf847a2872d7f97",
+      "collection_freeze_verified": true
+    },
+    "runtime/juice_tip_feedback_v39.py": {
+      "bytes": 3077,
+      "sha256": "6251f431376477ad67b10c9753aea3d6b9f7a10895e0b7952ae92dfa191c5c26",
+      "collection_freeze_verified": true
+    },
+    "runtime/official_config.py": {
+      "bytes": 7303,
+      "sha256": "5a694c2f9f814b56e90acb2cfdd87efcde4afae3e5331adab711f60e29c61a3e",
+      "collection_freeze_verified": true
+    },
+    "runtime/robot_self_filter_v2.py": {
+      "bytes": 3330,
+      "sha256": "c56c87e6a5268a4ffa2ec935ba2197360a3693e21200e35f9b6d2c118c95b7ea",
+      "collection_freeze_verified": true
+    },
+    "runtime/canonical_tools_runtime.py": {
+      "bytes": 2803,
+      "sha256": "63ff10846c2a405e6e6e6f193f8f4d82e41d2aeb67e6236e9863ea2c371ff5af",
+      "collection_freeze_verified": true
+    },
+    "runtime/observation_clearance_v1.py": {
+      "bytes": 1030,
+      "sha256": "35747b94bdcb68cf28cf30566035051b99dbe2602a8be10df9ebd3a083033069",
+      "collection_freeze_verified": true
+    },
+    "runtime/drawer_recovery.py": {
+      "bytes": 2426,
+      "sha256": "d09cec74e7cd655ec2667ec3f93698dda349e0410088121655d94480ba7e66a8",
+      "collection_freeze_verified": true
+    },
+    "runtime/shell_current_view_v1.py": {
+      "bytes": 462,
+      "sha256": "72132417b3f2d15447f4c63572dcf76a0a66949d0d8037c0ac852c1ef6aa3771",
+      "collection_freeze_verified": true
+    },
+    "runtime/recovery_runner.py": {
+      "bytes": 19558,
+      "sha256": "a9f442306e9a41a82e65115362151a0f48bf09a960f273187fdca3056926b521",
+      "collection_freeze_verified": true
+    },
+    "runtime/production_adapters.py": {
+      "bytes": 4524,
+      "sha256": "31c66fde14c9c60a701fc85af075b9964e690108339115615026345529de8fdf",
+      "collection_freeze_verified": true
+    },
+    "runtime/supervisor.py": {
+      "bytes": 1339,
+      "sha256": "eaed10fa95d0b10f9a3281752f0a541d0a991efceef71cd4ea857d769c4c56c5",
+      "collection_freeze_verified": true
+    },
+    "runtime/shell_observation_guard_v1.py": {
+      "bytes": 937,
+      "sha256": "820f65e7756909345dcf104ccd3d2efb13b182154f4fa82dc96071f350990568",
+      "collection_freeze_verified": true
+    },
+    "runtime/stream_transport.py": {
+      "bytes": 3530,
+      "sha256": "3ae6118d11ef49441a63747e0a635ef5c88a36692f9aa13f27192018caa31f66",
+      "collection_freeze_verified": true
+    },
+    "runtime/robot_self_filter_v48.py": {
+      "bytes": 3343,
+      "sha256": "7905dec6df92bb49d4037dd0cbdc53106371a49ff98e590b9455fd3bc03366cc",
+      "collection_freeze_verified": true
+    },
+    "runtime/shell_spatial_instances_v47.py": {
+      "bytes": 2762,
+      "sha256": "245b256fbe7de309bf56f6010a7373338484a5f9383c7fef494ee27002e172cc",
+      "collection_freeze_verified": true
+    },
+    "runtime/branch_eligibility.py": {
+      "bytes": 2212,
+      "sha256": "08a791903844b32a1f7dc201603c2bb11b58d9540a5949ca65ca83897d873ca0",
+      "collection_freeze_verified": true
+    },
+    "runtime/shell_tip_feedback_v44.py": {
+      "bytes": 2904,
+      "sha256": "d4ac144a4473203251cdf6959abf4176b170803fa56188e3dcd204670c580333",
+      "collection_freeze_verified": true
+    },
+    "runtime/red_tip_feedback_v38.py": {
+      "bytes": 3287,
+      "sha256": "a4533274ef435a6a5e7405bda16170851a43750f8be6ebf4a2b28dab037c7673",
+      "collection_freeze_verified": true
+    },
+    "runtime/visible_approach_v38.py": {
+      "bytes": 3366,
+      "sha256": "d38916aa08082c5ec22be7bfa0864a7f13c17af56b83d49afb32259402a35419",
+      "collection_freeze_verified": true
+    },
+    "runtime/collection_integrity.py": {
+      "bytes": 1178,
+      "sha256": "d771a6ddb54f3540b51ce725ba088919ae9461000934716e4cffcac96c8dd68b",
+      "collection_freeze_verified": true
+    },
+    "runtime/runtime_support.py": {
+      "bytes": 8873,
+      "sha256": "ad4677119b98c8872b8aa2e744f401f51c0c65cbff8514edb5fe9915c8eca649",
+      "collection_freeze_verified": true
+    }
+  },
+  "active_runtime_replaced": false,
+  "execution_started": false
+}

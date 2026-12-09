@@ -1,0 +1,105 @@
+{
+  "status": "ARCHIVED_REPORTED_COUNTS_NOT_NEW_EVALUATIONS",
+  "base": [
+    0,
+    0,
+    0,
+    4,
+    0,
+    23,
+    0,
+    0,
+    0,
+    0,
+    0,
+    5,
+    0,
+    1,
+    0
+  ],
+  "initial": [
+    3,
+    5,
+    1,
+    18,
+    1,
+    19,
+    0,
+    0,
+    14,
+    5,
+    3,
+    28,
+    4,
+    14,
+    22
+  ],
+  "n_per_task": 30,
+  "source_counts": [
+    [
+      6,
+      0,
+      8
+    ],
+    [
+      5,
+      0,
+      8
+    ]
+  ],
+  "source_n": 10,
+  "source_wins": 3,
+  "source_losses": 4,
+  "source_delta_pp": -3.3333333333333335,
+  "source_paired_ci95_pp": [
+    -20,
+    13.3
+  ],
+  "source_costs": {
+    "actions": [
+      13.7,
+      12.2
+    ],
+    "calls": [
+      14.37,
+      13.07
+    ],
+    "seconds": [
+      343.5,
+      399.3
+    ]
+  },
+  "complex_counts": [
+    [
+      0,
+      3
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "complex_n": 4,
+  "mechanism_successes": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "mechanism_n_per_task": 4,
+  "mechanism_stall_events_H4": 22,
+  "mechanism_stall_scenes_H4": 7,
+  "provenance": "tables/main_results.tex, per_task.tex, source_pilot.tex, mechanism_pilot.tex, complex_pilot.tex from the existing manuscript; no raw episode re-audit in this formatting revision."
+}

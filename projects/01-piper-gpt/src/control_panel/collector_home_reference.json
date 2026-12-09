@@ -1,0 +1,73 @@
+{
+  "source": "/home/eir/cjfrank/piper_staged/20261013_v1/src/piper/robosuite_piper/piper_robot.py",
+  "source_sha256": "2bde8ec0654d48ac2d9715e051d8c88bfc11f420fae8076e0f516cf0c58f9467",
+  "init_qpos": [
+    2e-06,
+    1.357943,
+    -0.692505,
+    9e-06,
+    0.992562,
+    -1.687728
+  ],
+  "use": "automatic real joint command at task start; clearance-checked before streaming",
+  "begin_pose": [
+    2e-06,
+    1.357943,
+    -0.692505,
+    9e-06,
+    0.992562,
+    -1.687728
+  ],
+  "measured_on_hardware": {
+    "at": "2026-10-20T13:52+08:00",
+    "residual_deg": [
+      0.0,
+      -0.08,
+      0.05,
+      0.0,
+      -0.07,
+      0.02
+    ],
+    "minimum_table_clearance_mm": 29.1,
+    "duration_s": 63.3,
+    "speed_percent": 5
+  },
+  "rest_pose": [
+    0.03420845333908886,
+    0.7689920684287016,
+    -0.40020399748229973,
+    -0.10838494654884787,
+    0.5499532473034132,
+    -1.489114917801562
+  ],
+  "rest_pose_note": "park/idle pose, hand-placed by operator 2026-10-20; fingertip ~118 mm above table, min joint margin 22.9 deg",
+  "rest_measured_on_hardware": {
+    "at": "2026-10-20T15:19:05+0800",
+    "joints_deg": [
+      1.96,
+      44.06,
+      -22.93,
+      -6.21,
+      31.51,
+      -85.32
+    ],
+    "residual_deg": [
+      0.05,
+      -0.03,
+      0.07,
+      -0.01,
+      0.0,
+      0.05
+    ],
+    "tip_height_mm": 118.3,
+    "min_margin_deg": 22.9,
+    "margin_deg": [
+      148.0,
+      44.1,
+      22.9,
+      93.8,
+      38.5,
+      34.7
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "verified_at": "2026-11-19T21:46:56.669773+08:00",
+  "workbench": "EICaP (Piper web workbench)",
+  "url": "http://127.0.0.1:18734",
+  "mode": "offline",
+  "tmux_session": "eicap",
+  "runtime_logs": "outputs/deployment-ubuntu22/runtime-20261119T214310",
+  "dependencies": {
+    "main_packages": 123,
+    "sam3_packages": 76,
+    "qwen_packages": 170,
+    "all_pip_checks_passed": true,
+    "node_required": false
+  },
+  "browser_page_loaded": true,
+  "api_checks_passed": 8,
+  "static_and_mesh_files_passed": 46,
+  "sam3_inference": {
+    "passed": true,
+    "seconds": 0.43,
+    "mask_pixels": 196437
+  },
+  "qwen_image_inference": {
+    "passed": true,
+    "seconds": 2.15,
+    "result": "A white pickup truck with a canopy is parked on the side of a street."
+  },
+  "planner_with_vision_services_running": {
+    "success": true,
+    "path_points": 82,
+    "checked_samples": 162,
+    "environment_collision_checked": true,
+    "joint_limits_checked": true,
+    "fingertip_floor_checked": true,
+    "joint_limit_rejection": {
+      "valid": false,
+      "reason": "joint_limit"
+    },
+    "world_collision_rejection": {
+      "valid": false,
+      "reason": "world_collision",
+      "link": "base_link",
+      "obstacle": "overlap",
+      "clearance_m": -0.042925850513799754,
+      "warnings": []
+    },
+    "self_collision_policy": "Existing supplied Piper policy retained; self-collision disabled in source",
+    "elapsed_seconds": 2.91,
+    "hardware_accessed": false,
+    "executable": false
+  },
+  "fix": "Start EICaP, then SAM3, then Qwen with readiness waits; avoid concurrent GPU allocation during vLLM memory profiling.",
+  "agent": {
+    "cli_present": true,
+    "login_status": "Logged in using ChatGPT",
+    "remote_model_permission_tested": false
+  },
+  "excluded_optional_services": [
+    "AnyGrasp",
+    "BundleSDF"
+  ],
+  "hardware_accessed": false,
+  "motion_commands_sent": 0,
+  "stop_command": "tmux send-keys -t eicap C-c"
+}
